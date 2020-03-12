@@ -1,0 +1,7 @@
+#define H2GO_RUN_UNIT_TESTS true
+
+/* TODO: insert other definitions and declarations here. */
+#define BOARD_LED_PORT BOARD_INITLEDSPINS_LED_RED_PORT
+#define BOARD_LED_PIN BOARD_INITLEDSPINS_LED_RED_PIN
+
+
