@@ -97,7 +97,9 @@ pin_labels:
 void BOARD_InitBootPins(void)
 {
     BOARD_InitPins();
+    BOARD_InitLEDsPins();
     BOARD_InitDEBUG_UARTPins();
+    BOARD_H2GO_InitI2CPINS();
 }
 
 /* clang-format off */
@@ -125,7 +127,7 @@ void BOARD_InitPins(void)
 /*
  * TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
 BOARD_InitLEDsPins:
-- options: {callFromInitBoot: 'false', coreID: core0, enableClock: 'true'}
+- options: {callFromInitBoot: 'true', coreID: core0, enableClock: 'true'}
 - pin_list:
   - {pin_num: '48', peripheral: GPIO, signal: 'PIO0, 0', pin_signal: PIO0_0/ACMP_I1, direction: OUTPUT, gpio_init_state: 'true', mode: pullUp, invert: disabled, hysteresis: enabled,
     opendrain: disabled, smode: bypass, clkdiv: div0}
@@ -456,7 +458,7 @@ void BOARD_InitBUTTONsPins(void)
 /*
  * TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
 BOARD_H2GO_InitI2CPINS:
-- options: {callFromInitBoot: 'false', coreID: core0, enableClock: 'true'}
+- options: {callFromInitBoot: 'true', coreID: core0, enableClock: 'true'}
 - pin_list:
   - {pin_num: '17', peripheral: I2C0, signal: SCL, pin_signal: PIO0_10/I2C0_SCL, invert: disabled, smode: bypass, clkdiv: div0, i2cmode: fastMode}
   - {pin_num: '16', peripheral: I2C0, signal: SDA, pin_signal: PIO0_11/I2C0_SDA, invert: disabled, smode: bypass, clkdiv: div0, i2cmode: fastMode}

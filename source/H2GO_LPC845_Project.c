@@ -65,12 +65,13 @@ int main(void) {
     GPIO_PortToggle(GPIO, BOARD_LED_PORT, 1u << BOARD_LED_PIN);
 
     /* H2GO UNIT-TESTS? */
+    PRINTF("Hello H2GOv3 World!\r\n");
 	#if H2GO_RUN_UNIT_TESTS == true
     	H2GO_Unit_Tests_Run_All();
 	#endif
 
-    PRINTF("Hello World\n");
 
+    /* SOFTWARE-BLINK THE RED LED*/
     /* Force the counter to be placed into memory. */
     volatile static int i = 0 ;
     /* Enter an infinite loop, just incrementing a counter. */

@@ -40,10 +40,50 @@ component:
 #include "peripherals.h"
 
 /***********************************************************************************************************************
+ * BOARD_InitPeripherals functional group
+ **********************************************************************************************************************/
+/***********************************************************************************************************************
+ * I2C0 initialization code
+ **********************************************************************************************************************/
+/* clang-format off */
+/* TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
+instance:
+- name: 'I2C0'
+- type: 'lpc_i2c'
+- mode: 'I2C_Polling'
+- custom_name_enabled: 'false'
+- type_id: 'lpc_i2c_f5051a0134792729f1007113ec6ddccd'
+- functional_group: 'BOARD_InitPeripherals'
+- peripheral: 'I2C0'
+- config_sets:
+  - fsl_i2c:
+    - i2c_mode: 'kI2C_Master'
+    - clockSource: 'FunctionClock'
+    - clockSourceFreq: 'BOARD_BootClockFRO30M'
+    - i2c_master_config:
+      - enableMaster: 'true'
+      - baudRate_Bps: '400000'
+      - enableTimeout: 'false'
+ * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
+/* clang-format on */
+const i2c_master_config_t I2C0_config = {
+  .enableMaster = true,
+  .baudRate_Bps = 400000,
+  .enableTimeout = false
+};
+
+void I2C0_init(void) {
+  /* Initialization function */
+  I2C_MasterInit(I2C0_PERIPHERAL, &I2C0_config, I2C0_CLOCK_SOURCE);
+}
+
+/***********************************************************************************************************************
  * Initialization functions
  **********************************************************************************************************************/
 void BOARD_InitPeripherals(void)
 {
+  /* Initialize components */
+  I2C0_init();
 }
 
 /***********************************************************************************************************************

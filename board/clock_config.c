@@ -49,6 +49,7 @@ name: BOARD_BootClockFRO18M
 called_from_default_init: true
 outputs:
 - {id: FROHF_clock.outFreq, value: 18 MHz}
+- {id: I2C0_clock.outFreq, value: 18 MHz}
 - {id: LowPower_clock.outFreq, value: 10 kHz}
 - {id: System_clock.outFreq, value: 18 MHz}
 - {id: divto750k_clock.outFreq, value: 750 kHz}
@@ -58,6 +59,7 @@ settings:
 - {id: SYSCON.FRG0CLKSEL.sel, value: NO_CLOCK}
 - {id: SYSCON.FRG1CLKSEL.sel, value: NO_CLOCK}
 - {id: SYSCON.FRO_DIRECT.sel, value: SYSCON.fro_osc}
+- {id: SYSCON.I2C0CLKSEL.sel, value: SYSCON.MAINCLKPLLSEL}
 - {id: SYSCON.SCTCLKSEL.sel, value: NO_CLOCK}
 - {id: SYSCON_PDRUNCFG0_PDEN_PLL_CFG, value: Power_down}
 sources:
@@ -81,6 +83,7 @@ void BOARD_BootClockFRO18M(void)
     POWER_DisablePD(kPDRUNCFG_PD_SYSOSC);                  /*!< Ensure Main osc is on */
     CLOCK_Select(kEXT_Clk_From_SysOsc);                     /*!<select external clock source to sys_osc */
     CLOCK_SetMainClkSrc(kCLOCK_MainClkSrcFro);            /*!< select fro for main clock */
+    CLOCK_Select(kI2C0_Clk_From_MainClk);                  /*!< select main clk for I2C0 */
     CLOCK_SetCoreSysClkDiv(1U);
     /*!< Set SystemCoreClock variable. */
     SystemCoreClock = BOARD_BOOTCLOCKFRO18M_CORE_CLOCK;
@@ -139,6 +142,7 @@ void BOARD_BootClockFRO24M(void)
 name: BOARD_BootClockFRO30M
 outputs:
 - {id: FROHF_clock.outFreq, value: 30 MHz}
+- {id: I2C0_clock.outFreq, value: 30 MHz}
 - {id: LowPower_clock.outFreq, value: 10 kHz}
 - {id: System_clock.outFreq, value: 30 MHz}
 - {id: divto750k_clock.outFreq, value: 750 kHz}
@@ -148,6 +152,7 @@ settings:
 - {id: SYSCON.FRG0CLKSEL.sel, value: NO_CLOCK}
 - {id: SYSCON.FRG1CLKSEL.sel, value: NO_CLOCK}
 - {id: SYSCON.FRO_DIRECT.sel, value: SYSCON.fro_osc}
+- {id: SYSCON.I2C0CLKSEL.sel, value: SYSCON.MAINCLKPLLSEL}
 - {id: SYSCON.SCTCLKSEL.sel, value: NO_CLOCK}
 - {id: SYSCON_PDRUNCFG0_PDEN_PLL_CFG, value: Power_down}
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
@@ -169,6 +174,7 @@ void BOARD_BootClockFRO30M(void)
     POWER_DisablePD(kPDRUNCFG_PD_SYSOSC);                  /*!< Ensure Main osc is on */
     CLOCK_Select(kEXT_Clk_From_SysOsc);                     /*!<select external clock source to sys_osc */
     CLOCK_SetMainClkSrc(kCLOCK_MainClkSrcFro);            /*!< select fro for main clock */
+    CLOCK_Select(kI2C0_Clk_From_MainClk);                  /*!< select main clk for I2C0 */
     CLOCK_SetCoreSysClkDiv(1U);
     /*!< Set SystemCoreClock variable. */
     SystemCoreClock = BOARD_BOOTCLOCKFRO30M_CORE_CLOCK;

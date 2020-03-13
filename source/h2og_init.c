@@ -8,8 +8,8 @@
 void H2GO_InitPins(void)
 {
 	// calls LED config routines setup by MCUXpresso tool
-	BOARD_InitLEDsPins();
+	//BOARD_InitLEDsPins();	//<-- now enabled by default in MCUXpresso tool, no longer needed
 
 	// calls I2C pin setup routines by MCUXpresso tool
-	BOARD_H2GO_InitI2CPINS();
+	//BOARD_H2GO_InitI2CPINS(); //<-- now enabled by default in MCUXpresso tool, no longer needed
 }
