@@ -41,9 +41,8 @@
 #include "fsl_debug_console.h"
 /* TODO: insert other include files here. */
 #include "h2go.h"
-#include "h2go_init.h"
-#include "unit_tests.h"
-#include "systick_delay.h"
+#include "h2go\h2go_init.h"
+#include "unit_tests\unit_tests.h"
 
 /* TODO: insert other definitions and declarations here. */
 
@@ -60,8 +59,7 @@ int main(void) {
     BOARD_InitDebugConsole();
 
     /* H2GO INITIALIZATION */
-    H2GO_InitPins();
-    SysTick_Setup();
+    H2GO_Init();
     GPIO_PortToggle(GPIO, BOARD_LED_PORT, 1u << BOARD_LED_PIN);
 
     /* H2GO UNIT-TESTS? */
@@ -77,13 +75,13 @@ int main(void) {
     /* Enter an infinite loop, just incrementing a counter. */
     while(1) {
         i++ ;
-        /* 'Dummy' NOP to allow source level single stepping of
-            tight while() loop */
-        __asm volatile ("nop");
+
+        // wait
         SysTick_Delay_Milliseconds(1000U);
-        //PRINTF("Hello World\n");
-        //SysTick_DelayTicks(1000U);
+
+        // toggle red led
         GPIO_PortToggle(GPIO, BOARD_LED_PORT, 1u << BOARD_LED_PIN);
+
     }
     return 0 ;
 }

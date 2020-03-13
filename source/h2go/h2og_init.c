@@ -5,8 +5,11 @@
 
 #include "h2go.h"
 
-void H2GO_InitPins(void)
+void H2GO_Init(void)
 {
+    // configure the SysTick timer for our sw-delay functions
+	SysTick_Setup();
+
 	// calls LED config routines setup by MCUXpresso tool
 	//BOARD_InitLEDsPins();	//<-- now enabled by default in MCUXpresso tool, no longer needed
 

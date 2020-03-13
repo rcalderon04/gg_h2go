@@ -140,14 +140,11 @@ uint8_t u8x8_byte_i2c_h2go(u8x8_t *u8x8, uint8_t msg, uint8_t arg_int, void *arg
 	case U8X8_MSG_BYTE_END_TRANSFER:
 		// everything is actually done here in this step
 
-		//i2c_transfer(u8x8_GetI2CAddress(u8x8) >> 1, buf_idx, buffer);
-
-
 		i2c_transaction.slaveAddress = u8x8_GetI2CAddress(u8x8) >> 1;
 
 		// no subaddressing going on
 		i2c_transaction.subaddressSize = 0;	// 2 bytes
-		i2c_transaction.subaddress = 0xF32D;	// read status register
+		//i2c_transaction.subaddress = 0xF32D;	// read status register
 
 		i2c_transaction.data = buffer;
 		i2c_transaction.dataSize = buf_idx;
@@ -157,17 +154,6 @@ uint8_t u8x8_byte_i2c_h2go(u8x8_t *u8x8, uint8_t msg, uint8_t arg_int, void *arg
 
 		// execute the transaction
 		retval = I2C_MasterTransferBlocking(EXAMPLE_I2C_MASTER,&i2c_transaction);
-
-//		PRINTF("retval = %d",retval);
-//		if(retval == kStatus_Success)	{
-//			PRINTF("....success...");
-//			if( (bytes[0]==0x80) && (bytes[1]==0x10))
-//				PRINTF("found proper SHT31 status register default values!\n");
-//			else
-//				PRINTF("wrong/unexpected values were read\n");
-//		}	else{
-//			PRINTF("...retval FAILURE\n");
-//		}
 
 		if(retval != kStatus_Success){
 			//I2C error occurred of some type
