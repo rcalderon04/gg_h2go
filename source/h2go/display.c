@@ -1,0 +1,194 @@
+/*
+ * oled.c
+ *
+ *  Created on: Mar 16, 2020
+ *      Author: sghionea
+ */
+
+#include "../u8g2/u8g2.h"
+
+/* external functions defined in u8x8cb.c which are the "glue" to use the u8g2 graphics library */
+uint8_t u8x8_gpio_and_delay_h2go(u8x8_t *u8x8, uint8_t msg, uint8_t arg_int, void *arg_ptr);
+uint8_t u8x8_byte_i2c_h2go(u8x8_t *u8x8, uint8_t msg, uint8_t arg_int, void *arg_ptr);
+
+u8g2_t u8g2;
+
+void disp_init()	{
+	/* setup display */
+
+	// i2c should have already been initialized much earlier, by the MCUXpresso config tools
+
+	// the init functions defines which display routines from u8g2 to use
+	// see: https://github.com/olikraus/u8g2/wiki/u8g2setupcpp#ssd1306-128x64_noname
+
+	u8g2_Setup_ssd1306_i2c_128x64_noname_2(&u8g2, U8G2_R0, u8x8_byte_i2c_h2go, u8x8_gpio_and_delay_h2go);
+	u8g2_SetI2CAddress(&u8g2, 0x3d<<1);	//<-- the OLED breakout I have from adafruit, Stemma I2C 128x64 1.3" OLED, is 0x3D. Library needs it shifted to the left by 1`
+	u8g2_InitDisplay(&u8g2);
+	u8g2_SetPowerSave(&u8g2, 0);
+}
+
+void drawelement_battery(uint8_t percentage)	{
+	const uint16_t batt_glyph_width = 20;
+	const uint16_t batt_glyph_height = 9;
+
+	const uint16_t batt_glyph_stem_width = batt_glyph_width/7;
+	const uint16_t batt_glyph_stem_height = batt_glyph_height/2.5;
+
+	const uint16_t batt_glyph_xtop = u8g2.width-batt_glyph_width-batt_glyph_stem_width-1;
+	const uint16_t batt_glyph_ytop = 0;
+
+	const uint16_t batt_body_width = batt_glyph_width - batt_glyph_stem_width;
+	const uint8_t fill_level_gap = 2;
+
+//	  char *buf = globals.largebuffer;
+//	  const uint16_t buflen = sizeof(globals.largebuffer);
+//	  const GFXfont * fontsmall = &FreeSans9pt7b;
+//	  const GFXfont * fontsmallest = &arialn7pt7b;
+//	  int16_t tbx1, tby1; uint16_t tbw1, tbh1; // boundary box window
+
+	// top / bottom outlines
+	u8g2_DrawLine(&u8g2, batt_glyph_xtop /*x1*/, batt_glyph_ytop /*y1*/, batt_glyph_xtop + batt_body_width /*x2*/, batt_glyph_ytop /*y2*/);
+	u8g2_DrawLine(&u8g2, batt_glyph_xtop /*x1*/, batt_glyph_ytop + batt_glyph_height /*y1*/, batt_glyph_xtop + batt_body_width /*x2*/, batt_glyph_ytop + batt_glyph_height /*y2*/);
+
+	// left outline
+	u8g2_DrawLine(&u8g2, batt_glyph_xtop /*x1*/, batt_glyph_ytop /*y1*/, batt_glyph_xtop /*x2*/, batt_glyph_ytop + batt_glyph_height /*y2*/);
+
+	// batt stem - extents
+	u8g2_DrawLine(&u8g2,
+	  /*x1*/ batt_glyph_xtop + batt_glyph_width,
+	  /*y1*/ batt_glyph_ytop + (batt_glyph_height/2) - (batt_glyph_stem_height/2),
+	  /*x2*/ batt_glyph_xtop + batt_glyph_width,
+	  /*y2*/ batt_glyph_ytop + (batt_glyph_height/2) - (batt_glyph_stem_height/2) + batt_glyph_stem_height
+	);
+
+	// batt stem - connecting joints
+	// --vertical
+	u8g2_DrawLine(&u8g2,
+	  /*x1*/ batt_glyph_xtop + batt_body_width,
+	  /*y1*/ batt_glyph_ytop + (batt_glyph_height/2) - (batt_glyph_stem_height/2),
+	  /*x2*/ batt_glyph_xtop + batt_body_width,
+	  /*y2*/ batt_glyph_ytop
+	);
+	u8g2_DrawLine(&u8g2,
+	  /*x1*/ batt_glyph_xtop + batt_body_width,
+	  /*y1*/ batt_glyph_ytop + (batt_glyph_height/2) - (batt_glyph_stem_height/2) + batt_glyph_stem_height,
+	  /*x2*/ batt_glyph_xtop + batt_body_width,
+	  /*y2*/ batt_glyph_ytop + batt_glyph_height
+	);
+	// --horizontals
+	u8g2_DrawLine(&u8g2,
+	  /*x1*/ batt_glyph_xtop + batt_body_width,
+	  /*y1*/ batt_glyph_ytop + (batt_glyph_height/2) - (batt_glyph_stem_height/2) + batt_glyph_stem_height,
+	  /*x2*/ batt_glyph_xtop + batt_glyph_width,
+	  /*y2*/ batt_glyph_ytop + (batt_glyph_height/2) - (batt_glyph_stem_height/2) + batt_glyph_stem_height
+	);
+	u8g2_DrawLine(&u8g2,
+	  /*x1*/ batt_glyph_xtop + batt_body_width,
+	  /*y1*/ batt_glyph_ytop + (batt_glyph_height/2) - (batt_glyph_stem_height/2),
+	  /*x2*/ batt_glyph_xtop + batt_glyph_width,
+	  /*y2*/ batt_glyph_ytop + (batt_glyph_height/2) - (batt_glyph_stem_height/2)
+	);
+
+	// battery fill level
+	// show fill level graphically
+	uint8_t fill_level_width = (float) (batt_body_width - (fill_level_gap*2)) * (percentage/100.0);
+	u8g2_DrawBox(&u8g2,
+	  /*x*/ batt_glyph_xtop + fill_level_gap,
+	  /*y*/ batt_glyph_ytop + fill_level_gap,
+	  /*w*/ fill_level_width,
+	  /*h*/ batt_glyph_height - fill_level_gap*2 + 1
+	);
+
+//	  // battery fill level
+//	  const uint8_t fill_level_gap = 3;
+//	  if(!globals.charging)  {
+//	    // show fill level graphically
+//	    uint8_t fill_level_width = (float) (batt_body_width - (fill_level_gap*2)) * (current_data_record->battSOC/100.0);
+//	    display.fillRect(
+//	      batt_glyph_xtop + fill_level_gap, batt_glyph_ytop + fill_level_gap,
+//	      fill_level_width, batt_glyph_height - fill_level_gap*2 + 1,
+//	      GxEPD_BLACK
+//	    );
+//	  } else{
+//	    // show "chrg" that we are charging
+//	    display.setFont(fontsmallest);
+//	    strcpy(buf,"CHRG");
+//	    display.getTextBounds(buf, 1, 1, &tbx1, &tby1, &tbw1, &tbh1);
+//	    display.setCursor(batt_glyph_xtop + batt_glyph_width/2 - tbw1/2 - 3, batt_glyph_ytop + batt_glyph_height/2 + tbh1/2);
+//	    display.print( buf );
+//	  }
+
+
+
+//	  // write text
+//	  // snprintf( buf, buflen, "%.0f%% %.2fV",current_data_record->battSOC,  );
+//	  // display.getTextBounds(buf, 1, 1, &tbx1, &tby1, &tbw1, &tbh1);
+//	  // display.setCursor( arktek_xtop + arktek_width/2 - (tbw1/2) , arktek_ytop + arktek_bumper_height + arktek_midsection_height + arktek_bumper_height - fontsmall->yAdvance*2 - 7 );
+//	  // display.print(buf);
+//	  display.setFont(fontsmall);
+//	  snprintf(buf,buflen,"% 2.0f%% %.2fV" , (float) current_data_record->battSOC, (((float) current_data_record->battV) + 170.0)/100);
+//	  display.getTextBounds(buf, 1, 1, &tbx1, &tby1, &tbw1, &tbh1);
+//	  //display.setCursor(batt_glyph_xtop + batt_glyph_width, batt_glyph_ytop + batt_glyph_height/2 + (tbh1/2));
+//	  display.setCursor(batt_glyph_xtop + batt_glyph_width, batt_glyph_ytop + (tbh1));
+//	  display.print( buf );
+//	}
+}
+
+
+void disp_screen_blank()	{
+	u8g2_ClearBuffer(&u8g2);
+	//picture loop
+	u8g2_FirstPage(&u8g2);
+	do
+	{
+	}	while( u8g2_NextPage(&u8g2) );
+}
+
+void disp_screen_logo(){
+	u8g2_ClearBuffer(&u8g2);
+	//picture loop
+	u8g2_FirstPage(&u8g2);
+	do
+	{
+		// draw battery
+		drawelement_battery(50);	//percentage
+
+		// draw H2GO
+	    u8g2_SetFontMode(&u8g2, 1);	// Transparent
+	    u8g2_SetFontDirection(&u8g2, 0);
+	    u8g2_SetFont(&u8g2, u8g2_font_inb24_mf);
+	    u8g2_DrawStr(&u8g2, 0, 30, "H GO");
+	    u8g2_DrawStr(&u8g2, 21, 40,"2");
+
+	    // draw the 4 lines
+	    u8g2_DrawHLine(&u8g2, 2+45, 35, 47);
+	    u8g2_DrawHLine(&u8g2, 3+45, 36, 47);
+	    u8g2_DrawVLine(&u8g2, 45+45, 32, 12);
+	    u8g2_DrawVLine(&u8g2, 46+45, 33, 12);
+
+	    // draw the little-text at bottom
+	    u8g2_SetFont(&u8g2, u8g2_font_4x6_tr);
+	    u8g2_DrawStr(&u8g2, 1,54,"Intellectual Ventures Laboratory");
+	} while( u8g2_NextPage(&u8g2) );
+}
+
+
+void disp_screen_allwhite()	{
+	u8g2_ClearBuffer(&u8g2);
+	//picture loop
+	u8g2_FirstPage(&u8g2);
+	do
+	{
+		u8g2_DrawBox(&u8g2, 0, 0, 128, 64);
+	}	while( u8g2_NextPage(&u8g2) );
+}
+
+void disp_screen_main()	{
+	u8g2_ClearBuffer(&u8g2);
+	//picture loop
+	u8g2_FirstPage(&u8g2);
+	do
+	{
+		drawelement_battery(50);	//percentage
+	}	while( u8g2_NextPage(&u8g2) );
+}
