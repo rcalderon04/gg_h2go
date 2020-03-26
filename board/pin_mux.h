@@ -184,26 +184,6 @@ void BOARD_H2GO_InitI2CPINS(void); /* Function assigned for the Cortex-M0P */
 /*!
  * @brief Digital filter sample mode.: Bypass input filter. */
 #define PIO0_16_S_MODE_0b00 0x00u
-/*!
- * @brief
- * Selects function mode (on-chip pull-up/pull-down resistor control).
- * : Inactive.
- * Inactive (no pull-down/pull-up resistor enabled).
- */
-#define PIO1_14_MODE_INACTIVE 0x00u
-/*!
- * @brief
- * Selects function mode (on-chip pull-up/pull-down resistor control).
- * : Inactive.
- * Inactive (no pull-down/pull-up resistor enabled).
- */
-#define PIO1_18_MODE_INACTIVE 0x00u
-
-/*! @name PIO1_15 (number 24), D2/P3[44]/P1_15-BLUE
-  @{ */
-#define BOARD_H2GO_INIT_RPM_PINS_LED_BLUE_PORT 1U /*!<@brief PORT device index: 1 */
-#define BOARD_H2GO_INIT_RPM_PINS_LED_BLUE_PIN 15U /*!<@brief PIO1 GPIO pin index: 15 */
-                                                  /* @} */
 
 /*!
  * @brief Configures pin routing and optionally pin electrical features.

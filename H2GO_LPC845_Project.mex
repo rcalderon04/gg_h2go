@@ -426,18 +426,6 @@
                         <pin_feature name="smode" value="bypass"/>
                      </pin_features>
                   </pin>
-                  <pin peripheral="SCT0" signal="OUT, 0" pin_num="24" pin_signal="PIO1_15"/>
-                  <pin peripheral="SCT0" signal="OUT, 1" pin_num="4" pin_signal="PIO0_12"/>
-                  <pin peripheral="SCT0" signal="OUT, 2" pin_num="22" pin_signal="PIO1_14">
-                     <pin_features>
-                        <pin_feature name="mode" value="inactive"/>
-                     </pin_features>
-                  </pin>
-                  <pin peripheral="SCT0" signal="OUT, 3" pin_num="43" pin_signal="PIO1_18">
-                     <pin_features>
-                        <pin_feature name="mode" value="inactive"/>
-                     </pin_features>
-                  </pin>
                </pins>
             </function>
          </functions_list>

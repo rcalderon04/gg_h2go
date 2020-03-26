@@ -521,10 +521,6 @@ BOARD_H2GO_INIT_RPM_PINS:
 - pin_list:
   - {peripheral: SCT0, signal: 'INPUTMUX, 0', pin_signal: SCT_PIN0}
   - {pin_num: '19', peripheral: SCT0, signal: 'IN, 0', pin_signal: PIO0_16, mode: inactive, hysteresis: disabled, smode: bypass}
-  - {pin_num: '24', peripheral: SCT0, signal: 'OUT, 0', pin_signal: PIO1_15}
-  - {pin_num: '4', peripheral: SCT0, signal: 'OUT, 1', pin_signal: PIO0_12}
-  - {pin_num: '22', peripheral: SCT0, signal: 'OUT, 2', pin_signal: PIO1_14, mode: inactive}
-  - {pin_num: '43', peripheral: SCT0, signal: 'OUT, 3', pin_signal: PIO1_18, mode: inactive}
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS ***********
  */
 /* clang-format on */
@@ -559,36 +555,8 @@ void BOARD_H2GO_INIT_RPM_PINS(void)
                      /* Digital filter sample mode.: Bypass input filter. */
                      | IOCON_PIO_S_MODE(PIO0_16_S_MODE_0b00));
 
-    IOCON->PIO[39] = ((IOCON->PIO[39] &
-                       /* Mask bits to zero which are setting */
-                       (~(IOCON_PIO_MODE_MASK)))
-
-                      /* Selects function mode (on-chip pull-up/pull-down resistor control).: Inactive. Inactive (no
-                       * pull-down/pull-up resistor enabled). */
-                      | IOCON_PIO_MODE(PIO1_14_MODE_INACTIVE));
-
-    IOCON->PIO[47] = ((IOCON->PIO[47] &
-                       /* Mask bits to zero which are setting */
-                       (~(IOCON_PIO_MODE_MASK)))
-
-                      /* Selects function mode (on-chip pull-up/pull-down resistor control).: Inactive. Inactive (no
-                       * pull-down/pull-up resistor enabled). */
-                      | IOCON_PIO_MODE(PIO1_18_MODE_INACTIVE));
-
     /* SCT_PIN0 connect to P0_16 */
     SWM_SetMovablePinSelect(SWM0, kSWM_SCT_PIN0, kSWM_PortPin_P0_16);
-
-    /* SCT_OUT0 connect to P1_15 */
-    SWM_SetMovablePinSelect(SWM0, kSWM_SCT_OUT0, kSWM_PortPin_P1_15);
-
-    /* SCT_OUT1 connect to P0_12 */
-    SWM_SetMovablePinSelect(SWM0, kSWM_SCT_OUT1, kSWM_PortPin_P0_12);
-
-    /* SCT_OUT2 connect to P1_14 */
-    SWM_SetMovablePinSelect(SWM0, kSWM_SCT_OUT2, kSWM_PortPin_P1_14);
-
-    /* SCT_OUT3 connect to P1_18 */
-    SWM_SetMovablePinSelect(SWM0, kSWM_SCT_OUT3, kSWM_PortPin_P1_18);
 
     /* Disable clock for switch matrix. */
     CLOCK_DisableClock(kCLOCK_Swm);

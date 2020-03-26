@@ -3,6 +3,7 @@
 // tests defined in the unit_tests folder
 void unit_test_oled();
 void unit_test_i2c_sht31();
+void unit_test_rpm_counter_system();
 
 void H2GO_Unit_Tests_Run_All()	{
 	// simon used this test to sanity-check/verify that I2C communication was happening okay
