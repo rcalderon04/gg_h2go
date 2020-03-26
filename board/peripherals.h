@@ -11,6 +11,8 @@
  **********************************************************************************************************************/
 #include "fsl_common.h"
 #include "fsl_i2c.h"
+#include "fsl_clock.h"
+#include "fsl_sctimer.h"
 
 #if defined(__cplusplus)
 extern "C" {
@@ -24,17 +26,33 @@ extern "C" {
 /* Definition of peripheral ID */
 #define I2C0_PERIPHERAL ((I2C_Type *)I2C0)
 /* Definition of the clock source frequency */
-#define I2C0_CLOCK_SOURCE 30000000UL
+#define I2C0_CLOCK_SOURCE 18000000UL
+
+/* Definitions for BOARD_H2GO_Init_RPM_Peripherals functional group */
+/* BOARD_H2GO_Init_RPM_Peripherals defines for SCT0 */
+/* Definition of peripheral ID */
+#define SCT0_PERIPHERAL SCT0
+/* Definition of clock source frequency */
+#define SCT0_CLOCK_FREQ 18000000UL
+/* SCT0 interrupt vector ID (number). */
+#define SCT0_IRQN SCT0_IRQn
+/* SCT0 interrupt vector priority. */
+#define SCT0_IRQ_PRIORITY 0
+/* SCT0 interrupt handler identifier. */
+#define SCT0_IRQHANDLER SCT0_IRQHandler
 
 /***********************************************************************************************************************
  * Global variables
  **********************************************************************************************************************/
 extern const i2c_master_config_t I2C0_config;
+extern const sctimer_config_t SCT0_initConfig;
+extern uint32_t SCT0_event[6];
 
 /***********************************************************************************************************************
  * Initialization functions
  **********************************************************************************************************************/
 void BOARD_InitPeripherals(void);
+void BOARD_H2GO_Init_RPM_Peripherals(void);
 
 /***********************************************************************************************************************
  * BOARD_InitBootPeripherals function

@@ -10,4 +10,7 @@ void H2GO_Unit_Tests_Run_All()	{
 
 	// adafruit OLED SSD1306 1.3" I2C 0x3D address
 	unit_test_oled();
+
+	// rpm-counting
+	unit_test_rpm_counter_system();
 }

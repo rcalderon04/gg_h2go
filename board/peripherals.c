@@ -17,6 +17,9 @@ functionalGroups:
   UUID: 819f9c48-c1d9-4840-b2d5-6e50216dc338
   called_from_default_init: true
   selectedCore: core0
+- name: BOARD_H2GO_Init_RPM_Peripherals
+  UUID: 357e3d6c-0c75-423e-aad4-e33f0e0d641f
+  selectedCore: core0
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
 
 /* TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
@@ -59,7 +62,7 @@ instance:
   - fsl_i2c:
     - i2c_mode: 'kI2C_Master'
     - clockSource: 'FunctionClock'
-    - clockSourceFreq: 'BOARD_BootClockFRO30M'
+    - clockSourceFreq: 'BOARD_BootClockFRO18M'
     - i2c_master_config:
       - enableMaster: 'true'
       - baudRate_Bps: '400000'
@@ -78,12 +81,168 @@ void I2C0_init(void) {
 }
 
 /***********************************************************************************************************************
+ * BOARD_H2GO_Init_RPM_Peripherals functional group
+ **********************************************************************************************************************/
+/***********************************************************************************************************************
+ * SCT0 initialization code
+ **********************************************************************************************************************/
+/* clang-format off */
+/* TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
+instance:
+- name: 'SCT0'
+- type: 'sctimer'
+- mode: 'basic'
+- custom_name_enabled: 'false'
+- type_id: 'sctimer_90afed1589e477b2ea2e4716f6f2b403'
+- functional_group: 'BOARD_H2GO_Init_RPM_Peripherals'
+- peripheral: 'SCT0'
+- config_sets:
+  - main:
+    - config:
+      - clockMode: 'kSCTIMER_System_ClockMode'
+      - clockSource: 'SynchronousFunctionClock'
+      - clockSourceFreq: 'BOARD_BootClockFRO18M'
+      - SCTInputClockSourceFreq: 'custom:0'
+      - clockSelect: 'kSCTIMER_Clock_On_Rise_Input_0'
+      - enableCounterUnify: 'true'
+      - enableBidirection_l: 'false'
+      - enableBidirection_h: 'false'
+      - prescale_l: '180'
+      - prescale_h: '1'
+      - outInitState: ''
+      - inputsync: ''
+    - enableIRQ: 'true'
+    - interrupt:
+      - IRQn: 'SCT0_IRQn'
+      - enable_priority: 'true'
+      - priority: '0'
+      - enable_custom_name: 'false'
+    - enableLTimer: 'true'
+    - enableHTimer: 'false'
+    - pwms: []
+    - pwmMode: 'kSCTIMER_EdgeAlignedPwm'
+    - pwmFrequency: '0'
+    - events:
+      - 0:
+        - type: 'kSCTIMER_MatchEventOnly'
+        - matchValue: '1000000'
+        - counter: 'kSCTIMER_Counter_L'
+        - actions:
+          - 0:
+            - action: 'CounterLimit'
+            - counter: 'kSCTIMER_Counter_L'
+          - 1:
+            - action: 'OutputClear'
+            - output: 'kSCTIMER_Out_0'
+          - 2:
+            - action: 'OutputClear'
+            - output: 'kSCTIMER_Out_1'
+      - 1:
+        - type: 'kSCTIMER_InputRiseEvent'
+        - input: 'kSCTIMER_Input_0'
+        - actions:
+          - 0:
+            - action: 'CounterLimit'
+            - counter: 'kSCTIMER_Counter_L'
+          - 1:
+            - action: 'OutputSet'
+            - output: 'kSCTIMER_Out_1'
+      - 2:
+        - type: 'kSCTIMER_MatchEventOnly'
+        - matchValue: '1000'
+        - counter: 'kSCTIMER_Counter_L'
+        - actions:
+          - 0:
+            - action: 'NextState'
+            - nextState: '1'
+      - 3:
+        - type: 'kSCTIMER_InputFallEvent'
+        - input: 'kSCTIMER_Input_0'
+        - actions:
+          - 0:
+            - action: 'NextState'
+            - nextState: '0'
+          - 1:
+            - action: 'OutputSet'
+            - output: 'kSCTIMER_Out_0'
+      - 4:
+        - type: 'kSCTIMER_MatchEventOnly'
+        - matchValue: '900000'
+        - counter: 'kSCTIMER_Counter_L'
+        - actions:
+          - 0:
+            - action: 'NextState'
+            - nextState: '0'
+      - 5:
+        - type: 'kSCTIMER_InputFallEvent'
+        - input: 'kSCTIMER_Input_0'
+        - actions:
+          - 0:
+            - action: 'OutputClear'
+            - output: 'kSCTIMER_Out_0'
+    - states:
+      - 0:
+        - events: 'event0 event1 event2 event5'
+      - 1:
+        - events: 'event0 event1 event3 event4'
+ * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
+/* clang-format on */
+const sctimer_config_t SCT0_initConfig = {
+  .enableCounterUnify = true,
+  .clockMode = kSCTIMER_System_ClockMode,
+  .clockSelect = kSCTIMER_Clock_On_Rise_Input_0,
+  .enableBidirection_l = false,
+  .enableBidirection_h = false,
+  .prescale_l = 179U,
+  .prescale_h = 0U,
+  .outInitState = 0U,
+  .inputsync = 0U
+};
+uint32_t SCT0_event[6];
+
+void SCT0_init(void) {
+  SCTIMER_Init(SCT0_PERIPHERAL, &SCT0_initConfig);
+  /* Initialization of state 0 */
+  SCTIMER_CreateAndScheduleEvent(SCT0_PERIPHERAL, kSCTIMER_MatchEventOnly, 1000000, kSCTIMER_Out_0, kSCTIMER_Counter_L, &SCT0_event[0]);
+  SCTIMER_SetupCounterLimitAction(SCT0_PERIPHERAL, kSCTIMER_Counter_L, SCT0_event[0]);
+  SCTIMER_SetupOutputClearAction(SCT0_PERIPHERAL, kSCTIMER_Out_0, SCT0_event[0]);
+  SCTIMER_SetupOutputClearAction(SCT0_PERIPHERAL, kSCTIMER_Out_1, SCT0_event[0]);
+  SCTIMER_CreateAndScheduleEvent(SCT0_PERIPHERAL, kSCTIMER_InputRiseEvent, 0, kSCTIMER_Input_0, kSCTIMER_Counter_L, &SCT0_event[1]);
+  SCTIMER_SetupCounterLimitAction(SCT0_PERIPHERAL, kSCTIMER_Counter_L, SCT0_event[1]);
+  SCTIMER_SetupOutputSetAction(SCT0_PERIPHERAL, kSCTIMER_Out_1, SCT0_event[1]);
+  SCTIMER_CreateAndScheduleEvent(SCT0_PERIPHERAL, kSCTIMER_MatchEventOnly, 1000, kSCTIMER_Out_0, kSCTIMER_Counter_L, &SCT0_event[2]);
+  SCTIMER_SetupNextStateAction(SCT0_PERIPHERAL, 1, SCT0_event[2]);
+  SCTIMER_CreateAndScheduleEvent(SCT0_PERIPHERAL, kSCTIMER_InputFallEvent, 0, kSCTIMER_Input_0, kSCTIMER_Counter_L, &SCT0_event[5]);
+  SCTIMER_SetupOutputClearAction(SCT0_PERIPHERAL, kSCTIMER_Out_0, SCT0_event[5]);
+  SCTIMER_IncreaseState(SCT0_PERIPHERAL);
+  /* Initialization of state 1 */
+  SCTIMER_ScheduleEvent(SCT0_PERIPHERAL, SCT0_event[0]);
+  SCTIMER_ScheduleEvent(SCT0_PERIPHERAL, SCT0_event[1]);
+  SCTIMER_CreateAndScheduleEvent(SCT0_PERIPHERAL, kSCTIMER_InputFallEvent, 0, kSCTIMER_Input_0, kSCTIMER_Counter_L, &SCT0_event[3]);
+  SCTIMER_SetupNextStateAction(SCT0_PERIPHERAL, 0, SCT0_event[3]);
+  SCTIMER_SetupOutputSetAction(SCT0_PERIPHERAL, kSCTIMER_Out_0, SCT0_event[3]);
+  SCTIMER_CreateAndScheduleEvent(SCT0_PERIPHERAL, kSCTIMER_MatchEventOnly, 900000, kSCTIMER_Out_0, kSCTIMER_Counter_L, &SCT0_event[4]);
+  SCTIMER_SetupNextStateAction(SCT0_PERIPHERAL, 0, SCT0_event[4]);
+  /* Interrupt vector SCT0_IRQn priority settings in the NVIC */
+  NVIC_SetPriority(SCT0_IRQN, SCT0_IRQ_PRIORITY);
+  /* Enable interrupt SCT0_IRQn request in the NVIC */
+  EnableIRQ(SCT0_IRQN);
+  SCTIMER_StartTimer(SCT0_PERIPHERAL, kSCTIMER_Counter_L);
+}
+
+/***********************************************************************************************************************
  * Initialization functions
  **********************************************************************************************************************/
 void BOARD_InitPeripherals(void)
 {
   /* Initialize components */
   I2C0_init();
+}
+
+void BOARD_H2GO_Init_RPM_Peripherals(void)
+{
+  /* Initialize components */
+  SCT0_init();
 }
 
 /***********************************************************************************************************************

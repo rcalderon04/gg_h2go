@@ -157,7 +157,7 @@ uint8_t u8x8_byte_i2c_h2go(u8x8_t *u8x8, uint8_t msg, uint8_t arg_int, void *arg
 
 		if(retval != kStatus_Success){
 			//I2C error occurred of some type
-			PRINTF("U8X8_MSG_BYTE_END_TRANSFER I2C retval: %d\r\n",retval);
+			//PRINTF("U8X8_MSG_BYTE_END_TRANSFER I2C retval: %d\r\n",retval);
 			return 0;
 		}
 
