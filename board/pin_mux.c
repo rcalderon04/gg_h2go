@@ -37,7 +37,7 @@ pin_labels:
 - {pin_num: '19', pin_signal: PIO0_16, label: 'J1[10]/P0_16'}
 - {pin_num: '20', pin_signal: PIO1_2/CAPT_X3, label: 'P3[46]/P1_2'}
 - {pin_num: '21', pin_signal: PIO0_27, label: 'J3[2]/P0_27-SPI_MOSI'}
-- {pin_num: '22', pin_signal: PIO1_14, label: 'J1[9]/P1_14'}
+- {pin_num: '22', pin_signal: PIO1_14, label: 'J1[9]/P1_14', identifier: EXT_SW}
 - {pin_num: '23', pin_signal: PIO0_26, label: 'J3[3]/P0_26-SPI_MISO'}
 - {pin_num: '27', pin_signal: PIO0_25, label: 'J2[7]/P3[48]/P0_25-ISP_U_TXD'}
 - {pin_num: '28', pin_signal: PIO0_24, label: 'J2[8]/P3[49]/P0_24-ISP_U_RXD'}
@@ -385,10 +385,11 @@ void BOARD_InitSWD_DEBUGPins(void)
 BOARD_InitBUTTONsPins:
 - options: {callFromInitBoot: 'false', coreID: core0, enableClock: 'true'}
 - pin_list:
-  - {pin_num: '4', peripheral: GPIO, signal: 'PIO0, 12', pin_signal: PIO0_12, identifier: SW1, direction: INPUT, mode: pullUp, invert: disabled, hysteresis: enabled,
-    opendrain: disabled, smode: bypass, clkdiv: div0}
   - {pin_num: '6', peripheral: GPIO, signal: 'PIO0, 4', pin_signal: PIO0_4/ADC_11, direction: INPUT, mode: pullUp, invert: disabled, hysteresis: enabled, opendrain: disabled,
     smode: bypass, clkdiv: div0}
+  - {pin_num: '6', peripheral: PINT, signal: 'PINT, 0', pin_signal: PIO0_4/ADC_11, identifier: ''}
+  - {pin_num: '22', peripheral: GPIO, signal: 'PIO1, 14', pin_signal: PIO1_14, direction: INPUT, mode: pullDown, smode: threeClockCycle, clkdiv: div0}
+  - {pin_num: '22', peripheral: PINT, signal: 'PINT, 1', pin_signal: PIO1_14, identifier: '', smode: threeClockCycle, clkdiv: div0}
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS ***********
  */
 /* clang-format on */
@@ -406,6 +407,8 @@ void BOARD_InitBUTTONsPins(void)
     CLOCK_EnableClock(kCLOCK_Iocon);
     /* Enables the clock for the GPIO0 module */
     CLOCK_EnableClock(kCLOCK_Gpio0);
+    /* Enables the clock for the GPIO1 module */
+    CLOCK_EnableClock(kCLOCK_Gpio1);
 
     gpio_pin_config_t SW2_config = {
         .pinDirection = kGPIO_DigitalInput,
@@ -414,27 +417,12 @@ void BOARD_InitBUTTONsPins(void)
     /* Initialize GPIO functionality on pin PIO0_4 (pin 6)  */
     GPIO_PinInit(BOARD_INITBUTTONSPINS_SW2_GPIO, BOARD_INITBUTTONSPINS_SW2_PORT, BOARD_INITBUTTONSPINS_SW2_PIN, &SW2_config);
 
-    gpio_pin_config_t SW1_config = {
+    gpio_pin_config_t EXT_SW_config = {
         .pinDirection = kGPIO_DigitalInput,
         .outputLogic = 0U,
     };
-    /* Initialize GPIO functionality on pin PIO0_12 (pin 4)  */
-    GPIO_PinInit(BOARD_INITBUTTONSPINS_SW1_GPIO, BOARD_INITBUTTONSPINS_SW1_PORT, BOARD_INITBUTTONSPINS_SW1_PIN, &SW1_config);
-
-    const uint32_t SW1 = (/* Selects pull-up function */
-                          IOCON_PIO_MODE_PULLUP |
-                          /* Enable hysteresis */
-                          IOCON_PIO_HYS_EN |
-                          /* Input not invert */
-                          IOCON_PIO_INV_DI |
-                          /* Disables Open-drain function */
-                          IOCON_PIO_OD_DI |
-                          /* Bypass input filter */
-                          IOCON_PIO_SMODE_BYPASS |
-                          /* IOCONCLKDIV0 */
-                          IOCON_PIO_CLKDIV0);
-    /* PIO0 PIN12 (coords: 4) is configured as GPIO, PIO0, 12. */
-    IOCON_PinMuxSet(IOCON, IOCON_INDEX_PIO0_12, SW1);
+    /* Initialize GPIO functionality on pin PIO1_14 (pin 22)  */
+    GPIO_PinInit(BOARD_INITBUTTONSPINS_EXT_SW_GPIO, BOARD_INITBUTTONSPINS_EXT_SW_PORT, BOARD_INITBUTTONSPINS_EXT_SW_PIN, &EXT_SW_config);
 
     const uint32_t SW2 = (/* Selects pull-up function */
                           IOCON_PIO_MODE_PULLUP |
@@ -450,6 +438,40 @@ void BOARD_InitBUTTONsPins(void)
                           IOCON_PIO_CLKDIV0);
     /* PIO0 PIN4 (coords: 6) is configured as GPIO, PIO0, 4. */
     IOCON_PinMuxSet(IOCON, IOCON_INDEX_PIO0_4, SW2);
+
+    IOCON->PIO[39] = ((IOCON->PIO[39] &
+                       /* Mask bits to zero which are setting */
+                       (~(IOCON_PIO_MODE_MASK | IOCON_PIO_S_MODE_MASK | IOCON_PIO_CLK_DIV_MASK)))
+
+                      /* Selects function mode (on-chip pull-up/pull-down resistor control).: Pull-down. Pull-down
+                       * resistor enabled. */
+                      | IOCON_PIO_MODE(PIO1_14_MODE_PULL_DOWN)
+
+                      /* Digital filter sample mode.: 3 clock cycles. Input pulses shorter than three filter clocks are
+                       * rejected. */
+                      | IOCON_PIO_S_MODE(PIO1_14_S_MODE_0b11)
+
+                      /* Select peripheral clock divider for input filter sampling clock. Value 0x7 is reserved.:
+                       * IOCONCLKDIV0 */
+                      | IOCON_PIO_CLK_DIV(PIO1_14_CLK_DIV_0b000));
+
+    SYSCON->PINTSEL[0] = ((SYSCON->PINTSEL[0] &
+                           /* Mask bits to zero which are setting */
+                           (~(SYSCON_PINTSEL_INTPIN_MASK)))
+
+                          /* Pin number select for pin interrupt or pattern match engine input. (PIO0_0 to
+                           * PIO0_31correspond to numbers 0 to 31 and PIO1_0 to PIO1_31 correspond to numbers 32 to
+                           * 63).: 0x04u */
+                          | SYSCON_PINTSEL_INTPIN(0x04u));
+
+    SYSCON->PINTSEL[1] = ((SYSCON->PINTSEL[1] &
+                           /* Mask bits to zero which are setting */
+                           (~(SYSCON_PINTSEL_INTPIN_MASK)))
+
+                          /* Pin number select for pin interrupt or pattern match engine input. (PIO0_0 to
+                           * PIO0_31correspond to numbers 0 to 31 and PIO1_0 to PIO1_31 correspond to numbers 32 to
+                           * 63).: 0x2Eu */
+                          | SYSCON_PINTSEL_INTPIN(0x2Eu));
 
     /* Disable clock for switch matrix. */
     CLOCK_DisableClock(kCLOCK_Swm);

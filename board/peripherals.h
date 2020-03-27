@@ -13,6 +13,7 @@
 #include "fsl_i2c.h"
 #include "fsl_clock.h"
 #include "fsl_sctimer.h"
+#include "fsl_pint.h"
 
 #if defined(__cplusplus)
 extern "C" {
@@ -41,6 +42,19 @@ extern "C" {
 /* SCT0 interrupt handler identifier. */
 #define SCT0_IRQHANDLER SCT0_IRQHandler
 
+/* Definitions for BOARD_H2GO_Init_Button_Peripherals functional group */
+/* BOARD_H2GO_Init_Button_Peripherals defines for PINT */
+/* Definition of peripheral ID */
+#define PINT_PERIPHERAL ((PINT_Type *) PINT_BASE)
+/* PINT interrupt vector ID (number). */
+#define PINT_PINT_0_IRQN PIN_INT0_IRQn
+/* PINT interrupt vector ID (number). */
+#define PINT_PINT_1_IRQN PIN_INT1_IRQn
+/* Definition of PINT interrupt ID for interrupt 0  */
+#define PINT_INT_0 kPINT_PinInt0
+/* Definition of PINT interrupt ID for interrupt 1  */
+#define PINT_INT_1 kPINT_PinInt1
+
 /***********************************************************************************************************************
  * Global variables
  **********************************************************************************************************************/
@@ -49,10 +63,19 @@ extern const sctimer_config_t SCT0_initConfig;
 extern uint32_t SCT0_event[6];
 
 /***********************************************************************************************************************
+ * Callback functions
+ **********************************************************************************************************************/
+/* INT_0 callback function for the PINT component */
+extern void PINT_CALLBACK0_SW2(pint_pin_int_t,uint32_t);
+/* INT_1 callback function for the PINT component */
+extern void PINT_CALLBACK1_EXT_SW(pint_pin_int_t,uint32_t);
+
+/***********************************************************************************************************************
  * Initialization functions
  **********************************************************************************************************************/
 void BOARD_InitPeripherals(void);
 void BOARD_H2GO_Init_RPM_Peripherals(void);
+void BOARD_H2GO_Init_Button_Peripherals(void);
 
 /***********************************************************************************************************************
  * BOARD_InitBootPeripherals function
