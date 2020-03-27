@@ -84,6 +84,7 @@ void BOARD_BootClockFRO18M(void)
     CLOCK_Select(kEXT_Clk_From_SysOsc);                     /*!<select external clock source to sys_osc */
     CLOCK_SetMainClkSrc(kCLOCK_MainClkSrcFro);            /*!< select fro for main clock */
     CLOCK_Select(kI2C0_Clk_From_MainClk);                  /*!< select main clk for I2C0 */
+    CLOCK_Select(kSPI1_Clk_From_MainClk);                 /*!< select main clock to SPI1. */
     CLOCK_SetCoreSysClkDiv(1U);
     /*!< Set SystemCoreClock variable. */
     SystemCoreClock = BOARD_BOOTCLOCKFRO18M_CORE_CLOCK;

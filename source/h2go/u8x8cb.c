@@ -11,13 +11,19 @@
 #include <pin_mux.h>
 #include <fsl_gpio.h>
 #include <fsl_i2c.h>
+#include <fsl_spi.h>
 #include <fsl_debug_console.h>
 
 #include "systick_delay.h"
 #include "u8g2/u8x8.h"
 
+#include <peripherals.h>
+
 #define EXAMPLE_I2C_MASTER_BASE (I2C0_BASE)
 #define EXAMPLE_I2C_MASTER ( (I2C_Type *) EXAMPLE_I2C_MASTER_BASE )
+
+#define OLED_SPI_MASTER SPI_MASTER
+
 
 uint8_t u8x8_gpio_and_delay_h2go(u8x8_t *u8x8, uint8_t msg, uint8_t arg_int, void *arg_ptr)
 {
@@ -168,3 +174,126 @@ uint8_t u8x8_byte_i2c_h2go(u8x8_t *u8x8, uint8_t msg, uint8_t arg_int, void *arg
 	}
 	return 1;
 }
+
+uint8_t u8x8_gpio_and_delay_spi(u8x8_t *u8x8, uint8_t msg, uint8_t arg_int, void *arg_ptr)
+{
+	switch(msg)
+	{
+	case U8X8_MSG_GPIO_AND_DELAY_INIT:	// called once during init phase of u8g2/u8x8
+	    break;							// can be used to setup pins
+	case U8X8_MSG_DELAY_NANO:			// delay arg_int * 1 nano second
+	    break;
+	case U8X8_MSG_DELAY_100NANO:		// delay arg_int * 100 nano seconds
+	    break;
+	case U8X8_MSG_DELAY_10MICRO:		// delay arg_int * 10 micro seconds
+	    break;
+	case U8X8_MSG_DELAY_MILLI:			// delay arg_int * 1 milli second
+	    break;
+	case U8X8_MSG_DELAY_I2C:				// arg_int is the I2C speed in 100KHz, e.g. 4 = 400 KHz
+	    break;							// arg_int=1: delay by 5us, arg_int = 4: delay by 1.25us
+	case U8X8_MSG_GPIO_D0:				// D0 or SPI clock pin: Output level in arg_int
+	//case U8X8_MSG_GPIO_SPI_CLOCK:
+	    break;
+	case U8X8_MSG_GPIO_D1:				// D1 or SPI data pin: Output level in arg_int
+	//case U8X8_MSG_GPIO_SPI_DATA:
+	    break;
+	case U8X8_MSG_GPIO_D2:				// D2 pin: Output level in arg_int
+	    break;
+	case U8X8_MSG_GPIO_D3:				// D3 pin: Output level in arg_int
+	    break;
+	case U8X8_MSG_GPIO_D4:				// D4 pin: Output level in arg_int
+	    break;
+	case U8X8_MSG_GPIO_D5:				// D5 pin: Output level in arg_int
+	    break;
+	case U8X8_MSG_GPIO_D6:				// D6 pin: Output level in arg_int
+	    break;
+	case U8X8_MSG_GPIO_D7:				// D7 pin: Output level in arg_int
+	    break;
+	case U8X8_MSG_GPIO_E:				// E/WR pin: Output level in arg_int
+	    break;
+	case U8X8_MSG_GPIO_CS:				// CS (chip select) pin: Output level in arg_int
+	    break;
+	case U8X8_MSG_GPIO_DC:				// DC (data/cmd, A0, register select) pin: Output level in arg_int
+		break;
+	case U8X8_MSG_GPIO_RESET:			// Reset pin: Output level in arg_int
+		if (arg_int == 0) {
+			// sending command
+			GPIO_PortClear(BOARD_OLED_RST_GPIO ,BOARD_OLED_RST_GPIO_PORT, 1 << BOARD_OLED_RST_GPIO_PIN); // RST LOW = Assert RST
+		    SysTick_Delay_Milliseconds(10U);  // Delay 10ms
+		} else {
+			// sending data
+			GPIO_PortSet(BOARD_OLED_RST_GPIO ,BOARD_OLED_RST_GPIO_PORT, 1 << BOARD_OLED_RST_GPIO_PIN);   // RST HIGH
+		}
+	    break;
+	case U8X8_MSG_GPIO_CS1:				// CS1 (chip select) pin: Output level in arg_int
+	  break;
+	case U8X8_MSG_GPIO_CS2:				// CS2 (chip select) pin: Output level in arg_int
+	  break;
+	case U8X8_MSG_GPIO_I2C_CLOCK:		// arg_int=0: Output low at I2C clock pin
+	  break;							// arg_int=1: Input dir with pullup high for I2C clock pin
+	case U8X8_MSG_GPIO_I2C_DATA:			// arg_int=0: Output low at I2C data pin
+	  break;							// arg_int=1: Input dir with pullup high for I2C data pin
+	case U8X8_MSG_GPIO_MENU_SELECT:
+	  u8x8_SetGPIOResult(u8x8, /* get menu select pin state */ 0);
+	  break;
+	case U8X8_MSG_GPIO_MENU_NEXT:
+	  u8x8_SetGPIOResult(u8x8, /* get menu next pin state */ 0);
+	  break;
+	case U8X8_MSG_GPIO_MENU_PREV:
+	  u8x8_SetGPIOResult(u8x8, /* get menu prev pin state */ 0);
+	  break;
+	case U8X8_MSG_GPIO_MENU_HOME:
+	  u8x8_SetGPIOResult(u8x8, /* get menu home pin state */ 0);
+	  break;
+	default:
+	  u8x8_SetGPIOResult(u8x8, 1);			// default return value
+	  break;
+  }
+  return 1;
+}
+// setup SPI transfer for u8g2 library, based on polled_master example from NXP SDK
+uint8_t u8x8_byte_LPC845_hw_spi(u8x8_t *u8x8, uint8_t msg, uint8_t arg_int, void *arg_ptr)
+{
+    uint8_t *data;
+	spi_transfer_t xfer = {0};
+
+    switch(msg)
+    {
+    //Send one or more bytes, located at arg_ptr, arg_int contains the number of bytes.
+	case U8X8_MSG_BYTE_SEND:
+		data = (uint8_t *)arg_ptr;
+	    /*Start Transfer*/
+	    xfer.txData      = data;
+	    xfer.rxData      = 0U;
+	    xfer.dataSize    = arg_int;
+		xfer.configFlags = kSPI_EndOfTransfer | kSPI_EndOfFrame |  kSPI_ReceiveIgnore;
+		/* Transfer data in polling mode. */
+		SPI_MasterTransferBlocking(OLED_SPI_MASTER, &xfer);
+		break;
+
+	//Send once during the init phase of the display.
+	case U8X8_MSG_BYTE_INIT:
+	    break;
+
+	//Set the level of the data/command pin. arg_int contains the expected output level.
+	case U8X8_MSG_BYTE_SET_DC:
+        if (arg_int == 0) {
+        	// sending command
+    		GPIO_PortClear(BOARD_OLED_DC_GPIO ,BOARD_OLED_DC_GPIO_PORT, 1 << BOARD_OLED_DC_GPIO_PIN); // DC LOW
+        } else {
+        	// sending data
+    		GPIO_PortSet(BOARD_OLED_DC_GPIO ,BOARD_OLED_DC_GPIO_PORT, 1 << BOARD_OLED_DC_GPIO_PIN); // DC HIGH
+        }
+		break;
+
+	case U8X8_MSG_BYTE_START_TRANSFER:
+	    break;
+
+	case U8X8_MSG_BYTE_END_TRANSFER:
+	    break;
+	default:
+	    return 0;
+	}
+    return 1;
+}
+

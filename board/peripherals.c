@@ -78,12 +78,37 @@ void I2C0_init(void) {
 }
 
 /***********************************************************************************************************************
+ * SPI1 initialization code
+ **********************************************************************************************************************/
+
+void SPI1MasterInit(void)
+{
+    spi_master_config_t userConfig = {0};
+    uint32_t srcFreq               = 0U;
+    /* Note: The slave board using interrupt way, slave will spend more time to write data
+     *       to TX register, to prevent TX data missing in slave, we will add some delay between
+     *       frames and capture data at the second edge, this operation will make the slave
+     *       has more time to prepare the data.
+     */
+    SPI_MasterGetDefaultConfig(&userConfig);
+    userConfig.baudRate_Bps           = SPI_MASTER_BAUDRATE;
+    userConfig.sselNumber             = SPI_MASTER_SSEL;
+    userConfig.clockPhase             = kSPI_ClockPhaseFirstEdge;
+    userConfig.delayConfig.frameDelay = 0xFU;
+    srcFreq                           = SPI_MASTER_CLK_FREQ;
+    SPI_MasterInit(SPI_MASTER, &userConfig, srcFreq);
+}
+
+/***********************************************************************************************************************
  * Initialization functions
  **********************************************************************************************************************/
 void BOARD_InitPeripherals(void)
 {
   /* Initialize components */
   I2C0_init();
+
+  /* Initialize the SPI master with configuration. */
+  SPI1MasterInit();
 }
 
 /***********************************************************************************************************************

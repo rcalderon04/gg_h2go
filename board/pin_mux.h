@@ -171,6 +171,33 @@ void BOARD_InitBUTTONsPins(void); /* Function assigned for the Cortex-M0P */
  */
 void BOARD_H2GO_InitI2CPINS(void); /* Function assigned for the Cortex-M0P */
 
+/*! @name PIO0_16 (number 19), J1[10]/P0_16
+  @{ */
+#define BOARD_OLED_DC_GPIO GPIO /*!<@brief GPIO device name: GPIO */
+#define BOARD_OLED_DC_GPIO_PORT 0U   /*!<@brief PORT device index: 0 */
+#define BOARD_OLED_DC_GPIO_PIN 16U   /*!<@brief PIO0 GPIO pin index: 16 */
+                                            /* @} */
+
+/*! @name PIO1_14 (number 22), J1[9]/P1_14
+  @{ */
+#define BOARD_OLED_RST_GPIO GPIO /*!<@brief GPIO device name: GPIO */
+#define BOARD_OLED_RST_GPIO_PORT 1U   /*!<@brief PORT device index: 1 */
+#define BOARD_OLED_RST_GPIO_PIN 14U   /*!<@brief PIO1 GPIO pin index: 14 */
+                                            /* @} */
+
+/*! @name PIO1_18 (number 43), P3[42]/J1[8]/P1_18-SPI1_SSEL0
+  @{ */
+#define BOARD_OLED_CS_GPIO GPIO /*!<@brief GPIO device name: GPIO */
+#define BOARD_OLED_CS_GPIO_PORT 1U   /*!<@brief PORT device index: 1 */
+#define BOARD_OLED_CS_GPIO_PIN 18U   /*!<@brief PIO1 GPIO pin index: 18 */
+                                            /* @} */
+
+/*!
+ * @brief Configures pin routing and optionally pin electrical features.
+ *
+ */
+void BOARD_H2GO_InitSPI_OLED_PINS(void); /* Function assigned for the Cortex-M0P */
+
 #if defined(__cplusplus)
 }
 #endif

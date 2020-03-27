@@ -84,8 +84,17 @@ void unit_test_oled()	{
 	disp_init();
 
 	// draw main screen
-	//disp_screen_main();
+	disp_screen_blank();
+    SysTick_Delay_Milliseconds(1000U);
+	disp_screen_main();
+    SysTick_Delay_Milliseconds(1000U);
+	disp_screen_blank();
+    SysTick_Delay_Milliseconds(1000U);
 	disp_screen_logo();
+    SysTick_Delay_Milliseconds(1000U);
+	disp_screen_blank();
+    SysTick_Delay_Milliseconds(1000U);
+	disp_screen_allwhite();
 
 
     PRINTF("done\n");
