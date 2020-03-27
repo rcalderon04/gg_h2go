@@ -171,11 +171,11 @@ void BOARD_InitBUTTONsPins(void); /* Function assigned for the Cortex-M0P */
  */
 void BOARD_H2GO_InitI2CPINS(void); /* Function assigned for the Cortex-M0P */
 
-/*! @name PIO0_16 (number 19), J1[10]/P0_16
+/*! @name PIO0_28 (number 10), J2[2]/P0_28
   @{ */
 #define BOARD_OLED_DC_GPIO GPIO /*!<@brief GPIO device name: GPIO */
 #define BOARD_OLED_DC_GPIO_PORT 0U   /*!<@brief PORT device index: 0 */
-#define BOARD_OLED_DC_GPIO_PIN 16U   /*!<@brief PIO0 GPIO pin index: 16 */
+#define BOARD_OLED_DC_GPIO_PIN 28U   /*!<@brief PIO0 GPIO pin index: 28 */
                                             /* @} */
 
 /*! @name PIO1_14 (number 22), J1[9]/P1_14

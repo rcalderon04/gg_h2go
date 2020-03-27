@@ -30,7 +30,7 @@ extern "C" {
 /* BOARD_InitPeripherals defines for SPI1 */
 #define SPI_MASTER SPI1
 #define SPI_MASTER_CLK_FREQ CLOCK_GetFreq(kCLOCK_MainClk)
-#define SPI_MASTER_BAUDRATE 1000000U
+#define SPI_MASTER_BAUDRATE 10000000U
 #define SPI_MASTER_SSEL kSPI_Ssel0Assert
 
 

@@ -558,7 +558,7 @@ void BOARD_H2GO_InitSPI_OLED_PINS(void)
         .pinDirection = kGPIO_DigitalOutput,
         .outputLogic = 0U,
     };
-    /* Initialize GPIO functionality on pin PIO0_16 (pin 19)  */
+    /* Initialize GPIO functionality on pin PIO0_28 (pin 10)  */
 	GPIO_PinInit(BOARD_OLED_DC_GPIO,BOARD_OLED_DC_GPIO_PORT,BOARD_OLED_DC_GPIO_PIN, &oled_DC_config);
 
     gpio_pin_config_t oled_RST_config = {
