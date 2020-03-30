@@ -686,46 +686,6 @@
                         <data type="Frequency" unit="Hz">0</data>
                      </feature>
                   </dependency>
-                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="SCT0.out.0" description="Signal output 0 of the peripheral SCT0 is not routed. Problem must be resolved in another tool." problem_level="1" source="Peripherals:BOARD_H2GO_Init_RPM_Peripherals">
-                     <feature name="routed" evaluation="equal">
-                        <data type="Boolean">true</data>
-                     </feature>
-                  </dependency>
-                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="SCT0.out.1" description="Signal output 1 of the peripheral SCT0 is not routed. Problem must be resolved in another tool." problem_level="1" source="Peripherals:BOARD_H2GO_Init_RPM_Peripherals">
-                     <feature name="routed" evaluation="equal">
-                        <data type="Boolean">true</data>
-                     </feature>
-                  </dependency>
-                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="SCT0.in.0" description="Signal input 0 of the peripheral SCT0 is not routed. Problem must be resolved in another tool." problem_level="1" source="Peripherals:BOARD_H2GO_Init_RPM_Peripherals">
-                     <feature name="routed" evaluation="equal">
-                        <data type="Boolean">true</data>
-                     </feature>
-                  </dependency>
-                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="SCT0.out.1" description="Signal output 1 of the peripheral SCT0 is not routed. Problem must be resolved in another tool." problem_level="1" source="Peripherals:BOARD_H2GO_Init_RPM_Peripherals">
-                     <feature name="routed" evaluation="equal">
-                        <data type="Boolean">true</data>
-                     </feature>
-                  </dependency>
-                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="SCT0.in.0" description="Signal input 0 of the peripheral SCT0 is not routed. Problem must be resolved in another tool." problem_level="1" source="Peripherals:BOARD_H2GO_Init_RPM_Peripherals">
-                     <feature name="routed" evaluation="equal">
-                        <data type="Boolean">true</data>
-                     </feature>
-                  </dependency>
-                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="SCT0.out.0" description="Signal output 0 of the peripheral SCT0 is not routed. Problem must be resolved in another tool." problem_level="1" source="Peripherals:BOARD_H2GO_Init_RPM_Peripherals">
-                     <feature name="routed" evaluation="equal">
-                        <data type="Boolean">true</data>
-                     </feature>
-                  </dependency>
-                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="SCT0.in.0" description="Signal input 0 of the peripheral SCT0 is not routed. Problem must be resolved in another tool." problem_level="1" source="Peripherals:BOARD_H2GO_Init_RPM_Peripherals">
-                     <feature name="routed" evaluation="equal">
-                        <data type="Boolean">true</data>
-                     </feature>
-                  </dependency>
-                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="SCT0.out.0" description="Signal output 0 of the peripheral SCT0 is not routed. Problem must be resolved in another tool." problem_level="1" source="Peripherals:BOARD_H2GO_Init_RPM_Peripherals">
-                     <feature name="routed" evaluation="equal">
-                        <data type="Boolean">true</data>
-                     </feature>
-                  </dependency>
                </dependencies>
                <instances>
                   <instance name="SCT0" uuid="6279b5f2-db6a-43ed-b1ec-b04ae92de5ec" type="sctimer" type_id="sctimer_90afed1589e477b2ea2e4716f6f2b403" mode="basic" peripheral="SCT0" enabled="true" comment="" custom_name_enabled="false">
@@ -739,130 +699,33 @@
                            <setting name="enableCounterUnify" value="true"/>
                            <setting name="enableBidirection_l" value="false"/>
                            <setting name="enableBidirection_h" value="false"/>
-                           <setting name="prescale_l" value="180"/>
+                           <setting name="prescale_l" value="181"/>
                            <setting name="prescale_h" value="1"/>
                            <set name="outInitState">
                               <selected/>
                            </set>
                            <set name="inputsync">
-                              <selected/>
+                              <selected>
+                                 <id>SCTIMER_INPUTSYNC_0_MASK</id>
+                                 <id>SCTIMER_INPUTSYNC_1_MASK</id>
+                                 <id>SCTIMER_INPUTSYNC_2_MASK</id>
+                                 <id>SCTIMER_INPUTSYNC_3_MASK</id>
+                              </selected>
                            </set>
                         </struct>
-                        <setting name="enableIRQ" value="true"/>
+                        <setting name="enableIRQ" value="false"/>
                         <struct name="interrupt">
                            <setting name="IRQn" value="SCT0_IRQn"/>
                            <setting name="enable_priority" value="true"/>
                            <setting name="priority" value="0"/>
                            <setting name="enable_custom_name" value="false"/>
                         </struct>
-                        <setting name="enableLTimer" value="true"/>
+                        <setting name="enableLTimer" value="false"/>
                         <setting name="enableHTimer" value="false"/>
                         <array name="pwms"/>
                         <setting name="pwmMode" value="kSCTIMER_EdgeAlignedPwm"/>
                         <setting name="pwmFrequency" value="0"/>
-                        <array name="events">
-                           <struct name="0">
-                              <setting name="type" value="kSCTIMER_MatchEventOnly"/>
-                              <setting name="matchValue" value="1000000"/>
-                              <setting name="counter" value="kSCTIMER_Counter_L"/>
-                              <array name="actions">
-                                 <struct name="0">
-                                    <setting name="action" value="CounterLimit"/>
-                                    <setting name="counter" value="kSCTIMER_Counter_L"/>
-                                 </struct>
-                                 <struct name="1">
-                                    <setting name="action" value="OutputClear"/>
-                                    <setting name="output" value="kSCTIMER_Out_0"/>
-                                 </struct>
-                                 <struct name="2">
-                                    <setting name="action" value="OutputClear"/>
-                                    <setting name="output" value="kSCTIMER_Out_1"/>
-                                 </struct>
-                              </array>
-                           </struct>
-                           <struct name="1">
-                              <setting name="type" value="kSCTIMER_InputRiseEvent"/>
-                              <setting name="input" value="kSCTIMER_Input_0"/>
-                              <array name="actions">
-                                 <struct name="0">
-                                    <setting name="action" value="CounterLimit"/>
-                                    <setting name="counter" value="kSCTIMER_Counter_L"/>
-                                 </struct>
-                                 <struct name="1">
-                                    <setting name="action" value="OutputSet"/>
-                                    <setting name="output" value="kSCTIMER_Out_1"/>
-                                 </struct>
-                              </array>
-                           </struct>
-                           <struct name="2">
-                              <setting name="type" value="kSCTIMER_MatchEventOnly"/>
-                              <setting name="matchValue" value="1000"/>
-                              <setting name="counter" value="kSCTIMER_Counter_L"/>
-                              <array name="actions">
-                                 <struct name="0">
-                                    <setting name="action" value="NextState"/>
-                                    <setting name="nextState" value="1"/>
-                                 </struct>
-                              </array>
-                           </struct>
-                           <struct name="3">
-                              <setting name="type" value="kSCTIMER_InputFallEvent"/>
-                              <setting name="input" value="kSCTIMER_Input_0"/>
-                              <array name="actions">
-                                 <struct name="0">
-                                    <setting name="action" value="NextState"/>
-                                    <setting name="nextState" value="0"/>
-                                 </struct>
-                                 <struct name="1">
-                                    <setting name="action" value="OutputSet"/>
-                                    <setting name="output" value="kSCTIMER_Out_0"/>
-                                 </struct>
-                              </array>
-                           </struct>
-                           <struct name="4">
-                              <setting name="type" value="kSCTIMER_MatchEventOnly"/>
-                              <setting name="matchValue" value="900000"/>
-                              <setting name="counter" value="kSCTIMER_Counter_L"/>
-                              <array name="actions">
-                                 <struct name="0">
-                                    <setting name="action" value="NextState"/>
-                                    <setting name="nextState" value="0"/>
-                                 </struct>
-                              </array>
-                           </struct>
-                           <struct name="5">
-                              <setting name="type" value="kSCTIMER_InputFallEvent"/>
-                              <setting name="input" value="kSCTIMER_Input_0"/>
-                              <array name="actions">
-                                 <struct name="0">
-                                    <setting name="action" value="OutputClear"/>
-                                    <setting name="output" value="kSCTIMER_Out_0"/>
-                                 </struct>
-                              </array>
-                           </struct>
-                        </array>
-                        <array name="states">
-                           <struct name="0">
-                              <set name="events">
-                                 <selected>
-                                    <id>event0</id>
-                                    <id>event1</id>
-                                    <id>event2</id>
-                                    <id>event5</id>
-                                 </selected>
-                              </set>
-                           </struct>
-                           <struct name="1">
-                              <set name="events">
-                                 <selected>
-                                    <id>event0</id>
-                                    <id>event1</id>
-                                    <id>event3</id>
-                                    <id>event4</id>
-                                 </selected>
-                              </set>
-                           </struct>
-                        </array>
+                        <array name="events"/>
                      </config_set>
                   </instance>
                </instances>
@@ -872,7 +735,7 @@
             <component name="system" uuid="468b7664-08bd-41da-80b9-665ee44e0095" type_id="system_54b53072540eeeb8f8e9343e71f28176">
                <config_set_global name="global_system_definitions"/>
             </component>
-            <component name="msg" uuid="0e4e8e70-e3fb-493c-ae8b-48d5fde30db0" type_id="msg_6e2baaf3b97dbeef01c0043275f9a0e7">
+            <component name="msg" uuid="84ae21fd-1328-4a6f-9f66-eeeb53956788" type_id="msg_6e2baaf3b97dbeef01c0043275f9a0e7">
                <config_set_global name="global_messages"/>
             </component>
          </components>

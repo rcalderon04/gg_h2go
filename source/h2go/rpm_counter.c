@@ -26,28 +26,15 @@ void SCT_CALLBACK_event0();
 void SCT_CALLBACK_event1();
 
 void h2go_rpm_counter_init()	{
+	uint32_t SCT0_event[3];	// SCTIMER will have 3 events configured
+
 	// this function will call ConfigTools pin setup for rpm-measurement
     INPUTMUX_Init( (INPUTMUX_Type *) INPUTMUX_BASE);						//<---- ADDED BY SG, the ConfigTools did not do this and it is needed
 	BOARD_H2GO_INIT_RPM_PINS();			//<--- setup the input pin to the SCTIMER (as configured by ConfigTools)
 
-	// we do not use the ConfigTools setup because they do not work properly!!
-	//BOARD_H2GO_Init_RPM_Peripherals();
-
-	const sctimer_config_t SCT0_initConfig = {
-	  .enableCounterUnify = true,
-	  .clockMode = kSCTIMER_System_ClockMode,
-	  .clockSelect = kSCTIMER_Clock_On_Rise_Input_0,
-	  .enableBidirection_l = false,
-	  .enableBidirection_h = false,
-	  .prescale_l = 180U,		//<--- with 18 MHz clock input, this produces a 100 kHz tick-rate for the SCTIMER
-	  .prescale_h = 0U,
-	  .outInitState = 0U,
-	  .inputsync = 0b1111		//<--- SIMON painstakingly found out that this is required for the input capture events not to be double-triggered
-	};
-	uint32_t SCT0_event[3];	// SCTIMER will have 3 events configured
-
+	// ConfigTools peripheral-setup has been setup to perform a minimal setup. Run that here
 	// INIT the SCTIMER peripheral
-	SCTIMER_Init(SCT0_PERIPHERAL, &SCT0_initConfig);
+	BOARD_H2GO_Init_RPM_Peripherals();
 
 	// CREATE EVENT 0 - this event will fire if the counter runs too-long (no more input to the PWM register, motorcycle stopped, etc)
 	uint8_t current_event = 0;

@@ -40,13 +40,20 @@ extern "C" {
 #define SCT0_IRQ_PRIORITY 0
 /* SCT0 interrupt handler identifier. */
 #define SCT0_IRQHANDLER SCT0_IRQHandler
+/* Sync input 0 mask */
+#define SCT0_INPUTSYNC_0 (1U << 0U)
+/* Sync input 1 mask */
+#define SCT0_INPUTSYNC_1 (1U << 1U)
+/* Sync input 2 mask */
+#define SCT0_INPUTSYNC_2 (1U << 2U)
+/* Sync input 3 mask */
+#define SCT0_INPUTSYNC_3 (1U << 3U)
 
 /***********************************************************************************************************************
  * Global variables
  **********************************************************************************************************************/
 extern const i2c_master_config_t I2C0_config;
 extern const sctimer_config_t SCT0_initConfig;
-extern uint32_t SCT0_event[6];
 
 /***********************************************************************************************************************
  * Initialization functions
