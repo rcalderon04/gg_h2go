@@ -10,6 +10,8 @@
 #include "fsl_pint.h"
 #include "pin_mux.h"
 
+#include "peripherals.h"	// for the ConfigTools init functions
+
 void unit_test_buttons()	{
 	PRINTF("UNIT TEST: buttons/switches....");
 
