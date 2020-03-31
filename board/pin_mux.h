@@ -171,26 +171,43 @@ void BOARD_InitBUTTONsPins(void); /* Function assigned for the Cortex-M0P */
  */
 void BOARD_H2GO_InitI2CPINS(void); /* Function assigned for the Cortex-M0P */
 
-/*! @name PIO0_28 (number 10), J2[2]/P0_28
+/*! @name PIO0_6 (number 46), P3[7]/J1[5]/P0_6-SPI1_SCK
   @{ */
-#define BOARD_OLED_DC_GPIO GPIO /*!<@brief GPIO device name: GPIO */
-#define BOARD_OLED_DC_GPIO_PORT 0U   /*!<@brief PORT device index: 0 */
-#define BOARD_OLED_DC_GPIO_PIN 28U   /*!<@brief PIO0 GPIO pin index: 28 */
-                                            /* @} */
+#define BOARD_H2GO_INITSPI_OLED_PINS_SPI1_CLK_PORT 0U /*!<@brief PORT device index: 0 */
+#define BOARD_H2GO_INITSPI_OLED_PINS_SPI1_CLK_PIN 6U /*!<@brief PIO0 GPIO pin index: 6 */
+                                                     /* @} */
 
-/*! @name PIO1_14 (number 22), J1[9]/P1_14
+/*! @name PIO0_7 (number 45), P3[6]/J1[6]/P0_7-SPI1_MISO
   @{ */
-#define BOARD_OLED_RST_GPIO GPIO /*!<@brief GPIO device name: GPIO */
-#define BOARD_OLED_RST_GPIO_PORT 1U   /*!<@brief PORT device index: 1 */
-#define BOARD_OLED_RST_GPIO_PIN 14U   /*!<@brief PIO1 GPIO pin index: 14 */
-                                            /* @} */
+#define BOARD_H2GO_INITSPI_OLED_PINS_SPI1_MISO_PORT 0U /*!<@brief PORT device index: 0 */
+#define BOARD_H2GO_INITSPI_OLED_PINS_SPI1_MISO_PIN 7U /*!<@brief PIO0 GPIO pin index: 7 */
+                                                      /* @} */
+
+/*! @name PIO1_19 (number 44), P3[5]/J1[7]/P1_19-SPI1_MOSI
+  @{ */
+#define BOARD_H2GO_INITSPI_OLED_PINS_SPI1_MOSI_PORT 1U /*!<@brief PORT device index: 1 */
+#define BOARD_H2GO_INITSPI_OLED_PINS_SPI1_MOSI_PIN 19U /*!<@brief PIO1 GPIO pin index: 19 */
+                                                       /* @} */
 
 /*! @name PIO1_18 (number 43), P3[42]/J1[8]/P1_18-SPI1_SSEL0
   @{ */
-#define BOARD_OLED_CS_GPIO GPIO /*!<@brief GPIO device name: GPIO */
-#define BOARD_OLED_CS_GPIO_PORT 1U   /*!<@brief PORT device index: 1 */
-#define BOARD_OLED_CS_GPIO_PIN 18U   /*!<@brief PIO1 GPIO pin index: 18 */
-                                            /* @} */
+#define BOARD_H2GO_INITSPI_OLED_PINS_SPI1_SSEL0_PORT 1U /*!<@brief PORT device index: 1 */
+#define BOARD_H2GO_INITSPI_OLED_PINS_SPI1_SSEL0_PIN 18U /*!<@brief PIO1 GPIO pin index: 18 */
+                                                        /* @} */
+
+/*! @name PIO1_14 (number 22), J1[9]/P1_14
+  @{ */
+#define BOARD_H2GO_INITSPI_OLED_PINS_OLED_RST_GPIO GPIO /*!<@brief GPIO device name: GPIO */
+#define BOARD_H2GO_INITSPI_OLED_PINS_OLED_RST_PORT 1U   /*!<@brief PORT device index: 1 */
+#define BOARD_H2GO_INITSPI_OLED_PINS_OLED_RST_PIN 14U   /*!<@brief PIO1 GPIO pin index: 14 */
+                                                        /* @} */
+
+/*! @name PIO0_28 (number 10), J2[2]/P0_28
+  @{ */
+#define BOARD_H2GO_INITSPI_OLED_PINS_OLED_CD_GPIO GPIO /*!<@brief GPIO device name: GPIO */
+#define BOARD_H2GO_INITSPI_OLED_PINS_OLED_CD_PORT 0U   /*!<@brief PORT device index: 0 */
+#define BOARD_H2GO_INITSPI_OLED_PINS_OLED_CD_PIN 28U   /*!<@brief PIO0 GPIO pin index: 28 */
+                                                       /* @} */
 
 /*!
  * @brief Configures pin routing and optionally pin electrical features.

@@ -80,23 +80,60 @@ void I2C0_init(void) {
 /***********************************************************************************************************************
  * SPI1 initialization code
  **********************************************************************************************************************/
+/* clang-format off */
+/* TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
+instance:
+- name: 'SPI1'
+- type: 'lpc_minispi'
+- mode: 'polling'
+- custom_name_enabled: 'false'
+- type_id: 'lpc_minispi_f45b6e04ed20bff9f52c4f4d863b265d'
+- functional_group: 'BOARD_InitPeripherals'
+- peripheral: 'SPI1'
+- config_sets:
+  - fsl_spi:
+    - spiConfig:
+      - spi_mode: 'kSPI_Master'
+      - clockSource: 'FunctionClock'
+      - clockSourceFreq: 'BOARD_BootClockFRO18M'
+      - spi_master_config:
+        - baudRate_Bps: '10000000'
+        - clockPolarity: 'kSPI_ClockPolarityActiveHigh'
+        - clockPhase: 'kSPI_ClockPhaseFirstEdge'
+        - direction: 'kSPI_MsbFirst'
+        - dataWidth_enum: 'kSPI_Data8Bits'
+        - sselNumber: 'kSPI_Ssel0Assert'
+        - sselPol: 'false'
+        - enableLoopback: 'false'
+        - enableMaster: 'true'
+        - delayConfig:
+          - preDelay: '0'
+          - postDelay: '0'
+          - frameDelay: '0'
+          - transferDelay: '0'
+ * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
+/* clang-format on */
+const spi_master_config_t SPI1_config = {
+  .baudRate_Bps = 10000000,
+  .clockPolarity = kSPI_ClockPolarityActiveHigh,
+  .clockPhase = kSPI_ClockPhaseFirstEdge,
+  .direction = kSPI_MsbFirst,
+  .dataWidth = 7,
+  .sselNumber = kSPI_Ssel0Assert,
+  .sselPolarity = kSPI_SpolActiveAllLow,
+  .enableLoopback = false,
+  .enableMaster = true,
+  .delayConfig = {
+    .preDelay = 0,
+    .postDelay = 0,
+    .frameDelay = 0,
+    .transferDelay = 0
+  }
+};
 
-void SPI1MasterInit(void)
-{
-    spi_master_config_t userConfig = {0};
-    uint32_t srcFreq               = 0U;
-    /* Note: The slave board using interrupt way, slave will spend more time to write data
-     *       to TX register, to prevent TX data missing in slave, we will add some delay between
-     *       frames and capture data at the second edge, this operation will make the slave
-     *       has more time to prepare the data.
-     */
-    SPI_MasterGetDefaultConfig(&userConfig);
-    userConfig.baudRate_Bps           = SPI_MASTER_BAUDRATE;
-    userConfig.sselNumber             = SPI_MASTER_SSEL;
-    userConfig.clockPhase             = kSPI_ClockPhaseFirstEdge;
-    userConfig.delayConfig.frameDelay = 0xFU;
-    srcFreq                           = SPI_MASTER_CLK_FREQ;
-    SPI_MasterInit(SPI_MASTER, &userConfig, srcFreq);
+void SPI1_init(void) {
+  /* Initialization function */
+  SPI_MasterInit(SPI1_PERIPHERAL, &SPI1_config, SPI1_CLOCK_SOURCE);
 }
 
 /***********************************************************************************************************************
@@ -106,9 +143,7 @@ void BOARD_InitPeripherals(void)
 {
   /* Initialize components */
   I2C0_init();
-
-  /* Initialize the SPI master with configuration. */
-  SPI1MasterInit();
+  SPI1_init();
 }
 
 /***********************************************************************************************************************

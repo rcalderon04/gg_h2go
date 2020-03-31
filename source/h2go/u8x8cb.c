@@ -218,11 +218,15 @@ uint8_t u8x8_gpio_and_delay_spi(u8x8_t *u8x8, uint8_t msg, uint8_t arg_int, void
 	case U8X8_MSG_GPIO_RESET:			// Reset pin: Output level in arg_int
 		if (arg_int == 0) {
 			// sending command
-			GPIO_PortClear(BOARD_OLED_RST_GPIO ,BOARD_OLED_RST_GPIO_PORT, 1 << BOARD_OLED_RST_GPIO_PIN); // RST LOW = Assert RST
+			GPIO_PortClear(BOARD_H2GO_INITSPI_OLED_PINS_OLED_RST_GPIO,
+					       BOARD_H2GO_INITSPI_OLED_PINS_OLED_RST_PORT,
+						   1 << BOARD_H2GO_INITSPI_OLED_PINS_OLED_RST_PIN); // RST LOW = Assert RST
 		    SysTick_Delay_Milliseconds(10U);  // Delay 10ms
 		} else {
 			// sending data
-			GPIO_PortSet(BOARD_OLED_RST_GPIO ,BOARD_OLED_RST_GPIO_PORT, 1 << BOARD_OLED_RST_GPIO_PIN);   // RST HIGH
+			GPIO_PortSet(BOARD_H2GO_INITSPI_OLED_PINS_OLED_RST_GPIO,
+					     BOARD_H2GO_INITSPI_OLED_PINS_OLED_RST_PORT,
+						 1 << BOARD_H2GO_INITSPI_OLED_PINS_OLED_RST_PIN);   // RST HIGH
 		}
 	    break;
 	case U8X8_MSG_GPIO_CS1:				// CS1 (chip select) pin: Output level in arg_int
@@ -268,7 +272,7 @@ uint8_t u8x8_byte_LPC845_hw_spi(u8x8_t *u8x8, uint8_t msg, uint8_t arg_int, void
 	    xfer.dataSize    = arg_int;
 		xfer.configFlags = kSPI_EndOfTransfer | kSPI_EndOfFrame |  kSPI_ReceiveIgnore;
 		/* Transfer data in polling mode. */
-		SPI_MasterTransferBlocking(OLED_SPI_MASTER, &xfer);
+		SPI_MasterTransferBlocking(SPI1_PERIPHERAL, &xfer);
 		break;
 
 	//Send once during the init phase of the display.
@@ -279,10 +283,14 @@ uint8_t u8x8_byte_LPC845_hw_spi(u8x8_t *u8x8, uint8_t msg, uint8_t arg_int, void
 	case U8X8_MSG_BYTE_SET_DC:
         if (arg_int == 0) {
         	// sending command
-    		GPIO_PortClear(BOARD_OLED_DC_GPIO ,BOARD_OLED_DC_GPIO_PORT, 1 << BOARD_OLED_DC_GPIO_PIN); // DC LOW
+    		GPIO_PortClear(BOARD_H2GO_INITSPI_OLED_PINS_OLED_CD_GPIO,
+    				       BOARD_H2GO_INITSPI_OLED_PINS_OLED_CD_PORT,
+						   1 << BOARD_H2GO_INITSPI_OLED_PINS_OLED_CD_PIN); // DC LOW
         } else {
         	// sending data
-    		GPIO_PortSet(BOARD_OLED_DC_GPIO ,BOARD_OLED_DC_GPIO_PORT, 1 << BOARD_OLED_DC_GPIO_PIN); // DC HIGH
+    		GPIO_PortSet(BOARD_H2GO_INITSPI_OLED_PINS_OLED_CD_GPIO,
+    				     BOARD_H2GO_INITSPI_OLED_PINS_OLED_CD_PORT,
+						 1 << BOARD_H2GO_INITSPI_OLED_PINS_OLED_CD_PIN); // DC HIGH
         }
 		break;
 

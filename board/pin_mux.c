@@ -27,7 +27,7 @@ pin_labels:
 - {pin_num: '2', pin_signal: PIO0_13/ADC_10, label: 'J3[8]/P0_13'}
 - {pin_num: '3', pin_signal: PIO1_9/CAPT_YH, label: 'U3[54]/C19/P3[27]/CAPT_Y_HIGH'}
 - {pin_num: '9', pin_signal: PIO1_12, label: 'J3[9]/P1_12-I2C_SCL1'}
-- {pin_num: '10', pin_signal: PIO0_28/WKTCLKIN, label: 'J2[2]/P0_28'}
+- {pin_num: '10', pin_signal: PIO0_28/WKTCLKIN, label: 'J2[2]/P0_28', identifier: OLED_CD}
 - {pin_num: '11', pin_signal: PIO1_13, label: 'J3[10]/P1_13-I2C_SDA1'}
 - {pin_num: '13', pin_signal: PIO0_31/CAPT_X0, label: 'P3[53]/P0_31-CAPT_X0'}
 - {pin_num: '15', pin_signal: PIO1_0/CAPT_X1, label: 'P3[52]/P1_0-CAPT_X1'}
@@ -37,7 +37,7 @@ pin_labels:
 - {pin_num: '19', pin_signal: PIO0_16, label: 'J1[10]/P0_16'}
 - {pin_num: '20', pin_signal: PIO1_2/CAPT_X3, label: 'P3[46]/P1_2'}
 - {pin_num: '21', pin_signal: PIO0_27, label: 'J3[2]/P0_27-SPI_MOSI'}
-- {pin_num: '22', pin_signal: PIO1_14, label: 'J1[9]/P1_14'}
+- {pin_num: '22', pin_signal: PIO1_14, label: 'J1[9]/P1_14', identifier: OLED_RST}
 - {pin_num: '23', pin_signal: PIO0_26, label: 'J3[3]/P0_26-SPI_MISO'}
 - {pin_num: '27', pin_signal: PIO0_25, label: 'J2[7]/P3[48]/P0_25-ISP_U_TXD'}
 - {pin_num: '28', pin_signal: PIO0_24, label: 'J2[8]/P3[49]/P0_24-ISP_U_RXD'}
@@ -49,10 +49,10 @@ pin_labels:
 - {pin_num: '34', pin_signal: PIO0_8/XTALIN, label: 'P3[12]/U4[27]/P0_8-LINK_nSLEEP'}
 - {pin_num: '35', pin_signal: PIO1_5/CAPT_X6, label: 'P3[8]/P1_5'}
 - {pin_num: '38', pin_signal: PIO1_6/CAPT_X7, label: 'P3[9]/P1_6'}
-- {pin_num: '43', pin_signal: PIO1_18, label: 'P3[42]/J1[8]/P1_18-SPI1_SSEL0'}
-- {pin_num: '44', pin_signal: PIO1_19, label: 'P3[5]/J1[7]/P1_19-SPI1_MOSI'}
-- {pin_num: '45', pin_signal: PIO0_7/ADC_0, label: 'P3[6]/J1[6]/P0_7-SPI1_MISO'}
-- {pin_num: '46', pin_signal: PIO0_6/ADC_1/ACMPVREF, label: 'P3[7]/J1[5]/P0_6-SPI1_SCK'}
+- {pin_num: '43', pin_signal: PIO1_18, label: 'P3[42]/J1[8]/P1_18-SPI1_SSEL0', identifier: SPI1_SSEL0}
+- {pin_num: '44', pin_signal: PIO1_19, label: 'P3[5]/J1[7]/P1_19-SPI1_MOSI', identifier: SPI1_MOSI}
+- {pin_num: '45', pin_signal: PIO0_7/ADC_0, label: 'P3[6]/J1[6]/P0_7-SPI1_MISO', identifier: SPI1_MISO}
+- {pin_num: '46', pin_signal: PIO0_6/ADC_1/ACMPVREF, label: 'P3[7]/J1[5]/P0_6-SPI1_SCK', identifier: SPI1_CLK}
 - {pin_num: '47', pin_signal: PIO1_7/CAPT_X8, label: 'P3[10]/P1_7'}
 - {pin_num: '49', pin_signal: PIO0_14/ACMP_I3/ADC_2, label: 'P3[15]/J6[1]/P0_14-ADC2-ACMP3'}
 - {pin_num: '50', pin_signal: PIO0_29/DACOUT_1, label: 'U1[3]/P0_29-DACOUT1'}
@@ -519,131 +519,54 @@ void BOARD_H2GO_InitI2CPINS(void)
 BOARD_H2GO_InitSPI_OLED_PINS:
 - options: {callFromInitBoot: 'true', coreID: core0, enableClock: 'true'}
 - pin_list:
-  - {pin_num: '45', peripheral: SPI1, signal: MISO, pin_signal: PIO0_7, mode: pullUp, invert: disabled, hysteresis: enabled, opendrain: disabled, smode: bypass,
-    clkdiv: div0}
-  - {pin_num: '44', peripheral: SPI1, signal: MOSI, pin_signal: PIO1_19, mode: pullUp, invert: disabled, hysteresis: enabled, opendrain: disabled, smode: bypass,
-    clkdiv: div0}
-  - {pin_num: '46', peripheral: SPI1, signal: SCK, pin_signal: PIO0_6, mode: pullUp, invert: disabled, hysteresis: enabled, opendrain: disabled, smode: bypass, clkdiv: div0}
-  - {pin_num: '43', peripheral: SPI1, signal: SSEL0 or CS, pin_signal: PIO1_18, mode: pullUp, invert: disabled, hysteresis: enabled, opendrain: disabled, smode: bypass,
-    clkdiv: div0}
-  - {pin_num: '22', peripheral: GPIO, signal: RST, pin_signal: PIO1_14, direction: OUTPUT, gpio_init_state: 'true', mode: pullUp, invert: disabled, hysteresis: enabled,
-    opendrain: disabled, smode: bypass, clkdiv: div0}
-  - {pin_num: '19', peripheral: GPIO, signal: DC, pin_signal: PIO0_16, direction: OUTPUT, gpio_init_state: 'false', mode: pullUp, invert: disabled, hysteresis: enabled,
-    opendrain: disabled, smode: bypass, clkdiv: div0}
+  - {pin_num: '46', peripheral: SPI1, signal: SCK, pin_signal: PIO0_6/ADC_1/ACMPVREF, direction: OUTPUT}
+  - {pin_num: '45', peripheral: SPI1, signal: MISO, pin_signal: PIO0_7/ADC_0, direction: INPUT}
+  - {pin_num: '44', peripheral: SPI1, signal: MOSI, pin_signal: PIO1_19, direction: OUTPUT}
+  - {pin_num: '43', peripheral: SPI1, signal: SSEL0, pin_signal: PIO1_18, direction: OUTPUT}
+  - {pin_num: '22', peripheral: GPIO, signal: 'PIO1, 14', pin_signal: PIO1_14, direction: OUTPUT, gpio_init_state: 'true'}
+  - {pin_num: '10', peripheral: GPIO, signal: 'PIO0, 28', pin_signal: PIO0_28/WKTCLKIN, direction: OUTPUT}
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS ***********
  */
 /* clang-format on */
 
 /* FUNCTION ************************************************************************************************************
  *
- * Function Name : BOARD_H2GO_InitSPIPINS
+ * Function Name : BOARD_H2GO_InitSPI_OLED_PINS
  * Description   : Configures pin routing and optionally pin electrical features.
  *
  * END ****************************************************************************************************************/
 /* Function assigned for the Cortex-M0P */
 void BOARD_H2GO_InitSPI_OLED_PINS(void)
 {
-    /* Enables clock for IOCON.: enable */
-    CLOCK_EnableClock(kCLOCK_Iocon);
+    /* Enables clock for switch matrix.: enable */
+    CLOCK_EnableClock(kCLOCK_Swm);
     /* Enables the clock for the GPIO0 module */
     CLOCK_EnableClock(kCLOCK_Gpio0);
     /* Enables the clock for the GPIO1 module */
     CLOCK_EnableClock(kCLOCK_Gpio1);
-    /* Enables clock for switch matrix.: enable */
-    CLOCK_EnableClock(kCLOCK_Swm);
 
-//	GPIO_PortInit(BOARD_OLED_CS_GPIO, BOARD_OLED_CS_GPIO_PORT);
-
-    gpio_pin_config_t oled_DC_config = {
+    gpio_pin_config_t OLED_CD_config = {
         .pinDirection = kGPIO_DigitalOutput,
         .outputLogic = 0U,
     };
     /* Initialize GPIO functionality on pin PIO0_28 (pin 10)  */
-	GPIO_PinInit(BOARD_OLED_DC_GPIO,BOARD_OLED_DC_GPIO_PORT,BOARD_OLED_DC_GPIO_PIN, &oled_DC_config);
+    GPIO_PinInit(BOARD_H2GO_INITSPI_OLED_PINS_OLED_CD_GPIO, BOARD_H2GO_INITSPI_OLED_PINS_OLED_CD_PORT, BOARD_H2GO_INITSPI_OLED_PINS_OLED_CD_PIN, &OLED_CD_config);
 
-    gpio_pin_config_t oled_RST_config = {
+    gpio_pin_config_t OLED_RST_config = {
         .pinDirection = kGPIO_DigitalOutput,
         .outputLogic = 1U,
     };
     /* Initialize GPIO functionality on pin PIO1_14 (pin 22)  */
-	GPIO_PinInit(BOARD_OLED_RST_GPIO,BOARD_OLED_RST_GPIO_PORT,BOARD_OLED_RST_GPIO_PIN, &oled_RST_config);
-
-    gpio_pin_config_t oled_CS_config = {
-        .pinDirection = kGPIO_DigitalOutput,
-        .outputLogic = 1U,
-    };
-    /* Initialize GPIO functionality on pin PIO1_18 (pin 43)  */
-	GPIO_PinInit(BOARD_OLED_CS_GPIO,BOARD_OLED_CS_GPIO_PORT,BOARD_OLED_CS_GPIO_PIN, &oled_CS_config);
-
-    const uint32_t SPI1_SCK_config = (/* Selects pull-up function */
-                                   IOCON_PIO_MODE_PULLUP |
-                                   /* Enable hysteresis */
-                                   IOCON_PIO_HYS_EN |
-                                   /* Input not invert */
-                                   IOCON_PIO_INV_DI |
-                                   /* Disables Open-drain function */
-                                   IOCON_PIO_OD_DI |
-                                   /* Bypass input filter */
-                                   IOCON_PIO_SMODE_BYPASS |
-                                   /* IOCONCLKDIV0 */
-                                   IOCON_PIO_CLKDIV0);
-    /* PIO0 PIN6 (coords: ) is configured as  */
-    IOCON_PinMuxSet(IOCON, IOCON_INDEX_PIO0_6, SPI1_SCK_config);
-
-    const uint32_t SPI1_MISO_config = (/* Selects pull-up function */
-                                   IOCON_PIO_MODE_PULLUP |
-                                   /* Enable hysteresis */
-                                   IOCON_PIO_HYS_EN |
-                                   /* Input not invert */
-                                   IOCON_PIO_INV_DI |
-                                   /* Disables Open-drain function */
-                                   IOCON_PIO_OD_DI |
-                                   /* Bypass input filter */
-                                   IOCON_PIO_SMODE_BYPASS |
-                                   /* IOCONCLKDIV0 */
-                                   IOCON_PIO_CLKDIV0);
-    /* PIO0 PIN7 (coords: ) is configured as  */
-    IOCON_PinMuxSet(IOCON, IOCON_INDEX_PIO0_7, SPI1_MISO_config);
-
-    const uint32_t SPI1_MOSI_config = (/* Selects pull-up function */
-                                   IOCON_PIO_MODE_PULLUP |
-                                   /* Enable hysteresis */
-                                   IOCON_PIO_HYS_EN |
-                                   /* Input not invert */
-                                   IOCON_PIO_INV_DI |
-                                   /* Disables Open-drain function */
-                                   IOCON_PIO_OD_DI |
-                                   /* Bypass input filter */
-                                   IOCON_PIO_SMODE_BYPASS |
-                                   /* IOCONCLKDIV0 */
-                                   IOCON_PIO_CLKDIV0);
-    /* PIO1 PIN19 (coords: ) is configured as  */
-    IOCON_PinMuxSet(IOCON, IOCON_INDEX_PIO1_19, SPI1_MOSI_config);
-
-    const uint32_t SPI1_SSEL0_config = (/* Selects pull-up function */
-                                   IOCON_PIO_MODE_PULLUP |
-                                   /* Enable hysteresis */
-                                   IOCON_PIO_HYS_EN |
-                                   /* Input not invert */
-                                   IOCON_PIO_INV_DI |
-                                   /* Disables Open-drain function */
-                                   IOCON_PIO_OD_DI |
-                                   /* Bypass input filter */
-                                   IOCON_PIO_SMODE_BYPASS |
-                                   /* IOCONCLKDIV0 */
-                                   IOCON_PIO_CLKDIV0);
-    /* PIO1 PIN18 (coords: ) is configured as  */
-    IOCON_PinMuxSet(IOCON, IOCON_INDEX_PIO1_18, SPI1_SSEL0_config);
-
+    GPIO_PinInit(BOARD_H2GO_INITSPI_OLED_PINS_OLED_RST_GPIO, BOARD_H2GO_INITSPI_OLED_PINS_OLED_RST_PORT, BOARD_H2GO_INITSPI_OLED_PINS_OLED_RST_PIN, &OLED_RST_config);
 
     /* SPI1_SCK connect to P0_6 */
     SWM_SetMovablePinSelect(SWM0, kSWM_SPI1_SCK, kSWM_PortPin_P0_6);
 
-    /* SPI1_MISO connect to P0_7 */
-    SWM_SetMovablePinSelect(SWM0, kSWM_SPI1_MISO, kSWM_PortPin_P0_7);
-
     /* SPI1_MOSI connect to P1_19 */
     SWM_SetMovablePinSelect(SWM0, kSWM_SPI1_MOSI, kSWM_PortPin_P1_19);
+
+    /* SPI1_MISO connect to P0_7 */
+    SWM_SetMovablePinSelect(SWM0, kSWM_SPI1_MISO, kSWM_PortPin_P0_7);
 
     /* SPI1_SSEL0 connect to P1_18 */
     SWM_SetMovablePinSelect(SWM0, kSWM_SPI1_SSEL0, kSWM_PortPin_P1_18);
@@ -651,7 +574,6 @@ void BOARD_H2GO_InitSPI_OLED_PINS(void)
     /* Disable clock for switch matrix. */
     CLOCK_DisableClock(kCLOCK_Swm);
 }
-
 /***********************************************************************************************************************
  * EOF
  **********************************************************************************************************************/

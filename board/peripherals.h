@@ -11,7 +11,8 @@
  **********************************************************************************************************************/
 #include "fsl_common.h"
 #include "fsl_i2c.h"
-#include <fsl_spi.h>
+#include "fsl_spi.h"
+#include "fsl_clock.h"
 
 #if defined(__cplusplus)
 extern "C" {
@@ -26,18 +27,17 @@ extern "C" {
 #define I2C0_PERIPHERAL ((I2C_Type *)I2C0)
 /* Definition of the clock source frequency */
 #define I2C0_CLOCK_SOURCE 30000000UL
-
 /* BOARD_InitPeripherals defines for SPI1 */
-#define SPI_MASTER SPI1
-#define SPI_MASTER_CLK_FREQ CLOCK_GetFreq(kCLOCK_MainClk)
-#define SPI_MASTER_BAUDRATE 10000000U
-#define SPI_MASTER_SSEL kSPI_Ssel0Assert
-
+/* Definition of peripheral ID */
+#define SPI1_PERIPHERAL ((SPI_Type *)SPI1)
+/* Definition of the clock source frequency */
+#define SPI1_CLOCK_SOURCE 18000000UL
 
 /***********************************************************************************************************************
  * Global variables
  **********************************************************************************************************************/
 extern const i2c_master_config_t I2C0_config;
+extern const spi_master_config_t SPI1_config;
 
 /***********************************************************************************************************************
  * Initialization functions
