@@ -85,6 +85,7 @@ pin_labels:
 #include "fsl_common.h"
 #include "fsl_gpio.h"
 #include "fsl_iocon.h"
+#include "fsl_inputmux.h"
 #include "fsl_swm.h"
 #include "pin_mux.h"
 
