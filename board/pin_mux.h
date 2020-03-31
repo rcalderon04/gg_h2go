@@ -215,6 +215,26 @@ void BOARD_H2GO_InitI2CPINS(void); /* Function assigned for the Cortex-M0P */
  */
 void BOARD_H2GO_InitSPI_OLED_PINS(void); /* Function assigned for the Cortex-M0P */
 
+/*!
+ * @brief Hysteresis.: Disable */
+#define PIO0_16_HYS_DISABLE 0x00u
+/*!
+ * @brief
+ * Selects function mode (on-chip pull-up/pull-down resistor control).
+ * : Inactive.
+ * Inactive (no pull-down/pull-up resistor enabled).
+ */
+#define PIO0_16_MODE_INACTIVE 0x00u
+/*!
+ * @brief Digital filter sample mode.: Bypass input filter. */
+#define PIO0_16_S_MODE_0b00 0x00u
+
+/*!
+ * @brief Configures pin routing and optionally pin electrical features.
+ *
+ */
+void BOARD_H2GO_INIT_RPM_PINS(void); /* Function assigned for the Cortex-M0P */
+
 #if defined(__cplusplus)
 }
 #endif

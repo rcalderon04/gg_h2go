@@ -574,6 +574,54 @@ void BOARD_H2GO_InitSPI_OLED_PINS(void)
     /* Disable clock for switch matrix. */
     CLOCK_DisableClock(kCLOCK_Swm);
 }
+/* clang-format off */
+/*
+ * TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
+BOARD_H2GO_INIT_RPM_PINS:
+- options: {callFromInitBoot: 'false', coreID: core0, enableClock: 'true'}
+- pin_list:
+  - {peripheral: SCT0, signal: 'INPUTMUX, 0', pin_signal: SCT_PIN0}
+  - {pin_num: '19', peripheral: SCT0, signal: 'IN, 0', pin_signal: PIO0_16, mode: inactive, hysteresis: disabled, smode: bypass}
+ * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS ***********
+ */
+/* clang-format on */
+
+/* FUNCTION ************************************************************************************************************
+ *
+ * Function Name : BOARD_H2GO_INIT_RPM_PINS
+ * Description   : Configures pin routing and optionally pin electrical features.
+ *
+ * END ****************************************************************************************************************/
+/* Function assigned for the Cortex-M0P */
+void BOARD_H2GO_INIT_RPM_PINS(void)
+{
+    /* Enables clock for IOCON.: enable */
+    CLOCK_EnableClock(kCLOCK_Iocon);
+    /* Enables clock for switch matrix.: enable */
+    CLOCK_EnableClock(kCLOCK_Swm);
+    /* SCT_PIN0. Assign to pin using the switch matrix 0 */
+    INPUTMUX_AttachSignal(INPUTMUX, 0U, kINPUTMUX_SctPin0ToSct0);
+
+    IOCON->PIO[9] = ((IOCON->PIO[9] &
+                      /* Mask bits to zero which are setting */
+                      (~(IOCON_PIO_MODE_MASK | IOCON_PIO_HYS_MASK | IOCON_PIO_S_MODE_MASK)))
+
+                     /* Selects function mode (on-chip pull-up/pull-down resistor control).: Inactive. Inactive (no
+                      * pull-down/pull-up resistor enabled). */
+                     | IOCON_PIO_MODE(PIO0_16_MODE_INACTIVE)
+
+                     /* Hysteresis.: Disable */
+                     | IOCON_PIO_HYS(PIO0_16_HYS_DISABLE)
+
+                     /* Digital filter sample mode.: Bypass input filter. */
+                     | IOCON_PIO_S_MODE(PIO0_16_S_MODE_0b00));
+
+    /* SCT_PIN0 connect to P0_16 */
+    SWM_SetMovablePinSelect(SWM0, kSWM_SCT_PIN0, kSWM_PortPin_P0_16);
+
+    /* Disable clock for switch matrix. */
+    CLOCK_DisableClock(kCLOCK_Swm);
+}
 /***********************************************************************************************************************
  * EOF
  **********************************************************************************************************************/

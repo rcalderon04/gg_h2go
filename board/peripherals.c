@@ -17,6 +17,9 @@ functionalGroups:
   UUID: 819f9c48-c1d9-4840-b2d5-6e50216dc338
   called_from_default_init: true
   selectedCore: core0
+- name: BOARD_H2GO_Init_RPM_Peripherals
+  UUID: 357e3d6c-0c75-423e-aad4-e33f0e0d641f
+  selectedCore: core0
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
 
 /* TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
@@ -59,7 +62,7 @@ instance:
   - fsl_i2c:
     - i2c_mode: 'kI2C_Master'
     - clockSource: 'FunctionClock'
-    - clockSourceFreq: 'BOARD_BootClockFRO30M'
+    - clockSourceFreq: 'BOARD_BootClockFRO18M'
     - i2c_master_config:
       - enableMaster: 'true'
       - baudRate_Bps: '400000'
@@ -137,6 +140,68 @@ void SPI1_init(void) {
 }
 
 /***********************************************************************************************************************
+ * BOARD_H2GO_Init_RPM_Peripherals functional group
+ **********************************************************************************************************************/
+/***********************************************************************************************************************
+ * SCT0 initialization code
+ **********************************************************************************************************************/
+/* clang-format off */
+/* TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
+instance:
+- name: 'SCT0'
+- type: 'sctimer'
+- mode: 'basic'
+- custom_name_enabled: 'false'
+- type_id: 'sctimer_90afed1589e477b2ea2e4716f6f2b403'
+- functional_group: 'BOARD_H2GO_Init_RPM_Peripherals'
+- peripheral: 'SCT0'
+- config_sets:
+  - main:
+    - config:
+      - clockMode: 'kSCTIMER_System_ClockMode'
+      - clockSource: 'SynchronousFunctionClock'
+      - clockSourceFreq: 'BOARD_BootClockFRO18M'
+      - SCTInputClockSourceFreq: 'custom:0'
+      - clockSelect: 'kSCTIMER_Clock_On_Rise_Input_0'
+      - enableCounterUnify: 'true'
+      - enableBidirection_l: 'false'
+      - enableBidirection_h: 'false'
+      - prescale_l: '181'
+      - prescale_h: '1'
+      - outInitState: ''
+      - inputsync: 'SCTIMER_INPUTSYNC_0_MASK SCTIMER_INPUTSYNC_1_MASK SCTIMER_INPUTSYNC_2_MASK SCTIMER_INPUTSYNC_3_MASK'
+    - enableIRQ: 'false'
+    - interrupt:
+      - IRQn: 'SCT0_IRQn'
+      - enable_priority: 'true'
+      - priority: '0'
+      - enable_custom_name: 'false'
+    - enableLTimer: 'false'
+    - enableHTimer: 'false'
+    - pwms: []
+    - pwmMode: 'kSCTIMER_EdgeAlignedPwm'
+    - pwmFrequency: '0'
+    - events: []
+ * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
+/* clang-format on */
+const sctimer_config_t SCT0_initConfig = {
+  .enableCounterUnify = true,
+  .clockMode = kSCTIMER_System_ClockMode,
+  .clockSelect = kSCTIMER_Clock_On_Rise_Input_0,
+  .enableBidirection_l = false,
+  .enableBidirection_h = false,
+  .prescale_l = 180U,
+  .prescale_h = 0U,
+  .outInitState = 0U,
+  .inputsync = (uint8_t)(SCT0_INPUTSYNC_0 | SCT0_INPUTSYNC_1 | SCT0_INPUTSYNC_2 | SCT0_INPUTSYNC_3)
+};
+
+void SCT0_init(void) {
+  SCTIMER_Init(SCT0_PERIPHERAL, &SCT0_initConfig);
+}
+
+
+/***********************************************************************************************************************
  * Initialization functions
  **********************************************************************************************************************/
 void BOARD_InitPeripherals(void)
@@ -144,6 +209,12 @@ void BOARD_InitPeripherals(void)
   /* Initialize components */
   I2C0_init();
   SPI1_init();
+}
+
+void BOARD_H2GO_Init_RPM_Peripherals(void)
+{
+  /* Initialize components */
+  SCT0_init();
 }
 
 /***********************************************************************************************************************

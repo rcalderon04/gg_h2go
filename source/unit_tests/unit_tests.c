@@ -4,6 +4,7 @@
 void unit_test_oled();
 void unit_test_i2c_sht31();
 void unit_test_SPI_oled_NXP_SSD1306();
+void unit_test_rpm_counter_system();
 
 void H2GO_Unit_Tests_Run_All()	{
 	// simon used this test to sanity-check/verify that I2C communication was happening okay
@@ -14,4 +15,7 @@ void H2GO_Unit_Tests_Run_All()	{
 
     //nxp ssd1306 driver
 	//unit_test_SPI_oled_NXP_SSD1306();
+
+	// rpm-counting
+	unit_test_rpm_counter_system();
 }
