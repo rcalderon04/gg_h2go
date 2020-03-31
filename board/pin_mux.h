@@ -150,12 +150,8 @@ void BOARD_InitSWD_DEBUGPins(void); /* Function assigned for the Cortex-M0P */
  */
 #define PIO1_14_MODE_PULL_DOWN 0x01u
 /*!
- * @brief
- * Digital filter sample mode.
- * : 3 clock cycles.
- * Input pulses shorter than three filter clocks are rejected.
- */
-#define PIO1_14_S_MODE_0b11 0x03u
+ * @brief Digital filter sample mode.: Bypass input filter. */
+#define PIO1_14_S_MODE_0b00 0x00u
 
 /*! @name PIO0_4 (number 6), P3[50]/SW2/P0_4-WAKEUP
   @{ */

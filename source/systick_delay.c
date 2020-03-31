@@ -5,12 +5,14 @@
  * Variables
  ******************************************************************************/
 volatile uint32_t g_systickCounter;
+volatile uint32_t g_systickUpcounter = 0;
 
 /*******************************************************************************
  * Code
  ******************************************************************************/
 void SysTick_Handler(void)
 {
+	g_systickUpcounter++;
     if (g_systickCounter != 0U)
     {
         g_systickCounter--;
@@ -52,4 +54,10 @@ void SysTick_Delay_Milliseconds(uint32_t n)
 {
 	//SysTick_Delay_Microseconds(n*1000U);
 	SysTick_DelayTicks(n);
+}
+
+
+
+uint32_t SysTick_Get_Ticks()	{
+	return g_systickUpcounter;
 }

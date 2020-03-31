@@ -388,8 +388,8 @@ BOARD_InitBUTTONsPins:
   - {pin_num: '6', peripheral: GPIO, signal: 'PIO0, 4', pin_signal: PIO0_4/ADC_11, direction: INPUT, mode: pullUp, invert: disabled, hysteresis: enabled, opendrain: disabled,
     smode: bypass, clkdiv: div0}
   - {pin_num: '6', peripheral: PINT, signal: 'PINT, 0', pin_signal: PIO0_4/ADC_11, identifier: ''}
-  - {pin_num: '22', peripheral: GPIO, signal: 'PIO1, 14', pin_signal: PIO1_14, direction: INPUT, mode: pullDown, smode: threeClockCycle, clkdiv: div0}
-  - {pin_num: '22', peripheral: PINT, signal: 'PINT, 1', pin_signal: PIO1_14, identifier: '', smode: threeClockCycle, clkdiv: div0}
+  - {pin_num: '22', peripheral: GPIO, signal: 'PIO1, 14', pin_signal: PIO1_14, direction: INPUT, mode: pullDown, smode: bypass, clkdiv: div0}
+  - {pin_num: '22', peripheral: PINT, signal: 'PINT, 1', pin_signal: PIO1_14, identifier: '', smode: bypass, clkdiv: div0}
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS ***********
  */
 /* clang-format on */
@@ -447,9 +447,8 @@ void BOARD_InitBUTTONsPins(void)
                        * resistor enabled. */
                       | IOCON_PIO_MODE(PIO1_14_MODE_PULL_DOWN)
 
-                      /* Digital filter sample mode.: 3 clock cycles. Input pulses shorter than three filter clocks are
-                       * rejected. */
-                      | IOCON_PIO_S_MODE(PIO1_14_S_MODE_0b11)
+                      /* Digital filter sample mode.: Bypass input filter. */
+                      | IOCON_PIO_S_MODE(PIO1_14_S_MODE_0b00)
 
                       /* Select peripheral clock divider for input filter sampling clock. Value 0x7 is reserved.:
                        * IOCONCLKDIV0 */

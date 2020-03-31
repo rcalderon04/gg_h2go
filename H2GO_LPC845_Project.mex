@@ -340,14 +340,14 @@
                      <pin_features>
                         <pin_feature name="direction" value="INPUT"/>
                         <pin_feature name="mode" value="pullDown"/>
-                        <pin_feature name="smode" value="threeClockCycle"/>
+                        <pin_feature name="smode" value="bypass"/>
                         <pin_feature name="clkdiv" value="div0"/>
                      </pin_features>
                   </pin>
                   <pin peripheral="PINT" signal="PINT, 1" pin_num="22" pin_signal="PIO1_14">
                      <pin_features>
                         <pin_feature name="identifier" value=""/>
-                        <pin_feature name="smode" value="threeClockCycle"/>
+                        <pin_feature name="smode" value="bypass"/>
                         <pin_feature name="clkdiv" value="div0"/>
                      </pin_features>
                   </pin>
@@ -478,7 +478,6 @@
                <clock_outputs>
                   <clock_output id="FROHF_clock.outFreq" value="18 MHz" locked="false" accuracy=""/>
                   <clock_output id="I2C0_clock.outFreq" value="18 MHz" locked="false" accuracy=""/>
-                  <clock_output id="IOCON0_clock.outFreq" value="1200/17 kHz" locked="false" accuracy=""/>
                   <clock_output id="LowPower_clock.outFreq" value="10 kHz" locked="false" accuracy=""/>
                   <clock_output id="System_clock.outFreq" value="18 MHz" locked="false" accuracy=""/>
                   <clock_output id="divto750k_clock.outFreq" value="750 kHz" locked="false" accuracy=""/>
@@ -490,7 +489,7 @@
                   <setting id="SYSCON.FRG1CLKSEL.sel" value="NO_CLOCK" locked="false"/>
                   <setting id="SYSCON.FRO_DIRECT.sel" value="SYSCON.fro_osc" locked="false"/>
                   <setting id="SYSCON.I2C0CLKSEL.sel" value="SYSCON.MAINCLKPLLSEL" locked="false"/>
-                  <setting id="SYSCON.IOCONCLKDIV0.scale" value="255" locked="true"/>
+                  <setting id="SYSCON.IOCONCLKDIV0.scale" value="0" locked="true"/>
                   <setting id="SYSCON.SCTCLKSEL.sel" value="NO_CLOCK" locked="false"/>
                   <setting id="SYSCON_PDRUNCFG0_PDEN_PLL_CFG" value="Power_down" locked="false"/>
                </clock_settings>
@@ -656,6 +655,16 @@
             <dependency resourceType="SWComponent" resourceId="platform.drivers.pint" description="Unsupported version of the PINT Driver in the toolchain/IDE project. Required: ${required_value}, actual: ${actual_value}. Project might not compile correctly." problem_level="1" source="Peripherals">
                <feature name="version" evaluation="equivalent">
                   <data type="Version">2.1.3</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.drivers.mrt" description="MRT Driver not found in the toolchain/IDE project. Project will not compile!" problem_level="2" source="Peripherals">
+               <feature name="enabled" evaluation="equal">
+                  <data type="Boolean">true</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.drivers.mrt" description="Unsupported version of the MRT Driver in the toolchain/IDE project. Required: ${required_value}, actual: ${actual_value}. Project might not compile correctly." problem_level="1" source="Peripherals">
+               <feature name="version" evaluation="equivalent">
+                  <data type="Version">2.0.0</data>
                </feature>
             </dependency>
          </dependencies>
@@ -906,6 +915,11 @@
                         <data type="Boolean">true</data>
                      </feature>
                   </dependency>
+                  <dependency resourceType="ClockOutput" resourceId="System_clock" description="System_clock is inactive. Problem must be resolved in another tool." problem_level="2" source="Peripherals:BOARD_H2GO_Init_Button_Peripherals">
+                     <feature name="frequency" evaluation="greaterThan">
+                        <data type="Frequency" unit="Hz">0</data>
+                     </feature>
+                  </dependency>
                </dependencies>
                <instances>
                   <instance name="PINT" uuid="0caa9e99-988c-4aac-9c2e-67616eac2db0" type="pint" type_id="pint_cf4a806bb2a6c1ffced58ae2ed7b43af" mode="interrupt_mode" peripheral="PINT" enabled="true" comment="" custom_name_enabled="false">
@@ -914,7 +928,7 @@
                            <struct name="0">
                               <setting name="interrupt_id" value="INT_0"/>
                               <setting name="interrupt_selection" value="PINT.0"/>
-                              <setting name="interrupt_type" value="kPINT_PinIntEnableFallEdge"/>
+                              <setting name="interrupt_type" value="kPINT_PinIntEnableBothEdges"/>
                               <setting name="callback_function" value="PINT_CALLBACK0_SW2"/>
                               <setting name="enable_callback" value="true"/>
                               <struct name="interrupt">
@@ -926,7 +940,7 @@
                            <struct name="1">
                               <setting name="interrupt_id" value="INT_1"/>
                               <setting name="interrupt_selection" value="PINT.1"/>
-                              <setting name="interrupt_type" value="kPINT_PinIntEnableRiseEdge"/>
+                              <setting name="interrupt_type" value="kPINT_PinIntEnableBothEdges"/>
                               <setting name="callback_function" value="PINT_CALLBACK1_EXT_SW"/>
                               <setting name="enable_callback" value="true"/>
                               <struct name="interrupt">
@@ -938,6 +952,42 @@
                         </array>
                      </config_set>
                   </instance>
+                  <instance name="MRT0" uuid="3cd74b42-d2a0-4f83-b56a-100ca5d5e940" type="mrt" type_id="mrt_ec4ff9f008b2eee803e5f398b3b3325f" mode="general_config" peripheral="MRT0" enabled="true" comment="" custom_name_enabled="false">
+                     <config_set name="fsl_mrt">
+                        <setting name="mrtOperationMode" value="HSM"/>
+                        <struct name="clockSettingMRT">
+                           <setting name="clockSource" value="BusInterfaceClock"/>
+                           <setting name="clockSourceFreq" value="BOARD_BootClockFRO18M"/>
+                        </struct>
+                        <array name="mrtChannels">
+                           <struct name="0">
+                              <setting name="mrtChannelPrefixID" value="ch0_sw1"/>
+                              <setting name="channelNumber" value="kMRT_Channel_0"/>
+                              <setting name="timerMode" value="kMRT_OneShotMode"/>
+                              <setting name="timerValueStr" value="1ms"/>
+                              <setting name="startTimer" value="false"/>
+                              <setting name="enableInterruptRequest" value="true"/>
+                           </struct>
+                           <struct name="1">
+                              <setting name="mrtChannelPrefixID" value="ch1_sw2"/>
+                              <setting name="channelNumber" value="kMRT_Channel_1"/>
+                              <setting name="timerMode" value="kMRT_OneShotMode"/>
+                              <setting name="timerValueStr" value="1ms"/>
+                              <setting name="startTimer" value="false"/>
+                              <setting name="enableInterruptRequest" value="true"/>
+                           </struct>
+                        </array>
+                        <struct name="interruptVector">
+                           <setting name="enableInterrupt" value="true"/>
+                           <struct name="interrupt">
+                              <setting name="IRQn" value="MRT0_IRQn"/>
+                              <setting name="enable_priority" value="false"/>
+                              <setting name="priority" value="0"/>
+                              <setting name="enable_custom_name" value="false"/>
+                           </struct>
+                        </struct>
+                     </config_set>
+                  </instance>
                </instances>
             </functional_group>
          </functional_groups>
@@ -945,7 +995,7 @@
             <component name="system" uuid="468b7664-08bd-41da-80b9-665ee44e0095" type_id="system_54b53072540eeeb8f8e9343e71f28176">
                <config_set_global name="global_system_definitions"/>
             </component>
-            <component name="msg" uuid="6820cf5b-f509-4281-8422-fb3cdb3973b1" type_id="msg_6e2baaf3b97dbeef01c0043275f9a0e7">
+            <component name="msg" uuid="1878543f-5c3d-4ef9-bc84-0149fb0aac67" type_id="msg_6e2baaf3b97dbeef01c0043275f9a0e7">
                <config_set_global name="global_messages"/>
             </component>
          </components>

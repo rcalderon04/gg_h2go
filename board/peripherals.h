@@ -14,6 +14,7 @@
 #include "fsl_clock.h"
 #include "fsl_sctimer.h"
 #include "fsl_pint.h"
+#include "fsl_mrt.h"
 
 #if defined(__cplusplus)
 extern "C" {
@@ -54,6 +55,24 @@ extern "C" {
 #define PINT_INT_0 kPINT_PinInt0
 /* Definition of PINT interrupt ID for interrupt 1  */
 #define PINT_INT_1 kPINT_PinInt1
+/* Definition of peripheral ID */
+#define MRT0_PERIPHERAL MRT0
+/* Definition of channel 0 ID */
+#define MRT0_CH0_SW1 kMRT_Channel_0
+/* Definition of channel 0 mode */
+#define MRT0_CH0_SW1_MODE kMRT_OneShotMode
+/* Definition of channel 0 timer in ticks */
+#define MRT0_CH0_SW1_TICKS 18000U
+/* Definition of channel 1 ID */
+#define MRT0_CH1_SW2 kMRT_Channel_1
+/* Definition of channel 1 mode */
+#define MRT0_CH1_SW2_MODE kMRT_OneShotMode
+/* Definition of channel 1 timer in ticks */
+#define MRT0_CH1_SW2_TICKS 18000U
+/* MRT0 interrupt vector ID (number). */
+#define MRT0_IRQN MRT0_IRQn
+/* MRT0 interrupt handler identifier. */
+#define MRT0_IRQHANDLER MRT0_IRQHandler
 
 /***********************************************************************************************************************
  * Global variables
@@ -61,6 +80,7 @@ extern "C" {
 extern const i2c_master_config_t I2C0_config;
 extern const sctimer_config_t SCT0_initConfig;
 extern uint32_t SCT0_event[6];
+extern const mrt_config_t MRT0_config;
 
 /***********************************************************************************************************************
  * Callback functions

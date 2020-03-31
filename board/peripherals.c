@@ -255,7 +255,7 @@ instance:
       - 0:
         - interrupt_id: 'INT_0'
         - interrupt_selection: 'PINT.0'
-        - interrupt_type: 'kPINT_PinIntEnableFallEdge'
+        - interrupt_type: 'kPINT_PinIntEnableBothEdges'
         - callback_function: 'PINT_CALLBACK0_SW2'
         - enable_callback: 'true'
         - interrupt:
@@ -265,7 +265,7 @@ instance:
       - 1:
         - interrupt_id: 'INT_1'
         - interrupt_selection: 'PINT.1'
-        - interrupt_type: 'kPINT_PinIntEnableRiseEdge'
+        - interrupt_type: 'kPINT_PinIntEnableBothEdges'
         - callback_function: 'PINT_CALLBACK1_EXT_SW'
         - enable_callback: 'true'
         - interrupt:
@@ -279,13 +279,75 @@ void PINT_init(void) {
   /* PINT initiation  */
   PINT_Init(PINT);
   /* PINT PINT.0 configuration */
-  PINT_PinInterruptConfig(PINT_PERIPHERAL, PINT_INT_0, kPINT_PinIntEnableFallEdge, PINT_CALLBACK0_SW2);
+  PINT_PinInterruptConfig(PINT_PERIPHERAL, PINT_INT_0, kPINT_PinIntEnableBothEdges, PINT_CALLBACK0_SW2);
   /* PINT PINT.1 configuration */
-  PINT_PinInterruptConfig(PINT_PERIPHERAL, PINT_INT_1, kPINT_PinIntEnableRiseEdge, PINT_CALLBACK1_EXT_SW);
+  PINT_PinInterruptConfig(PINT_PERIPHERAL, PINT_INT_1, kPINT_PinIntEnableBothEdges, PINT_CALLBACK1_EXT_SW);
   /* Enable PINT PINT.0 callback */
   PINT_EnableCallbackByIndex(PINT_PERIPHERAL, kPINT_PinInt0);
   /* Enable PINT PINT.1 callback */
   PINT_EnableCallbackByIndex(PINT_PERIPHERAL, kPINT_PinInt1);
+}
+
+/***********************************************************************************************************************
+ * MRT0 initialization code
+ **********************************************************************************************************************/
+/* clang-format off */
+/* TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
+instance:
+- name: 'MRT0'
+- type: 'mrt'
+- mode: 'general_config'
+- custom_name_enabled: 'false'
+- type_id: 'mrt_ec4ff9f008b2eee803e5f398b3b3325f'
+- functional_group: 'BOARD_H2GO_Init_Button_Peripherals'
+- peripheral: 'MRT0'
+- config_sets:
+  - fsl_mrt:
+    - mrtOperationMode: 'HSM'
+    - clockSettingMRT:
+      - clockSource: 'BusInterfaceClock'
+      - clockSourceFreq: 'BOARD_BootClockFRO18M'
+    - mrtChannels:
+      - 0:
+        - mrtChannelPrefixID: 'ch0_sw1'
+        - channelNumber: 'kMRT_Channel_0'
+        - timerMode: 'kMRT_OneShotMode'
+        - timerValueStr: '1ms'
+        - startTimer: 'false'
+        - enableInterruptRequest: 'true'
+      - 1:
+        - mrtChannelPrefixID: 'ch1_sw2'
+        - channelNumber: 'kMRT_Channel_1'
+        - timerMode: 'kMRT_OneShotMode'
+        - timerValueStr: '1ms'
+        - startTimer: 'false'
+        - enableInterruptRequest: 'true'
+    - interruptVector:
+      - enableInterrupt: 'true'
+      - interrupt:
+        - IRQn: 'MRT0_IRQn'
+        - enable_priority: 'false'
+        - priority: '0'
+        - enable_custom_name: 'false'
+ * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
+/* clang-format on */
+const mrt_config_t MRT0_config = {
+  .enableMultiTask = false
+};
+
+void MRT0_init(void) {
+  /* MRT0 peripheral initialization */
+  MRT_Init(MRT0_PERIPHERAL, &MRT0_config);
+  /* MRT channel 0 of MRT0 peripheral initialization */
+  MRT_SetupChannelMode(MRT0_PERIPHERAL, MRT0_CH0_SW1, MRT0_CH0_SW1_MODE);
+  /* MRT channel 1 of MRT0 peripheral initialization */
+  MRT_SetupChannelMode(MRT0_PERIPHERAL, MRT0_CH1_SW2, MRT0_CH1_SW2_MODE);
+  /* MRT channel 0 interrupt of MRT0 peripheral initialization */
+  MRT_EnableInterrupts(MRT0_PERIPHERAL, MRT0_CH0_SW1, kMRT_TimerInterruptEnable);
+  /* MRT channel 1 interrupt of MRT0 peripheral initialization */
+  MRT_EnableInterrupts(MRT0_PERIPHERAL, MRT0_CH1_SW2, kMRT_TimerInterruptEnable);
+  /* Enable interrupt MRT0_IRQn request in the NVIC */
+  EnableIRQ(MRT0_IRQN);
 }
 
 /***********************************************************************************************************************
@@ -307,6 +369,7 @@ void BOARD_H2GO_Init_Button_Peripherals(void)
 {
   /* Initialize components */
   PINT_init();
+  MRT0_init();
 }
 
 /***********************************************************************************************************************
