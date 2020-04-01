@@ -50,6 +50,7 @@ called_from_default_init: true
 outputs:
 - {id: FROHF_clock.outFreq, value: 18 MHz}
 - {id: I2C0_clock.outFreq, value: 18 MHz}
+- {id: IOCON0_clock.outFreq, value: 1200/17 kHz}
 - {id: LowPower_clock.outFreq, value: 10 kHz}
 - {id: SPI1_clock.outFreq, value: 18 MHz}
 - {id: System_clock.outFreq, value: 18 MHz}
@@ -61,6 +62,7 @@ settings:
 - {id: SYSCON.FRG1CLKSEL.sel, value: NO_CLOCK}
 - {id: SYSCON.FRO_DIRECT.sel, value: SYSCON.fro_osc}
 - {id: SYSCON.I2C0CLKSEL.sel, value: SYSCON.MAINCLKPLLSEL}
+- {id: SYSCON.IOCONCLKDIV0.scale, value: '255', locked: true}
 - {id: SYSCON.SCTCLKSEL.sel, value: NO_CLOCK}
 - {id: SYSCON.SPI1CLKSEL.sel, value: SYSCON.MAINCLKPLLSEL}
 - {id: SYSCON_PDRUNCFG0_PDEN_PLL_CFG, value: Power_down}
@@ -88,6 +90,7 @@ void BOARD_BootClockFRO18M(void)
     CLOCK_Select(kI2C0_Clk_From_MainClk);                  /*!< select main clk for I2C0 */
     CLOCK_Select(kSPI1_Clk_From_MainClk);                  /*!< select main clk for SPI1 */
     CLOCK_SetCoreSysClkDiv(1U);
+    CLOCK_SetClkDivider(kCLOCK_IOCONCLKDiv0, 255U);  /*!< set IOCOMCLK0 div */
     /*!< Set SystemCoreClock variable. */
     SystemCoreClock = BOARD_BOOTCLOCKFRO18M_CORE_CLOCK;
 }
