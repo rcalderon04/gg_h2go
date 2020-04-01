@@ -8,34 +8,57 @@
 #include "h2gobuttons.h"
 #include "systick_delay.h"	//<-- for getting current SysTick counter value
 
+// define information about the switches
+// most of the macros are defined using the NXP ConfigTools for pin definitions, MRT channels, etc, so look there to modify
 const h2go_button_constants_t button_constants[NBUTTONS] = {
+		// SWITCH 1 information
 		{
-				.gpiobase = BOARD_INITBUTTONSPINS_EXT_SW_GPIO,
-				.gpioport = BOARD_INITBUTTONSPINS_EXT_SW_PORT,
-				.gpiopin  = BOARD_INITBUTTONSPINS_EXT_SW_PIN,
-				.mrt_longpush_channel_number = MRT0_CH1_SW2,
-				.button_is_pushed_state = true	// active-high
+				.gpiobase = BOARD_H2GO_INITBUTTONSPINS_H2GOSW1_GPIO,
+				.gpioport = BOARD_H2GO_INITBUTTONSPINS_H2GOSW1_PORT,
+				.gpiopin  = BOARD_H2GO_INITBUTTONSPINS_H2GOSW1_PIN,
+				.mrt_longpush_channel_number = MRT0_CH0_SW1,
+				.button_is_pushed_state = false	// this button will be an active-low input on the pin
 		},
+
+		// SWITCH 2 information
 		{
-				.gpiobase = BOARD_INITBUTTONSPINS_EXT_SW_GPIO,
-				.gpioport = BOARD_INITBUTTONSPINS_EXT_SW_PORT,
-				.gpiopin  = BOARD_INITBUTTONSPINS_EXT_SW_PIN,
+				.gpiobase = BOARD_H2GO_INITBUTTONSPINS_H2GOSW2_GPIO,
+				.gpioport = BOARD_H2GO_INITBUTTONSPINS_H2GOSW2_PORT,
+				.gpiopin  = BOARD_H2GO_INITBUTTONSPINS_H2GOSW2_PIN,
 				.mrt_longpush_channel_number = MRT0_CH1_SW2,
-				.button_is_pushed_state = true	// active-high
+				.button_is_pushed_state = true	// this button will be an active-low input on the pin
 		},
 };
 
+// define a structure array to hold button states, initialize to all zeroes
 h2go_button_states_t h2go_button_states[NBUTTONS] = {0};
 
 
 
+
+// called from main program to enable all of the button-stuff
+void h2go_buttons_init()	{
+	// run the ConfigTools setup for the buttons. This will map the pins properly.
+	BOARD_H2GO_InitBUTTONsPins();
+
+	// Initialize the PINT peripheral (generated in the ConfigTools) which provides GPIO-based interrupts
+	// This will also initialize the MRT (multi-rate timer) peripheral
+	BOARD_H2GO_Init_Button_Peripherals();
+}
+
+
+
+
+// helper function to access GPIO-state
 bool read_button_state(uint8_t button_index)	{
 	return GPIO_PinRead(button_constants[button_index].gpiobase, button_constants[button_index].gpioport, button_constants[button_index].gpiopin);
 }
 
 void execute_button_isr(const uint8_t button_index){
-	// SOFTWARE DEBOUNCE
+	// SOFTWARE DEBOUNCE LOGIC
+
 	if( read_button_state(button_index) == button_constants[button_index].button_is_pushed_state )	{
+		// what it means to arrive here:
 		// button is currently pushed right now when this ISR-fired
 
 		if(h2go_button_states[button_index].currently_held){
@@ -52,11 +75,16 @@ void execute_button_isr(const uint8_t button_index){
 		}
 
 	}	else{
+		// what it means to arrive here:
 		// button is not pushed right now when this ISR-fired
 
 		if(h2go_button_states[button_index].currently_held)	{
+			// what it means to arrive here:
+			// button-state in memory indicates that hold-down has been triggered
+
 			// did enough-time pass?
 			if( (SysTick_Get_Ticks() - h2go_button_states[button_index].ticks_first_buttondown) > (BUTTON_SHORTPUSH_HOLD_TIME_SYSTICK_COUNTS) )	{
+				// what it means to arrive here:
 				// sufficient time passed to register as an actual push-release cycle
 
 				h2go_button_states[button_index].currently_held = false;
@@ -65,51 +93,67 @@ void execute_button_isr(const uint8_t button_index){
 				MRT_StopTimer(MRT0_PERIPHERAL, button_constants[button_index].mrt_longpush_channel_number);
 
 				// activate short push signaling to the application
-				GPIO_PortToggle(GPIO, BOARD_INITLEDSPINS_LED_GREEN_PORT, 1u << BOARD_INITLEDSPINS_LED_GREEN_PIN);	//<-- toggle GREEN LED
-				h2go_button_states[1].got_short_push = true;
+				if(button_index==0)
+					GPIO_PortToggle(GPIO, BOARD_INITLEDSPINS_LED_GREEN_PORT, 1u << BOARD_INITLEDSPINS_LED_GREEN_PIN);	//<-- toggle GREEN LED
+				else if(button_index==1)
+					GPIO_PortToggle(GPIO, BOARD_INITLEDSPINS_LED_RED_PORT, 1u << BOARD_INITLEDSPINS_LED_RED_PIN);	//<-- toggle RED LED
+				h2go_button_states[button_index].got_short_push = true;
 
 			}	else{
-				// not enough time passed (debounce still active)
+				// not enough time passed (wait, debounce still active)
 			}
 		}	else{
+			// what it means to arrive here:
 			// button is not actually registered as pushed, so ignore this event (should not happen)
 		}
 	}
 }
 
+
 /// THESE ARE DECLARED BY CONFIGTOOLS IN PERIPHERALS.H
 /// and we will define these callbacks and/or interrupt handlers here
-
-
-void PINT_CALLBACK0_SW2(pint_pin_int_t pint_int, uint32_t pin_num)	{
+void PINT_CALLBACK0_SW1(pint_pin_int_t pint_int, uint32_t pin_num)	{
 	// THIS ISR WILL FIRE ON BOTH RISING-EDGES AND FALLING-EDGES FOR THE PIN
 
-	execute_button_isr(0);
+	execute_button_isr(0);	// run the isr-routine for switch 1 (index 0)
 
 }
 
-void PINT_CALLBACK1_EXT_SW(pint_pin_int_t pint_int, uint32_t pin_num)	{
+void PINT_CALLBACK1_SW2(pint_pin_int_t pint_int, uint32_t pin_num)	{
 	// THIS ISR WILL FIRE ON BOTH RISING-EDGES AND FALLING-EDGES FOR THE PIN
 
-	execute_button_isr(1);
+	execute_button_isr(1);	// run the isr-routine for switch 2 (index 1)
 
 }
 
 void MRT0_IRQHandler(void)
 {
-    /* Clear interrupt flags after reading.*/
-	volatile uint32_t flags0 = MRT_GetStatusFlags(MRT0, kMRT_Channel_0);
-	MRT_ClearStatusFlags(MRT0, kMRT_Channel_0, kMRT_TimerInterruptFlag);
-	volatile uint32_t flags1 = MRT_GetStatusFlags(MRT0, kMRT_Channel_1);
-	MRT_ClearStatusFlags(MRT0, kMRT_Channel_1, kMRT_TimerInterruptFlag);
+//    /* Clear interrupt flags after reading.*/
+//	volatile uint32_t flags0 = MRT_GetStatusFlags(MRT0, kMRT_Channel_0);
+//	MRT_ClearStatusFlags(MRT0, kMRT_Channel_0, kMRT_TimerInterruptFlag);
+//	volatile uint32_t flags1 = MRT_GetStatusFlags(MRT0, kMRT_Channel_1);
+//	MRT_ClearStatusFlags(MRT0, kMRT_Channel_1, kMRT_TimerInterruptFlag);
 
-	/* If button still held down, then take the action */
-	if(read_button_state(1) == button_constants[1].button_is_pushed_state){
+	// SCAN THROUGH MRT CHANNEL NUMBERS (UP TO # OF BUTTONS)
+	// clear the interrupts
+	// and run proper button-handling code
+	for(uint8_t mrt_ch_num = 0; mrt_ch_num<NBUTTONS; mrt_ch_num++){
+		if( MRT_GetStatusFlags(MRT0, (mrt_chnl_t) mrt_ch_num) )	{
+			// this MRT was activated
+			// MRT_CH_NUM also corresponds to the BUTTON_INDEX
+			MRT_ClearStatusFlags(MRT0, (mrt_chnl_t) mrt_ch_num, kMRT_TimerInterruptFlag);
 
-		// take action (raise event to main program?)
-		GPIO_PortToggle(GPIO, BOARD_INITLEDSPINS_LED_BLUE_PORT, 1u << BOARD_INITLEDSPINS_LED_BLUE_PIN);	//<-- toggle BLUE LED
-		h2go_button_states[1].got_long_push = true;
+			/* If button still held down, then take the action */
+			if(read_button_state(mrt_ch_num) == button_constants[mrt_ch_num].button_is_pushed_state){
 
+				// take action (raise long-push event to main program?)
+				GPIO_PortToggle(GPIO, BOARD_INITLEDSPINS_LED_BLUE_PORT, 1u << BOARD_INITLEDSPINS_LED_BLUE_PIN);	//<-- toggle BLUE LED
+				h2go_button_states[mrt_ch_num].got_long_push = true;
+
+			}
+
+			// reset the button-state whether or not button was held down
+			h2go_button_states[mrt_ch_num].currently_held = false;
+		}
 	}
-	h2go_button_states[1].currently_held = false;	//<-- we will reset anyway
 }

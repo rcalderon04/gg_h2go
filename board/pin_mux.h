@@ -131,8 +131,8 @@ void BOARD_InitSWD_DEBUGPins(void); /* Function assigned for the Cortex-M0P */
  * @brief Input not invert */
 #define IOCON_PIO_INV_DI 0x00u
 /*!
- * @brief Selects pull-up function */
-#define IOCON_PIO_MODE_PULLUP 0x10u
+ * @brief No addition pin function */
+#define IOCON_PIO_MODE_INACT 0x00u
 /*!
  * @brief Disables Open-drain function */
 #define IOCON_PIO_OD_DI 0x00u
@@ -141,41 +141,41 @@ void BOARD_InitSWD_DEBUGPins(void); /* Function assigned for the Cortex-M0P */
 #define IOCON_PIO_SMODE_BYPASS 0x00u
 /*!
  * @brief Select peripheral clock divider for input filter sampling clock. Value 0x7 is reserved.: IOCONCLKDIV0 */
-#define PIO1_14_CLK_DIV_0b000 0x00u
+#define PIO0_1_CLK_DIV_0b000 0x00u
 /*!
  * @brief
  * Selects function mode (on-chip pull-up/pull-down resistor control).
  * : Pull-down.
  * Pull-down resistor enabled.
  */
-#define PIO1_14_MODE_PULL_DOWN 0x01u
+#define PIO0_1_MODE_PULL_DOWN 0x01u
 /*!
  * @brief
  * Digital filter sample mode.
  * : 3 clock cycles.
  * Input pulses shorter than three filter clocks are rejected.
  */
-#define PIO1_14_S_MODE_0b11 0x03u
+#define PIO0_1_S_MODE_0b11 0x03u
 
 /*! @name PIO0_4 (number 6), P3[50]/SW2/P0_4-WAKEUP
   @{ */
-#define BOARD_INITBUTTONSPINS_SW2_GPIO GPIO /*!<@brief GPIO device name: GPIO */
-#define BOARD_INITBUTTONSPINS_SW2_PORT 0U   /*!<@brief PORT device index: 0 */
-#define BOARD_INITBUTTONSPINS_SW2_PIN 4U    /*!<@brief PIO0 GPIO pin index: 4 */
-                                            /* @} */
+#define BOARD_H2GO_INITBUTTONSPINS_H2GOSW1_GPIO GPIO /*!<@brief GPIO device name: GPIO */
+#define BOARD_H2GO_INITBUTTONSPINS_H2GOSW1_PORT 0U   /*!<@brief PORT device index: 0 */
+#define BOARD_H2GO_INITBUTTONSPINS_H2GOSW1_PIN 4U    /*!<@brief PIO0 GPIO pin index: 4 */
+                                                     /* @} */
 
-/*! @name PIO1_14 (number 22), J1[9]/P1_14
+/*! @name PIO0_1 (number 32), P3[43]/J2[1]/P0_1-CLKIN
   @{ */
-#define BOARD_INITBUTTONSPINS_EXT_SW_GPIO GPIO /*!<@brief GPIO device name: GPIO */
-#define BOARD_INITBUTTONSPINS_EXT_SW_PORT 1U   /*!<@brief PORT device index: 1 */
-#define BOARD_INITBUTTONSPINS_EXT_SW_PIN 14U   /*!<@brief PIO1 GPIO pin index: 14 */
-                                               /* @} */
+#define BOARD_H2GO_INITBUTTONSPINS_H2GOSW2_GPIO GPIO /*!<@brief GPIO device name: GPIO */
+#define BOARD_H2GO_INITBUTTONSPINS_H2GOSW2_PORT 0U   /*!<@brief PORT device index: 0 */
+#define BOARD_H2GO_INITBUTTONSPINS_H2GOSW2_PIN 1U    /*!<@brief PIO0 GPIO pin index: 1 */
+                                                     /* @} */
 
 /*!
  * @brief Configures pin routing and optionally pin electrical features.
  *
  */
-void BOARD_InitBUTTONsPins(void); /* Function assigned for the Cortex-M0P */
+void BOARD_H2GO_InitBUTTONsPins(void); /* Function assigned for the Cortex-M0P */
 
 #define IOCON_PIO_CLKDIV0 0x00u      /*!<@brief IOCONCLKDIV0 */
 #define IOCON_PIO_I2CMODE_FAST 0x00u /*!<@brief Standard/Fast mode */

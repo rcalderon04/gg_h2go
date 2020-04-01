@@ -43,4 +43,12 @@ extern h2go_button_states_t h2go_button_states[NBUTTONS];
 #define BUTTON_SHORTPUSH_HOLD_TIME_SYSTICK_COUNTS 150U
 
 
+
+
+
+void h2go_buttons_init();
+
+
+
+
 #endif /* H2GO_H2GOBUTTONS_H_ */

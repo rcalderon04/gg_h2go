@@ -41,7 +41,7 @@ void unit_test_rpm_counter_system()	{
 		SysTick_Delay_Milliseconds(1000);
 
 		if(h2go_rpm_overflow)	{
-			GPIO_PortClear(GPIO, BOARD_INITLEDSPINS_LED_GREEN_PORT, 1u << BOARD_INITLEDSPINS_LED_GREEN_PIN);	//<-- turn on GREEN LED
+			//GPIO_PortClear(GPIO, BOARD_INITLEDSPINS_LED_GREEN_PORT, 1u << BOARD_INITLEDSPINS_LED_GREEN_PIN);	//<-- turn on GREEN LED
 
 			u8g2_ClearBuffer(&u8g2);
 			//picture loop
@@ -65,7 +65,7 @@ void unit_test_rpm_counter_system()	{
 
 		}	else if(h2go_rpm_callback_ready)	{
 
-			GPIO_PortClear(GPIO, BOARD_INITLEDSPINS_LED_GREEN_PORT, 1u << BOARD_INITLEDSPINS_LED_GREEN_PIN);	//<-- turn on GREEN LED
+			//GPIO_PortClear(GPIO, BOARD_INITLEDSPINS_LED_GREEN_PORT, 1u << BOARD_INITLEDSPINS_LED_GREEN_PIN);	//<-- turn on GREEN LED
 
 			u8g2_ClearBuffer(&u8g2);
 			//picture loop
@@ -107,7 +107,7 @@ void unit_test_rpm_counter_system()	{
 			h2go_rpm_callback_ready = false;
 		}
 
-		GPIO_PortSet(GPIO, BOARD_INITLEDSPINS_LED_GREEN_PORT, 1u << BOARD_INITLEDSPINS_LED_GREEN_PIN);	//<-- turn off GREEN LED
+		//GPIO_PortSet(GPIO, BOARD_INITLEDSPINS_LED_GREEN_PORT, 1u << BOARD_INITLEDSPINS_LED_GREEN_PIN);	//<-- turn off GREEN LED
 	}
 }
 

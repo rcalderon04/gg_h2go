@@ -237,58 +237,6 @@ void SCT0_init(void) {
  * BOARD_H2GO_Init_Button_Peripherals functional group
  **********************************************************************************************************************/
 /***********************************************************************************************************************
- * PINT initialization code
- **********************************************************************************************************************/
-/* clang-format off */
-/* TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
-instance:
-- name: 'PINT'
-- type: 'pint'
-- mode: 'interrupt_mode'
-- custom_name_enabled: 'false'
-- type_id: 'pint_cf4a806bb2a6c1ffced58ae2ed7b43af'
-- functional_group: 'BOARD_H2GO_Init_Button_Peripherals'
-- peripheral: 'PINT'
-- config_sets:
-  - general:
-    - interrupt_array:
-      - 0:
-        - interrupt_id: 'INT_0'
-        - interrupt_selection: 'PINT.0'
-        - interrupt_type: 'kPINT_PinIntEnableBothEdges'
-        - callback_function: 'PINT_CALLBACK0_SW2'
-        - enable_callback: 'true'
-        - interrupt:
-          - IRQn: 'PIN_INT0_IRQn'
-          - enable_priority: 'false'
-          - priority: '0'
-      - 1:
-        - interrupt_id: 'INT_1'
-        - interrupt_selection: 'PINT.1'
-        - interrupt_type: 'kPINT_PinIntEnableBothEdges'
-        - callback_function: 'PINT_CALLBACK1_EXT_SW'
-        - enable_callback: 'true'
-        - interrupt:
-          - IRQn: 'PIN_INT1_IRQn'
-          - enable_priority: 'false'
-          - priority: '0'
- * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
-/* clang-format on */
-
-void PINT_init(void) {
-  /* PINT initiation  */
-  PINT_Init(PINT);
-  /* PINT PINT.0 configuration */
-  PINT_PinInterruptConfig(PINT_PERIPHERAL, PINT_INT_0, kPINT_PinIntEnableBothEdges, PINT_CALLBACK0_SW2);
-  /* PINT PINT.1 configuration */
-  PINT_PinInterruptConfig(PINT_PERIPHERAL, PINT_INT_1, kPINT_PinIntEnableBothEdges, PINT_CALLBACK1_EXT_SW);
-  /* Enable PINT PINT.0 callback */
-  PINT_EnableCallbackByIndex(PINT_PERIPHERAL, kPINT_PinInt0);
-  /* Enable PINT PINT.1 callback */
-  PINT_EnableCallbackByIndex(PINT_PERIPHERAL, kPINT_PinInt1);
-}
-
-/***********************************************************************************************************************
  * MRT0 initialization code
  **********************************************************************************************************************/
 /* clang-format off */
@@ -351,6 +299,58 @@ void MRT0_init(void) {
 }
 
 /***********************************************************************************************************************
+ * PINT initialization code
+ **********************************************************************************************************************/
+/* clang-format off */
+/* TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
+instance:
+- name: 'PINT'
+- type: 'pint'
+- mode: 'interrupt_mode'
+- custom_name_enabled: 'false'
+- type_id: 'pint_cf4a806bb2a6c1ffced58ae2ed7b43af'
+- functional_group: 'BOARD_H2GO_Init_Button_Peripherals'
+- peripheral: 'PINT'
+- config_sets:
+  - general:
+    - interrupt_array:
+      - 0:
+        - interrupt_id: 'INT_0'
+        - interrupt_selection: 'PINT.0'
+        - interrupt_type: 'kPINT_PinIntEnableBothEdges'
+        - callback_function: 'PINT_CALLBACK0_SW1'
+        - enable_callback: 'true'
+        - interrupt:
+          - IRQn: 'PIN_INT0_IRQn'
+          - enable_priority: 'false'
+          - priority: '0'
+      - 1:
+        - interrupt_id: 'INT_1'
+        - interrupt_selection: 'PINT.1'
+        - interrupt_type: 'kPINT_PinIntEnableBothEdges'
+        - callback_function: 'PINT_CALLBACK1_SW2'
+        - enable_callback: 'true'
+        - interrupt:
+          - IRQn: 'PIN_INT1_IRQn'
+          - enable_priority: 'false'
+          - priority: '0'
+ * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
+/* clang-format on */
+
+void PINT_init(void) {
+  /* PINT initiation  */
+  PINT_Init(PINT);
+  /* PINT PINT.0 configuration */
+  PINT_PinInterruptConfig(PINT_PERIPHERAL, PINT_INT_0, kPINT_PinIntEnableBothEdges, PINT_CALLBACK0_SW1);
+  /* PINT PINT.1 configuration */
+  PINT_PinInterruptConfig(PINT_PERIPHERAL, PINT_INT_1, kPINT_PinIntEnableBothEdges, PINT_CALLBACK1_SW2);
+  /* Enable PINT PINT.0 callback */
+  PINT_EnableCallbackByIndex(PINT_PERIPHERAL, kPINT_PinInt0);
+  /* Enable PINT PINT.1 callback */
+  PINT_EnableCallbackByIndex(PINT_PERIPHERAL, kPINT_PinInt1);
+}
+
+/***********************************************************************************************************************
  * Initialization functions
  **********************************************************************************************************************/
 void BOARD_InitPeripherals(void)
@@ -368,8 +368,8 @@ void BOARD_H2GO_Init_RPM_Peripherals(void)
 void BOARD_H2GO_Init_Button_Peripherals(void)
 {
   /* Initialize components */
-  PINT_init();
   MRT0_init();
+  PINT_init();
 }
 
 /***********************************************************************************************************************

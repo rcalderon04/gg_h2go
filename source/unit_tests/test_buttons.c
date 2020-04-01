@@ -17,20 +17,19 @@
 void unit_test_buttons()	{
 	PRINTF("UNIT TEST: buttons/switches....");
 
-	// run the ConfigTools setup for the buttons. This will map the pins properly.
-	BOARD_InitBUTTONsPins();
+	h2go_buttons_init();
 
-	// Initialize the PINT peripheral (generated in the ConfigTools) which provides GPIO-based interrupts
-	// This will also initialize the MRT (multi-rate timer) peripheral
-	BOARD_H2GO_Init_Button_Peripherals();
+	// now the button pushes are raising flags in the status structure as well as toggling board LED's
 
-	// now the button pushes are raising flags in the status structure
+	// EVALBOARD SW2(WAKE) == H2GO SW1 and will toggle the GREEN LED (IT IS ACTIVE-LOW SWITCH)
+	// Externally connected switch to EVALBOARD J2 PIN 0 (PIO0_1) == H2GO SW2 and will toggle the RED LED (IT IS ACTIVE-HIGH SWITCH)
+	// Pushing any of the switches for >= 2 seconds will toggle the BLUE LED
 
+	// now what? do nothing...
+//	while(1)	{
+//		__WFI();		// idle-loop, wait-for-interrupt?
+//	}
 
-	// now what?
-	while(1)	{
-		__WFI();		// idle-loop, wait-for-interrupt?
-	}
 }
 
 

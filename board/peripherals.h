@@ -13,8 +13,8 @@
 #include "fsl_i2c.h"
 #include "fsl_clock.h"
 #include "fsl_sctimer.h"
-#include "fsl_pint.h"
 #include "fsl_mrt.h"
+#include "fsl_pint.h"
 
 #if defined(__cplusplus)
 extern "C" {
@@ -44,17 +44,6 @@ extern "C" {
 #define SCT0_IRQHANDLER SCT0_IRQHandler
 
 /* Definitions for BOARD_H2GO_Init_Button_Peripherals functional group */
-/* BOARD_H2GO_Init_Button_Peripherals defines for PINT */
-/* Definition of peripheral ID */
-#define PINT_PERIPHERAL ((PINT_Type *) PINT_BASE)
-/* PINT interrupt vector ID (number). */
-#define PINT_PINT_0_IRQN PIN_INT0_IRQn
-/* PINT interrupt vector ID (number). */
-#define PINT_PINT_1_IRQN PIN_INT1_IRQn
-/* Definition of PINT interrupt ID for interrupt 0  */
-#define PINT_INT_0 kPINT_PinInt0
-/* Definition of PINT interrupt ID for interrupt 1  */
-#define PINT_INT_1 kPINT_PinInt1
 /* Definition of peripheral ID */
 #define MRT0_PERIPHERAL MRT0
 /* Definition of channel 0 ID */
@@ -73,6 +62,17 @@ extern "C" {
 #define MRT0_IRQN MRT0_IRQn
 /* MRT0 interrupt handler identifier. */
 #define MRT0_IRQHANDLER MRT0_IRQHandler
+/* BOARD_H2GO_Init_Button_Peripherals defines for PINT */
+/* Definition of peripheral ID */
+#define PINT_PERIPHERAL ((PINT_Type *) PINT_BASE)
+/* PINT interrupt vector ID (number). */
+#define PINT_PINT_0_IRQN PIN_INT0_IRQn
+/* PINT interrupt vector ID (number). */
+#define PINT_PINT_1_IRQN PIN_INT1_IRQn
+/* Definition of PINT interrupt ID for interrupt 0  */
+#define PINT_INT_0 kPINT_PinInt0
+/* Definition of PINT interrupt ID for interrupt 1  */
+#define PINT_INT_1 kPINT_PinInt1
 
 /***********************************************************************************************************************
  * Global variables
@@ -86,9 +86,9 @@ extern const mrt_config_t MRT0_config;
  * Callback functions
  **********************************************************************************************************************/
 /* INT_0 callback function for the PINT component */
-extern void PINT_CALLBACK0_SW2(pint_pin_int_t,uint32_t);
+extern void PINT_CALLBACK0_SW1(pint_pin_int_t,uint32_t);
 /* INT_1 callback function for the PINT component */
-extern void PINT_CALLBACK1_EXT_SW(pint_pin_int_t,uint32_t);
+extern void PINT_CALLBACK1_SW2(pint_pin_int_t,uint32_t);
 
 /***********************************************************************************************************************
  * Initialization functions
