@@ -6,20 +6,24 @@ void unit_test_i2c_sht31();
 void unit_test_SPI_oled_NXP_SSD1306();
 void unit_test_rpm_counter_system();
 void unit_test_buttons();
+void unit_test_stc3115();
 
 void H2GO_Unit_Tests_Run_All()	{
 	// simon used this test to sanity-check/verify that I2C communication was happening okay
 	//unit_test_i2c_sht31();
 
 	// adafruit OLED SSD1306 1.3" I2C 0x3D address
-	unit_test_oled();
+	//unit_test_oled();
 
-    //nxp ssd1306 driver
+    // nxp ssd1306 driver
 	//unit_test_SPI_oled_NXP_SSD1306();
 
 	// buttons / sw unit-tests
-	unit_test_buttons();
+	//unit_test_buttons();
 
 	// rpm-counting
-	unit_test_rpm_counter_system();
+	//unit_test_rpm_counter_system();
+
+	// stc3115
+	unit_test_stc3115();
 }
