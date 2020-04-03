@@ -15,7 +15,7 @@
 void unit_test_stc3115(void)
 {
 
-    PRINTF("UNIT TEST: stc3115 driver\r\n");
+	PRINTF("UNIT TEST: stc3115 driver\r\n");
 
 	STC3115_ConfigData_TypeDef STC3115_ConfigData; 
 	STC3115_BatteryData_TypeDef STC3115_BatteryData; 
@@ -27,24 +27,22 @@ void unit_test_stc3115(void)
 	} else {
 		PRINTF("Check STC3115 ID --> ERROR!\r\n");
 	}
-    SysTick_Delay_Milliseconds(GASGAUGE_PERIOD);
-
-	/* Read and print Gas Gauge values */ 
+    GasGauge_Task(&STC3115_ConfigData, &STC3115_BatteryData);
 	while(1)
 	{ 
-		/* Update Gas Gauge driver */ 
-
-		GasGauge_Task(&STC3115_ConfigData, &STC3115_BatteryData);
-		PRINTF("Vbat: %imV, I=%imA SoC=%i\%, RemainCap=%imAh, T=%idegreeC, P=%i StatusW=0x%X, CC=%d, OCV=%imV\r\n",
+		/* Print Gas Gauge values */
+		PRINTF("Vbat: %imV, I=%imA SoC=%i%%, RemainCap=%imAh, T=%idegreeC,"
+				" P=%i StatusW=0x%X, CC=%d, OCV=%imV\r\n",
 			STC3115_BatteryData.Voltage,
 			STC3115_BatteryData.Current,
-			STC3115_BatteryData.SOC,
+			STC3115_BatteryData.HRSOC >> 9U,
 			STC3115_BatteryData.ChargeValue,
 			STC3115_BatteryData.Temperature,
 			STC3115_BatteryData.Presence,
 			STC3115_BatteryData.StatusWord,
 			STC3115_BatteryData.ConvCounter,
 			STC3115_BatteryData.OCV);
+
 	    SysTick_Delay_Milliseconds(GASGAUGE_PERIOD);
 
 	} 
