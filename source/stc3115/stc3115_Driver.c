@@ -558,7 +558,8 @@ static int STC3115_ReadBatteryData(STC3115_BatteryData_TypeDef *BatteryData)
   /* temperature */
   value=data[10]; 
   if (value>=0x80) value -= 0x100;  /* convert to signed value */
-  BatteryData->Temperature = value*10;  /* result in 0.1°C */
+//  BatteryData->Temperature = value*10;  /* result in 0.1°C */
+  BatteryData->Temperature = value;  /* result in 1°C */
 
   /* OCV */
   value=data[14]; value = (value<<8) + data[13];

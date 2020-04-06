@@ -69,7 +69,7 @@
                <pin_label pin_num="51" pin_signal="PIO0_23/ADC_3/ACMP_I4" label="P3[16]/J6[2]/P0_23-ADC3-ACMP4"/>
                <pin_label pin_num="54" pin_signal="PIO0_30/ACMP_I5" label="SJ14/P3[27]/U3[3]/CAPT_Y_HIGH"/>
                <pin_label pin_num="55" pin_signal="PIO0_22/ADC_4" label="J3[1]/P0_22-SPI_SSEL"/>
-               <pin_label pin_num="56" pin_signal="PIO1_20" label="J2[3]/P1_20"/>
+               <pin_label pin_num="56" pin_signal="PIO1_20" label="J2[3]/P1_20" identifier="BATT_ARM;BATT_ALM"/>
                <pin_label pin_num="57" pin_signal="PIO0_21/ADC_5" label="J2[6]/P0_21"/>
                <pin_label pin_num="58" pin_signal="PIO0_20/ADC_6" label="J2[5]/P0_20"/>
                <pin_label pin_num="59" pin_signal="PIO1_21" label="J2[4]/P1_21"/>
@@ -500,6 +500,44 @@
                         <pin_feature name="mode" value="inactive"/>
                         <pin_feature name="hysteresis" value="disabled"/>
                         <pin_feature name="smode" value="bypass"/>
+                     </pin_features>
+                  </pin>
+               </pins>
+            </function>
+            <function name="Board_H2GO_INT_BATT_ALM_PINS">
+               <description>Configures pin routing and optionally pin electrical features.</description>
+               <options>
+                  <callFromInitBoot>true</callFromInitBoot>
+                  <coreID>core0</coreID>
+                  <enableClock>true</enableClock>
+               </options>
+               <dependencies>
+                  <dependency resourceType="Peripheral" resourceId="PINT" description="Peripheral PINT is not initialized" problem_level="1" source="Pins:Board_H2GO_INT_BATT_ALM_PINS">
+                     <feature name="initialized" evaluation="equal">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.common" description="Pins initialization requires the COMMON Driver in the project." problem_level="2" source="Pins:Board_H2GO_INT_BATT_ALM_PINS">
+                     <feature name="enabled" evaluation="equal" configuration="core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.lpc_gpio" description="Pins initialization requires the LPC_GPIO Driver in the project." problem_level="2" source="Pins:Board_H2GO_INT_BATT_ALM_PINS">
+                     <feature name="enabled" evaluation="equal" configuration="core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+               </dependencies>
+               <pins>
+                  <pin peripheral="PINT" signal="PINT, 2" pin_num="56" pin_signal="PIO1_20">
+                     <pin_features>
+                        <pin_feature name="mode" value="inactive"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="GPIO" signal="PIO1, 20" pin_num="56" pin_signal="PIO1_20">
+                     <pin_features>
+                        <pin_feature name="identifier" value="BATT_ALM"/>
+                        <pin_feature name="direction" value="INPUT"/>
                      </pin_features>
                   </pin>
                </pins>
@@ -980,12 +1018,43 @@
                   </instance>
                </instances>
             </functional_group>
+            <functional_group name="BOARD_H2GO_Init_BAT_Peripherals" uuid="63afbed3-deb4-4c4f-adbb-b6cf05eeac09" called_from_default_init="false" id_prefix="" core="core0">
+               <description></description>
+               <options/>
+               <dependencies>
+                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="PINT.pint.2" description="Signal PINT, 2 of the peripheral PINT is not routed. Problem must be resolved in another tool." problem_level="1" source="Peripherals:BOARD_H2GO_Init_BAT_Peripherals">
+                     <feature name="routed" evaluation="">
+                        <data type="Boolean">true</data>
+                     </feature>
+                  </dependency>
+               </dependencies>
+               <instances>
+                  <instance name="PINT_2" uuid="74e88545-7de4-4528-953e-352e8bac064f" type="pint" type_id="pint_cf4a806bb2a6c1ffced58ae2ed7b43af" mode="interrupt_mode" peripheral="PINT" enabled="true" comment="" custom_name_enabled="false">
+                     <config_set name="general">
+                        <array name="interrupt_array">
+                           <struct name="0">
+                              <setting name="interrupt_id" value="INT_2"/>
+                              <setting name="interrupt_selection" value="PINT.2"/>
+                              <setting name="interrupt_type" value="kPINT_PinIntEnableFallEdge"/>
+                              <setting name="callback_function" value="PINT_CALLBACK2_BATTALM"/>
+                              <setting name="enable_callback" value="true"/>
+                              <struct name="interrupt">
+                                 <setting name="IRQn" value="PIN_INT2_IRQn"/>
+                                 <setting name="enable_priority" value="false"/>
+                                 <setting name="priority" value="0"/>
+                              </struct>
+                           </struct>
+                        </array>
+                     </config_set>
+                  </instance>
+               </instances>
+            </functional_group>
          </functional_groups>
          <components>
             <component name="system" uuid="468b7664-08bd-41da-80b9-665ee44e0095" type_id="system_54b53072540eeeb8f8e9343e71f28176">
                <config_set_global name="global_system_definitions"/>
             </component>
-            <component name="msg" uuid="c86dd978-0e5d-4d06-bfae-04e0a679418d" type_id="msg_6e2baaf3b97dbeef01c0043275f9a0e7">
+            <component name="msg" uuid="bb92597d-6404-4704-9fb1-1cacfbcaabb8" type_id="msg_6e2baaf3b97dbeef01c0043275f9a0e7">
                <config_set_global name="global_messages"/>
             </component>
          </components>

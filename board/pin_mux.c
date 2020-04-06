@@ -61,7 +61,7 @@ pin_labels:
 - {pin_num: '51', pin_signal: PIO0_23/ADC_3/ACMP_I4, label: 'P3[16]/J6[2]/P0_23-ADC3-ACMP4'}
 - {pin_num: '54', pin_signal: PIO0_30/ACMP_I5, label: 'SJ14/P3[27]/U3[3]/CAPT_Y_HIGH'}
 - {pin_num: '55', pin_signal: PIO0_22/ADC_4, label: 'J3[1]/P0_22-SPI_SSEL'}
-- {pin_num: '56', pin_signal: PIO1_20, label: 'J2[3]/P1_20'}
+- {pin_num: '56', pin_signal: PIO1_20, label: 'J2[3]/P1_20', identifier: BATT_ARM;BATT_ALM}
 - {pin_num: '57', pin_signal: PIO0_21/ADC_5, label: 'J2[6]/P0_21'}
 - {pin_num: '58', pin_signal: PIO0_20/ADC_6, label: 'J2[5]/P0_20'}
 - {pin_num: '59', pin_signal: PIO1_21, label: 'J2[4]/P1_21'}
@@ -104,6 +104,7 @@ void BOARD_InitBootPins(void)
     BOARD_InitDEBUG_UARTPins();
     BOARD_H2GO_InitI2CPINS();
     BOARD_H2GO_InitSPI_OLED_PINS();
+    Board_H2GO_INT_BATT_ALM_PINS();
 }
 
 /* clang-format off */
@@ -642,6 +643,60 @@ void BOARD_H2GO_INIT_RPM_PINS(void)
 
     /* SCT_PIN0 connect to P0_16 */
     SWM_SetMovablePinSelect(SWM0, kSWM_SCT_PIN0, kSWM_PortPin_P0_16);
+
+    /* Disable clock for switch matrix. */
+    CLOCK_DisableClock(kCLOCK_Swm);
+}
+
+/* clang-format off */
+/*
+ * TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
+Board_H2GO_INT_BATT_ALM_PINS:
+- options: {callFromInitBoot: 'true', coreID: core0, enableClock: 'true'}
+- pin_list:
+  - {pin_num: '56', peripheral: PINT, signal: 'PINT, 2', pin_signal: PIO1_20, mode: inactive}
+  - {pin_num: '56', peripheral: GPIO, signal: 'PIO1, 20', pin_signal: PIO1_20, identifier: BATT_ALM, direction: INPUT}
+ * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS ***********
+ */
+/* clang-format on */
+
+/* FUNCTION ************************************************************************************************************
+ *
+ * Function Name : Board_H2GO_INT_BATT_ALM_PINS
+ * Description   : Configures pin routing and optionally pin electrical features.
+ *
+ * END ****************************************************************************************************************/
+/* Function assigned for the Cortex-M0P */
+void Board_H2GO_INT_BATT_ALM_PINS(void)
+{
+    /* Enables clock for IOCON.: enable */
+    CLOCK_EnableClock(kCLOCK_Iocon);
+    /* Enables the clock for the GPIO1 module */
+    CLOCK_EnableClock(kCLOCK_Gpio1);
+
+    gpio_pin_config_t BATT_ALM_config = {
+        .pinDirection = kGPIO_DigitalInput,
+        .outputLogic = 0U,
+    };
+    /* Initialize GPIO functionality on pin PIO1_20 (pin 56)  */
+    GPIO_PinInit(BOARD_H2GO_INT_BATT_ALM_PINS_BATT_ALM_GPIO, BOARD_H2GO_INT_BATT_ALM_PINS_BATT_ALM_PORT, BOARD_H2GO_INT_BATT_ALM_PINS_BATT_ALM_PIN, &BATT_ALM_config);
+
+    IOCON->PIO[52] = ((IOCON->PIO[52] &
+                       /* Mask bits to zero which are setting */
+                       (~(IOCON_PIO_MODE_MASK)))
+
+                      /* Selects function mode (on-chip pull-up/pull-down resistor control).: Inactive. Inactive (no
+                       * pull-down/pull-up resistor enabled). */
+                      | IOCON_PIO_MODE(PIO1_20_MODE_INACTIVE));
+
+    SYSCON->PINTSEL[2] = ((SYSCON->PINTSEL[2] &
+                           /* Mask bits to zero which are setting */
+                           (~(SYSCON_PINTSEL_INTPIN_MASK)))
+
+                          /* Pin number select for pin interrupt or pattern match engine input. (PIO0_0 to
+                           * PIO0_31correspond to numbers 0 to 31 and PIO1_0 to PIO1_31 correspond to numbers 32 to
+                           * 63).: 0x34u */
+                          | SYSCON_PINTSEL_INTPIN(0x34u));
 
     /* Disable clock for switch matrix. */
     CLOCK_DisableClock(kCLOCK_Swm);

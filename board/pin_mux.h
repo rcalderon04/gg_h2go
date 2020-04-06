@@ -264,6 +264,27 @@ void BOARD_H2GO_InitSPI_OLED_PINS(void); /* Function assigned for the Cortex-M0P
  */
 void BOARD_H2GO_INIT_RPM_PINS(void); /* Function assigned for the Cortex-M0P */
 
+/*!
+ * @brief
+ * Selects function mode (on-chip pull-up/pull-down resistor control).
+ * : Inactive.
+ * Inactive (no pull-down/pull-up resistor enabled).
+ */
+#define PIO1_20_MODE_INACTIVE 0x00u
+
+/*! @name PIO1_20 (number 56), J2[3]/P1_20
+  @{ */
+#define BOARD_H2GO_INT_BATT_ALM_PINS_BATT_ALM_GPIO GPIO /*!<@brief GPIO device name: GPIO */
+#define BOARD_H2GO_INT_BATT_ALM_PINS_BATT_ALM_PORT 1U   /*!<@brief PORT device index: 1 */
+#define BOARD_H2GO_INT_BATT_ALM_PINS_BATT_ALM_PIN 20U   /*!<@brief PIO1 GPIO pin index: 20 */
+                                                        /* @} */
+
+/*!
+ * @brief Configures pin routing and optionally pin electrical features.
+ *
+ */
+void Board_H2GO_INT_BATT_ALM_PINS(void); /* Function assigned for the Cortex-M0P */
+
 #if defined(__cplusplus)
 }
 #endif

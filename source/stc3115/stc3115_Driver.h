@@ -111,7 +111,7 @@ typedef struct  {
   int SOC;            	/* battery relative SOC (%) in 0.1% 					*/
   int Voltage;        	/* battery voltage in mV 								*/
   int Current;        	/* battery current in mA 								*/
-  int Temperature;    	/* battery temperature in 0.1 degreeC    				*/
+  int Temperature;    	/* battery temperature in 1 degreeC      				*/
   int ConvCounter;		/* STC3115 conversion counter in 0.5s					*/
   int OCV;				/* battery relax voltage in mV 							*/
   int Presence;			/* battery presence										*/

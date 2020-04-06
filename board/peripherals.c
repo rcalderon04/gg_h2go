@@ -23,6 +23,9 @@ functionalGroups:
 - name: BOARD_H2GO_Init_Button_Peripherals
   UUID: 481baa24-bea8-4eb3-aa4f-fad39e6efc9f
   selectedCore: core0
+- name: BOARD_H2GO_Init_BAT_Peripherals
+  UUID: 63afbed3-deb4-4c4f-adbb-b6cf05eeac09
+  selectedCore: core0
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
 
 /* TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
@@ -321,6 +324,47 @@ void PINT_init(void) {
 }
 
 /***********************************************************************************************************************
+ * BOARD_H2GO_Init_BAT_Peripherals functional group
+ **********************************************************************************************************************/
+/***********************************************************************************************************************
+ * PINT_2 initialization code
+ **********************************************************************************************************************/
+/* clang-format off */
+/* TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
+instance:
+- name: 'PINT_2'
+- type: 'pint'
+- mode: 'interrupt_mode'
+- custom_name_enabled: 'false'
+- type_id: 'pint_cf4a806bb2a6c1ffced58ae2ed7b43af'
+- functional_group: 'BOARD_H2GO_Init_BAT_Peripherals'
+- peripheral: 'PINT'
+- config_sets:
+  - general:
+    - interrupt_array:
+      - 0:
+        - interrupt_id: 'INT_2'
+        - interrupt_selection: 'PINT.2'
+        - interrupt_type: 'kPINT_PinIntEnableFallEdge'
+        - callback_function: 'PINT_CALLBACK2_BATTALM'
+        - enable_callback: 'true'
+        - interrupt:
+          - IRQn: 'PIN_INT2_IRQn'
+          - enable_priority: 'false'
+          - priority: '0'
+ * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
+/* clang-format on */
+
+void PINT_2_init(void) {
+  /* PINT_2 initiation  */
+  PINT_Init(PINT);
+  /* PINT_2 PINT.2 configuration */
+  PINT_PinInterruptConfig(PINT_2_PERIPHERAL, PINT_2_INT_2, kPINT_PinIntEnableFallEdge, PINT_CALLBACK2_BATTALM);
+  /* Enable PINT_2 PINT.2 callback */
+  PINT_EnableCallbackByIndex(PINT_2_PERIPHERAL, kPINT_PinInt2);
+}
+
+/***********************************************************************************************************************
  * Initialization functions
  **********************************************************************************************************************/
 void BOARD_InitPeripherals(void)
@@ -341,6 +385,12 @@ void BOARD_H2GO_Init_Button_Peripherals(void)
   /* Initialize components */
   MRT0_init();
   PINT_init();
+}
+
+void BOARD_H2GO_Init_BAT_Peripherals(void)
+{
+  /* Initialize components */
+  PINT_2_init();
 }
 
 /***********************************************************************************************************************
