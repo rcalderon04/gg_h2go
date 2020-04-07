@@ -8,13 +8,16 @@
 #ifndef H2GO_DISPLAY_H_
 #define H2GO_DISPLAY_H_
 
-void disp_init();
+#include <stdint.h>
 
-void disp_screen_blank();
-void disp_screen_logo();
-void disp_screen_allwhite();
+void disp_init(void);
 
-void disp_screen_main();
+void disp_screen_blank(void);
+void disp_screen_logo(void);
+void disp_screen_allwhite(void);
+
+void disp_screen_main(void);
+void disp_screen_battery(uint8_t);
 
 
 #endif /* H2GO_DISPLAY_H_ */

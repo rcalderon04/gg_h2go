@@ -204,3 +204,13 @@ void disp_screen_main()	{
 		drawelement_battery(50);	//percentage
 	}	while( u8g2_NextPage(&u8g2) );
 }
+
+void disp_screen_battery(uint8_t percent)	{
+	u8g2_ClearBuffer(&u8g2);
+	//picture loop
+	u8g2_FirstPage(&u8g2);
+	do
+	{
+		drawelement_battery(percent);
+	}	while( u8g2_NextPage(&u8g2) );
+}

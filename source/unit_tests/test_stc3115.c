@@ -14,12 +14,18 @@
 #include <pin_mux.h>
 #include <peripherals.h>
 
+#define OLED_ON    // comment to use OLED in unit test
+#ifdef OLED_ON
+#include "../u8g2/u8g2.h"
+#include "h2go/display.h"
+#endif
 
 #define GASGAUGE_PERIOD 4000U
 #define ALARM_VOLTAGE_THRESHOLD_HIGH 4000U
 #define ALARM_VOLTAGE_THRESHOLD_LOW  3000U
 #define ALARM_SOC_THRESHOLD_HIGH 50U
 #define ALARM_SOC_THRESHOLD_LOW 10U
+
 
 int test_case = 1;
 STC3115_ConfigData_TypeDef STC3115_ConfigData;
@@ -85,6 +91,11 @@ void unit_test_stc3115(void)
 
 	PRINTF("<unit_test_stc3115>BEGINNING OF UNIT TEST: stc3115 driver\r\n");
 	BOARD_H2GO_Init_BAT_Peripherals();  //Activate Low Battery Alarm Interrupt
+
+#ifdef OLED_ON
+	disp_init();
+#endif
+
 	PRINTF("<unit_test_stc3115>stc3115 reset\r\n");
 	GasGauge_Reset();
     SysTick_Delay_Milliseconds(GASGAUGE_PERIOD);
@@ -118,6 +129,9 @@ void unit_test_stc3115(void)
 				STC3115_BatteryData.OCV,
 				STC3115_BatteryData.RemTime,
 				test_case);
+#ifdef OLED_ON
+			    disp_screen_battery((uint8_t) (STC3115_BatteryData.HRSOC >> 9U));	//Display Battery Status on OLED
+#endif
 		}
         switch (test_case) {
         	case 1:  //set Alarm by increasing alarm voltage threshold
