@@ -10,6 +10,7 @@
 #include "pin_mux.h"
 
 #include "../h2go.h"
+#include <h2go/display.h>
 #include "../h2go/rpm_counter.h"
 #include "systick_delay.h"
 
@@ -21,6 +22,8 @@ extern u8g2_t u8g2;	// for oled
 
 void unit_test_rpm_counter_system()	{
 	PRINTF("UNIT TEST: rpm counter....");
+
+	disp_init();
 
 	// INITIALIZE AND START THE RPM-COUNTER SYSTEM
 	h2go_rpm_counter_init();
