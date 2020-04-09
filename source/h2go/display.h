@@ -19,5 +19,7 @@ void disp_screen_allwhite(void);
 void disp_screen_main(void);
 void disp_screen_battery(uint8_t);
 
+void disp_screen_rpmUTest(uint32_t, uint32_t);
+
 
 #endif /* H2GO_DISPLAY_H_ */

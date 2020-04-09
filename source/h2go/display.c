@@ -7,6 +7,7 @@
 
 #include "../u8g2/u8g2.h"
 #include "h2go.h"
+#include <stdlib.h>	//<-- for iota string conversion
 
 /* external functions defined in u8x8cb.c which are the "glue" to use the u8g2 graphics library */
 #ifdef BOARD_OLED_I2C
@@ -213,4 +214,68 @@ void disp_screen_battery(uint8_t percent)	{
 	{
 		drawelement_battery(percent);
 	}	while( u8g2_NextPage(&u8g2) );
+}
+
+void disp_screen_rpmUTest(uint32_t rpm, uint32_t pulse){
+	// coordinates for drawing things to screen
+	uint8_t y;
+	const uint8_t yi = 14;
+	const uint8_t x1 = 0;
+	const uint8_t x2 = 60;
+	char strout[64];
+
+	u8g2_ClearBuffer(&u8g2);
+	//picture loop
+	u8g2_FirstPage(&u8g2);
+
+	if ((rpm != 0) && (pulse != 0)) {
+		do
+		{
+			y = 14;
+
+			// draw battery
+			//drawelement_battery(50);	//percentage
+
+			// draw H2GO
+			u8g2_SetFontMode(&u8g2, 1);	// Transparent
+			u8g2_SetFontDirection(&u8g2, 0);
+			u8g2_SetFont(&u8g2, u8g2_font_7x14_mr);
+
+			u8g2_DrawStr(&u8g2, x1, y, "CRR :");
+			itoa(rpm, strout, 10);
+			u8g2_DrawStr(&u8g2, x2, y, strout);
+			y+=yi;
+
+			u8g2_DrawStr(&u8g2, x1, y, "CPW :");
+			itoa(pulse, strout, 10);
+			u8g2_DrawStr(&u8g2, x2, y, strout);
+			y+=yi;
+
+			u8g2_DrawStr(&u8g2, x1, y, "Hz  :");
+			itoa((uint8_t) (100000.0/rpm), strout, 10);
+			//sprintf(strout,"%.2f Hz",100000.0/rpminfo.counts_repetitionRate);
+			u8g2_DrawStr(&u8g2, x2, y, strout);
+			y+=yi;
+
+			u8g2_DrawStr(&u8g2, x1, y, "RPM :");
+			itoa((uint32_t) (60.0 * (100000.0/pulse)), strout, 10);
+			u8g2_DrawStr(&u8g2, x2, y, strout);
+
+		} while( u8g2_NextPage(&u8g2) );
+	} else {
+		do
+		{
+			y = 14;
+
+			// draw H2GO
+			u8g2_SetFontMode(&u8g2, 1);	// Transparent
+			u8g2_SetFontDirection(&u8g2, 0);
+			u8g2_SetFont(&u8g2, u8g2_font_7x14_mr);
+
+			u8g2_DrawStr(&u8g2, x1, y, "No RPM Input");
+			y+=yi;
+			u8g2_DrawStr(&u8g2, x1, y, "Motorcycle Off?");
+		} while( u8g2_NextPage(&u8g2) );
+	}
+
 }

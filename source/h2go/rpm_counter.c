@@ -14,8 +14,7 @@
 #include "rpm_counter.h"
 
 
-volatile bool h2go_rpm_callback_ready = false;	//<-- flags set by interrupt callbacks (new data is ready (falling edge))
-volatile bool h2go_rpm_overflow = false;		//<-- flags set by interrupt callbacks (timer-overflow = no more RPM input, motorcycle stopped?)
+bool h2go_rpm_overflow = false;		//<-- flags set by interrupt callbacks (timer-overflow = no more RPM input, motorcycle stopped?)
 h2go_rpm_pulse_info_t h2go_rpm_info;			//<-- will hold the rpm results
 
 uint32_t sctimer_capture_register_index_event1;
@@ -38,13 +37,13 @@ void h2go_rpm_counter_init()	{
 
 	// CREATE EVENT 0 - this event will fire if the counter runs too-long (no more input to the PWM register, motorcycle stopped, etc)
 	uint8_t current_event = 0;
-	SCTIMER_CreateAndScheduleEvent(SCT0_PERIPHERAL, kSCTIMER_MatchEventOnly, H2GO_RPM_TIMEOUT_100KHZ_COUNTS, kSCTIMER_Out_0, kSCTIMER_Counter_L, &SCT0_event[current_event]);
+	SCTIMER_CreateAndScheduleEvent(SCT0_PERIPHERAL, kSCTIMER_MatchEventOnly, H2GO_RPM_TIMEOUT_COUNTS, kSCTIMER_Out_0, kSCTIMER_Counter_L, &SCT0_event[current_event]);
 	// the above API function did not actually properly set MATCH register (as of SDK 2.7.0). is this a bug?? In any case, set manually next (which works)...
-	SCT0_PERIPHERAL->MATCH[0] = H2GO_RPM_TIMEOUT_100KHZ_COUNTS;
-	SCT0_PERIPHERAL->MATCHREL[0] = H2GO_RPM_TIMEOUT_100KHZ_COUNTS;
+	SCT0_PERIPHERAL->MATCH[0] = H2GO_RPM_TIMEOUT_COUNTS;
+	SCT0_PERIPHERAL->MATCHREL[0] = H2GO_RPM_TIMEOUT_COUNTS;
 	// end api-bug workaround
 	SCTIMER_SetCallback(SCT0_PERIPHERAL, SCT_CALLBACK_event0, current_event);				//<---- Register Interrupt/callback function: trigger when input timeout
-	SCTIMER_SetupCounterLimitAction(SCT0_PERIPHERAL, kSCTIMER_Counter_L, SCT0_event[current_event]);
+//	SCTIMER_SetupCounterLimitAction(SCT0_PERIPHERAL, kSCTIMER_Counter_L, SCT0_event[current_event]);
 
 	// CREATE EVENT 1 - falling-edge, reset the timer and capture the timer-value
 	current_event++;
@@ -77,24 +76,30 @@ void h2go_rpm_counter_init()	{
 
 void SCT_CALLBACK_event0()	{
 	// overflow/too slow/no input
-
 	h2go_rpm_overflow = true;
 }
 
 void SCT_CALLBACK_event1()	{
-	// new result available
 
-	// update with new result only if done processing the last one
-	if(h2go_rpm_callback_ready==false)	{
-		// place the appropriate sctimer capture values
+    // Check for overflow
+	if (SCT0_PERIPHERAL->CAP[sctimer_capture_register_index_event1] <= H2GO_RPM_TIMEOUT_COUNTS) {
 		h2go_rpm_info.counts_repetitionRate = SCT0_PERIPHERAL->CAP[sctimer_capture_register_index_event1];
 		h2go_rpm_info.counts_pulseWidth = SCT0_PERIPHERAL->CAP[sctimer_capture_register_index_event2];
-
-		h2go_rpm_callback_ready = true;
-
-
+		h2go_rpm_overflow = false;
 		// catch-misbehaving sctimer with 10Hz input (this hung me up for 3-4 days!!!! it was the INSYNC bits in the sctimer config register)
 		//if(rpminfo.counts_repetitionRate>10000)
 		//	GPIO_PortClear(GPIO, BOARD_INITLEDSPINS_LED_GREEN_PORT, 1u << BOARD_INITLEDSPINS_LED_GREEN_PIN);
 	}
+
+}
+
+bool SCT_readRPM(h2go_rpm_pulse_info_t* p_result_rpm_info){
+	if (h2go_rpm_overflow == false) {
+		p_result_rpm_info->counts_repetitionRate = h2go_rpm_info.counts_repetitionRate;
+		p_result_rpm_info->counts_pulseWidth = h2go_rpm_info.counts_pulseWidth;
+	} else {
+		p_result_rpm_info->counts_repetitionRate = 0;
+		p_result_rpm_info->counts_pulseWidth = 0;
+	}
+	return (h2go_rpm_overflow);
 }
