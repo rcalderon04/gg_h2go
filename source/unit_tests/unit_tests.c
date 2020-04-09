@@ -19,10 +19,10 @@ void H2GO_Unit_Tests_Run_All()	{
 	//unit_test_SPI_oled_NXP_SSD1306();
 
 	// buttons / sw unit-tests
-	//unit_test_buttons();
+	unit_test_buttons();
 
 	// rpm-counting
-	unit_test_rpm_counter_system();
+	//unit_test_rpm_counter_system();
 
 	// stc3115
 	//unit_test_stc3115();

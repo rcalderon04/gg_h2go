@@ -606,7 +606,7 @@ BOARD_H2GO_INIT_RPM_PINS:
 - options: {callFromInitBoot: 'false', coreID: core0, enableClock: 'true'}
 - pin_list:
   - {peripheral: SCT0, signal: 'INPUTMUX, 0', pin_signal: SCT_PIN0}
-  - {pin_num: '19', peripheral: SCT0, signal: 'IN, 0', pin_signal: PIO0_16, mode: inactive, hysteresis: disabled, smode: bypass}
+  - {pin_num: '19', peripheral: SCT0, signal: 'IN, 0', pin_signal: PIO0_16, mode: inactive, hysteresis: enabled, smode: bypass}
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS ***********
  */
 /* clang-format on */
@@ -635,8 +635,8 @@ void BOARD_H2GO_INIT_RPM_PINS(void)
                       * pull-down/pull-up resistor enabled). */
                      | IOCON_PIO_MODE(PIO0_16_MODE_INACTIVE)
 
-                     /* Hysteresis.: Disable */
-                     | IOCON_PIO_HYS(PIO0_16_HYS_DISABLE)
+                     /* Hysteresis.: Enable */
+                     | IOCON_PIO_HYS(PIO0_16_HYS_ENABLE)
 
                      /* Digital filter sample mode.: Bypass input filter. */
                      | IOCON_PIO_S_MODE(PIO0_16_S_MODE_0b00));

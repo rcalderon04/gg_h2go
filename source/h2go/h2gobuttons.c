@@ -110,6 +110,43 @@ void execute_button_isr(const uint8_t button_index){
 }
 
 
+
+bool button_is_received_SW1short()	{
+	bool state = h2go_button_states[0].got_short_push;
+	h2go_button_states[0].got_short_push = false;	// reset the flag
+	return state;
+}
+
+bool button_is_received_SW1long()	{
+	bool state = h2go_button_states[0].got_long_push;
+	h2go_button_states[0].got_long_push = false;	// reset the flag
+	return state;
+}
+
+bool button_is_received_SW2short()	{
+	bool state = h2go_button_states[1].got_short_push;
+	h2go_button_states[1].got_short_push = false;	// reset the flag
+	return state;
+}
+
+bool button_is_received_SW2long()	{
+	bool state = h2go_button_states[1].got_long_push;
+	h2go_button_states[1].got_long_push = false;	// reset the flag
+	return state;
+}
+
+bool button_is_SW1_held_now()	{
+	return read_button_state(0);
+}
+
+bool button_is_SW2_held_now()	{
+	return read_button_state(1);
+}
+
+
+
+
+
 /// THESE ARE DECLARED BY CONFIGTOOLS IN PERIPHERALS.H
 /// and we will define these callbacks and/or interrupt handlers here
 void PINT_CALLBACK0_SW1(pint_pin_int_t pint_int, uint32_t pin_num)	{

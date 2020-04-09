@@ -32,7 +32,7 @@ typedef struct	{
 	bool got_long_push;
 } h2go_button_states_t;
 
-extern h2go_button_states_t h2go_button_states[NBUTTONS];
+//extern h2go_button_states_t h2go_button_states[NBUTTONS];
 
 
 
@@ -47,6 +47,14 @@ extern h2go_button_states_t h2go_button_states[NBUTTONS];
 
 
 void h2go_buttons_init();
+
+// accessor-functions for button status flags (these are to be polled by controlling program, upon wake by interrupt)
+bool button_is_received_SW1short();
+bool button_is_received_SW1long();
+bool button_is_received_SW2short();
+bool button_is_received_SW2long();
+bool button_is_SW1_held_now();
+bool button_is_SW2_held_now();
 
 
 

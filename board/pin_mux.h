@@ -245,8 +245,8 @@ void BOARD_H2GO_InitI2CPINS(void); /* Function assigned for the Cortex-M0P */
 void BOARD_H2GO_InitSPI_OLED_PINS(void); /* Function assigned for the Cortex-M0P */
 
 /*!
- * @brief Hysteresis.: Disable */
-#define PIO0_16_HYS_DISABLE 0x00u
+ * @brief Hysteresis.: Enable */
+#define PIO0_16_HYS_ENABLE 0x01u
 /*!
  * @brief
  * Selects function mode (on-chip pull-up/pull-down resistor control).

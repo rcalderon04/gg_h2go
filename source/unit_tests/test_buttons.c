@@ -30,6 +30,24 @@ void unit_test_buttons()	{
 //		__WFI();		// idle-loop, wait-for-interrupt?
 //	}
 
+	// program loop
+	while(1)	{
+		__WFI();	// sleep? until interrupt wakes us
+
+		// some type of interrupt happened
+
+		// check what happened?
+		if( button_is_received_SW1short() )
+			PRINTF("<UNIT_TEST_BUTTONS> SW1 was pushed\r\n");
+		if( button_is_received_SW1long() )
+			PRINTF("<UNIT_TEST_BUTTONS> SW1 was held LONG-TIME\r\n");
+		if( button_is_received_SW2short() )
+			PRINTF("<UNIT_TEST_BUTTONS> SW2 was pushed\r\n");
+		if( button_is_received_SW2long() )
+			PRINTF("<UNIT_TEST_BUTTONS> SW2 was held LONG-TIME\r\n");
+
+	}
+
 }
 
 
