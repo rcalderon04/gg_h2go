@@ -8,6 +8,26 @@
 #include "h2gobuttons.h"
 #include "systick_delay.h"	//<-- for getting current SysTick counter value
 
+// structure definitions, used only in this file
+#define NBUTTONS 2
+
+typedef struct	{
+	//constants
+	GPIO_Type *gpiobase;
+	uint32_t gpioport;
+	uint32_t gpiopin;
+	mrt_chnl_t mrt_longpush_channel_number;
+	bool button_is_pushed_state;
+} h2go_button_constants_t;
+
+typedef struct	{
+	//states
+	bool currently_held;
+	uint32_t ticks_first_buttondown;
+	bool got_short_push;
+	bool got_long_push;
+} h2go_button_states_t;
+
 // define information about the switches
 // most of the macros are defined using the NXP ConfigTools for pin definitions, MRT channels, etc, so look there to modify
 const h2go_button_constants_t button_constants[NBUTTONS] = {

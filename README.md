@@ -1,0 +1,41 @@
+# H2GOV3 Firmware
+
+## Hardware - Custom Board
+* NXP LPC845 64kb FLASH, 16kb RAM
+* Display: OLED SSD1906
+* Single-cell lithium ion power path with charging and fuel gauge
+* 2 mometary push buttons 
+
+
+## Development Environment
+* MCUXpresso IDE v11.1.1
+* LPCXpresso845MAX Development Board
+
+
+## Software
+* SDK_2.x_LPCXpresso845MAX (version 2.7.0, manifest 3.6.0)
+* u8g2 graphics library
+
+
+## USAGE / ALLOCATION OF Microcontroller PERIPHERALS
+* SCTimer (sc? timer peripheral)
+  * The SCTIMER peripheral is monopolized by the RPM counter functionality.
+  * 100 kHz tick rate (180 prescalar from 18 MHz main system clock)
+  * Timer is controlled by a PWM signal applied to a capture pin (RPM input) coming from hall-effect sensor and rotating shaft
+  * Capture mechanism is configured to measure the repetition rate as well as pulse-width
+  * ISR / callback fires when:
+    * When new data available
+    * When no data available for 1 second (motorcycle turned off?)
+
+* PINT (pin interrupt)
+  * External pin-interrupts/callbacks are configured for
+    * SW1
+    * SW2
+    * Fuel-gauge Alarm
+
+* MRT (multi-rate timer)
+  * 100 kHz tick rate (180 prescalar from 18 MHz main system clock)
+  * 4 channels available
+  * channel 0: used for SW1 detecting long-push
+  * channel 1: used for SW2 detecting long-push
+  * channel 2&3 are still available for use
