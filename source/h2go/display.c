@@ -279,3 +279,44 @@ void disp_screen_rpmUTest(uint32_t rpm, uint32_t pulse){
 	}
 
 }
+
+
+void disp_screen_nvstorageUTest(uint32_t counterValue, char * lastHashCode, uint8_t lastMemSlotIdx)	{
+	// coordinates for drawing things to screen
+	uint8_t y;
+	const uint8_t yi = 14;
+	const uint8_t x1 = 0;
+	const uint8_t x2 = 50;
+	char strout[64];
+
+	u8g2_ClearBuffer(&u8g2);
+	//picture loop
+	u8g2_FirstPage(&u8g2);
+	do
+	{
+		y = 14;
+
+		// draw battery
+		//drawelement_battery(50);	//percentage
+
+		// draw H2GO
+		u8g2_SetFontMode(&u8g2, 1);	// Transparent
+		u8g2_SetFontDirection(&u8g2, 0);
+		u8g2_SetFont(&u8g2, u8g2_font_7x14_mr);
+
+		u8g2_DrawStr(&u8g2, x1, y, "CNT : ");
+		itoa(counterValue, strout, 10);
+		u8g2_DrawStr(&u8g2, x2, y, strout);
+		y+=yi;
+
+		u8g2_DrawStr(&u8g2, x1, y, "HASH:");
+		u8g2_DrawStr(&u8g2, x2, y, lastHashCode);
+		y+=yi;
+
+		u8g2_DrawStr(&u8g2, x1, y, "SLOT:");
+		itoa(lastMemSlotIdx, strout, 10);
+		u8g2_DrawStr(&u8g2, x2, y, strout);
+		y+=yi;
+
+	} while( u8g2_NextPage(&u8g2) );
+}

@@ -44,33 +44,34 @@
 
 
 
-// 1. the structure below is 256 bytes
+// 1. the structure below is 64 bytes (1 page size)
 // 2. 4 structures can fit in the 1024-byte sector on the MCU
 
 
 // THIS STRUCTURE IS INTENDED TO BE WRITTEN EACH TIME THE DEVICE IS TURNED OFF. THEN IT WILL BE READ AGAIN AT STARTUP.
 // THIS STRUCTURE BELOW MUST BE EVENLY DIVISIBLE by 1024-bytes (integer-numbers must fit in the 1024-byte sector size)
 typedef struct h2go_nonvolatile_storage_fields	{
-	// --- 32 BYTES ---
+	// --- 64 BYTES ---
+
 	// 4 bytes
 	uint32_t incrementing_irrigation_service_counter;	//<-- incremented each time the device is turned off (each time flash written)
 
-	// 28 bytes
-	char last_hash[28];
+	// 60 bytes
+	char last_hash[60];
 
-	// --- 224 bytes ---
-	char dummymemoryfiller[224];
 } h2go_nonvolatile_storage_fields_t;
 typedef union {
 	h2go_nonvolatile_storage_fields_t fields;
-	uint8_t bytes[256];
+	uint8_t bytes[64];
 } h2go_nonvolatile_storage_t;
 
 
 
+extern h2go_nonvolatile_storage_t NVSTORAGE;	//<-- defined in the .C file, accessible by main program
+void nvstorage_read_startup();
+bool nvstorage_write();
 
-extern h2go_nonvolatile_storage_t NVSTORAGE;	//<-- defined in the .C file, access from external program
-void nvstorage_read_existing();
+uint8_t nvstorage_debug_get_last_memory_slot_index();
 
 
 #endif /* H2GO_NONVOLATILE_DATA_H_ */

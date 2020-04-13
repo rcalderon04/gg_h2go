@@ -11,9 +11,9 @@
 #include "fsl_iap.h"
 #include "nonvolatile_data.h"
 
-#include <cr_section_macros.h>
+#include <string.h>		// for memcpy() and memset() function
 
-//-- use almost directly from IAP_FLASH sdk demo
+//-- rely heavily on IAP_FLASH sdk demo for guidance
 
 /*******************************************************************************
  * Definitions
@@ -22,95 +22,171 @@
 #define DEMO_IAP_FLASH_NUMBER_OF_WAIT_STATES (2)
 
 /*******************************************************************************
- * Variables
+ * Variables, Externally Accessible
  ******************************************************************************/
-//static uint32_t s_PageBuf[FSL_FEATURE_SYSCON_FLASH_PAGE_SIZE_BYTES / sizeof(uint32_t)];
-//static uint32_t s_IapFlashPageNum =
-//    FSL_FEATURE_SYSCON_FLASH_SECTOR_SIZE_BYTES / FSL_FEATURE_SYSCON_FLASH_PAGE_SIZE_BYTES;
-static uint32_t s_IapFlashPage =
-    (FSL_FEATURE_SYSCON_FLASH_SECTOR_SIZE_BYTES / FSL_FEATURE_SYSCON_FLASH_PAGE_SIZE_BYTES) * DEMO_IAP_FLASH_SECTOR;
+h2go_nonvolatile_storage_t NVSTORAGE;			// <-- this variable will be externally controllable by main program
 
-h2go_nonvolatile_storage_t NVSTORAGE;
 
+/*******************************************************************************
+ * Variables, Internal/Local Only
+ ******************************************************************************/
+uint8_t MEM_INDEX_OF_LAST_POPULATED_DATASTRUCT;
+bool WAS_MEMORY_BLANK;
 
 // https://community.nxp.com/thread/389102
 
 // added --undefined=MY_TEST_ARRAY in linker arguments / project settings
 // https://www.avrfreaks.net/forum/keep-and-wl-gc-sections
+// initialize all bytes in the data storage FLASH section to 0xFF
+// we initialize to 0xFF because when FlashSector is mass-erased later-on, it is set to 0xFF
+const uint8_t MY_TEST_ARRAY[1024] __attribute__((section(".H2GO_NONVOLATILE_SECTION"))) = {[0 ... 1023] = 0xFF};
 
-const uint8_t MY_TEST_ARRAY[1024] __attribute__((section(".H2GO_NONVOLATILE_SECTION"))) = {0x00};
-//__RODATA(H2GO_NONVOLATILE_SECTION) const uint8_t MY_TEST_ARRAY[1024] = {0x66};
-//static const void * testPtrToNotGarbageCollect;
 
-void nvstorage_read_existing()	{
+
+const uint8_t CONST_NUM_DATASTRUCT_IN_SECTOR = FSL_FEATURE_SYSCON_FLASH_SECTOR_SIZE_BYTES / sizeof(h2go_nonvolatile_storage_t);	//<-- should be 4
+
+
+
+/*******************************************************************************
+ * Local Function
+ ******************************************************************************/
+uint32_t convert_nvstorage_slot_index_to_memory_address(uint8_t memory_slot_index){
+	return (FSL_FEATURE_SYSCON_FLASH_SECTOR_SIZE_BYTES * DEMO_IAP_FLASH_SECTOR) + (memory_slot_index*sizeof(h2go_nonvolatile_storage_t));
+}
+
+
+
+/*******************************************************************************
+ * Externally-available Functions
+ ******************************************************************************/
+void nvstorage_read_startup()	{
 
     uint32_t i;
     uint32_t memoryAddress;
-    uint8_t* ptr;
     h2go_nonvolatile_storage_t* ptrDataStruct;
-
-    status_t status;
-#if (defined(FSL_FEATURE_IAP_HAS_FLASH_SIGNATURE_READ) && FSL_FEATURE_IAP_HAS_FLASH_SIGNATURE_READ) || \
-    (defined(FSL_FEATURE_IAP_HAS_FLASH_EXTENDED_SIGNATURE_READ) && FSL_FEATURE_IAP_HAS_FLASH_EXTENDED_SIGNATURE_READ)
-    uint32_t flashSignature[4];
-#endif
 
     // SEARCH THE NV STORAGE FLASH SECTOR FOR LATEST
     PRINTF("Search flash sector %d for last written memory slot for our data structure\r\n", DEMO_IAP_FLASH_SECTOR);
-    const uint8_t CONST_NUM_DATASTRUCT_IN_SECTOR = FSL_FEATURE_SYSCON_FLASH_SECTOR_SIZE_BYTES / sizeof(h2go_nonvolatile_storage_t);	//<-- should be 4
-    uint8_t MEM_INDEX_OF_LAST_POPULATED_DATASTRUCT;
-//    // scroll-backwards through flash-memory, looking for where we last wrote
-//    for(i = CONST_NUM_DATASTRUCT_IN_SECTOR; i>0; i--)	{
-//    	memoryAddress = FSL_FEATURE_SYSCON_FLASH_SECTOR_SIZE_BYTES * DEMO_IAP_FLASH_SECTOR + ((i-1)*(sizeof(h2go_nonvolatile_storage_t)));
-//    	PRINTF("searching location addr=0x%lx\r\n", memoryAddress);
-//    	ptrDataStruct = (h2go_nonvolatile_storage_t*)(memoryAddress-1);
-//
-//    	// a non-zero value in the incrementing counter means this is written data
-//    	if( ptrDataStruct->fields.incrementing_irrigation_service_counter>0 )	{
-//    		break;	//<-- exit the for-loop, we have found our current slot
-//    	}
-//    }
-    // scroll-forwards through flash-memory
-	for(i = 0; i<CONST_NUM_DATASTRUCT_IN_SECTOR; i++)	{
-		//memoryAddress = FSL_FEATURE_SYSCON_FLASH_SECTOR_SIZE_BYTES * DEMO_IAP_FLASH_SECTOR + ((i-1)*(sizeof(h2go_nonvolatile_storage_t)));
-		memoryAddress = (FSL_FEATURE_SYSCON_FLASH_SECTOR_SIZE_BYTES * DEMO_IAP_FLASH_SECTOR) + (i*sizeof(h2go_nonvolatile_storage_t));
-		PRINTF("searching location addr=0x%lx\r\n", memoryAddress);
+
+    // search backwards through flash memory sector, searching for latest
+    MEM_INDEX_OF_LAST_POPULATED_DATASTRUCT = 0;
+	for(i = CONST_NUM_DATASTRUCT_IN_SECTOR; i>0; i--)	{
+		memoryAddress = convert_nvstorage_slot_index_to_memory_address(i-1);	//memory address
+		PRINTF("searching location slot=%u addr=0x%lx\r\n", i-1, memoryAddress);
 		ptrDataStruct = (h2go_nonvolatile_storage_t*)(memoryAddress);
 
-		// a non-zero value in the incrementing counter means this is written data
-		if( ptrDataStruct->fields.incrementing_irrigation_service_counter>0 )	{
+		// a non-0xFFFFFFFF value in the incrementing counter means this is written data (unless this has been used 2^31 times!!! unlikely)
+		// this is because when flash is erased it is set to 0xFF
+		//if( ptrDataStruct->fields.incrementing_irrigation_service_counter>0 )	{
+		if( ptrDataStruct->fields.incrementing_irrigation_service_counter!=0xFFFFFFFF )	{
+			MEM_INDEX_OF_LAST_POPULATED_DATASTRUCT = i-1;
+
+		    // copy the FLASH data to the NVSTORAGE structure in ram
+		    memcpy(&NVSTORAGE , ptrDataStruct, sizeof(h2go_nonvolatile_storage_t));
+
 			break;	//<-- exit the for-loop, we have found our current slot
 		}
 	}
-    MEM_INDEX_OF_LAST_POPULATED_DATASTRUCT = i;
+
+    if(i==0)	{
+    	// did not find any last slot
+    	// data will be blank
+    	MEM_INDEX_OF_LAST_POPULATED_DATASTRUCT = 0;
+
+    	// initialize datastructure with defaults (all zeroes)
+    	memset(&NVSTORAGE, 0, sizeof(h2go_nonvolatile_storage_t));
+
+    	// set a flag saying that memory was blank
+    	WAS_MEMORY_BLANK = true;
+    }
+
     PRINTF("last found location index=%u\r\n", MEM_INDEX_OF_LAST_POPULATED_DATASTRUCT);
 
-    // empty reference
-    //testPtrToNotGarbageCollect = &MY_TEST_ARRAY[100];
-    //PRINTF("MYTESTARRAY %u\r\n",MY_TEST_ARRAY[5]);
+}
 
 
-    //PRINTF("\r\nIAP Flash example\r\n");
 
-//    PRINTF("\r\nWriting flash sector %d\r\n", DEMO_IAP_FLASH_SECTOR);
-//    /* Erase sector before writing */
-//    IAP_PrepareSectorForWrite(DEMO_IAP_FLASH_SECTOR, DEMO_IAP_FLASH_SECTOR);
-//    IAP_EraseSector(DEMO_IAP_FLASH_SECTOR, DEMO_IAP_FLASH_SECTOR, SystemCoreClock);
-//    /* Generate data to be written to flash */
-//    for (i = 0; i < FSL_FEATURE_SYSCON_FLASH_PAGE_SIZE_BYTES; i++)
-//    {
-//        *(((uint8_t *)(&s_PageBuf[0])) + i) = i;
-//    }
-//    /* Program sector */
-//    for (i = 0; i < s_IapFlashPageNum; i++)
-//    {
-//        IAP_PrepareSectorForWrite(DEMO_IAP_FLASH_SECTOR, DEMO_IAP_FLASH_SECTOR);
-//        status = IAP_CopyRamToFlash((s_IapFlashPage + i) * FSL_FEATURE_SYSCON_FLASH_PAGE_SIZE_BYTES, &s_PageBuf[0],
-//                                    FSL_FEATURE_SYSCON_FLASH_PAGE_SIZE_BYTES, SystemCoreClock);
-//        if (status != kStatus_IAP_Success)
-//        {
-//            PRINTF("\r\nWrite to flash page failed\r\n");
-//            break;
-//        }
-//    }
+bool nvstorage_write()	{
+	status_t status;
+
+
+	//-- DETERMINE NEXT AVAILABLE MEMORY SLOT
+	// WE NEED TO WRITE TO THE NEXT-AVAILABLE MEMORY SLOT/INDEX.
+	// IF WE ARE AT THE END (already was last slot) THEN ENTIRE
+	// SECTOR MUST BE ERASED
+	if(MEM_INDEX_OF_LAST_POPULATED_DATASTRUCT == (CONST_NUM_DATASTRUCT_IN_SECTOR-1))	{
+		// WE WERE ALREADY IN THE LAST SLOT. ERASE ENTIRE SECTOR FIRST.
+		status = IAP_PrepareSectorForWrite(DEMO_IAP_FLASH_SECTOR, DEMO_IAP_FLASH_SECTOR);
+        if (status != kStatus_IAP_Success)
+        {
+            PRINTF("\r\nPrepare flash sector for write failed\r\n");
+            return false;
+        }
+		status = IAP_EraseSector(DEMO_IAP_FLASH_SECTOR, DEMO_IAP_FLASH_SECTOR, SystemCoreClock);
+        if (status != kStatus_IAP_Success)
+        {
+            PRINTF("\r\nErase flash sector for failed\r\n");
+            return false;
+        }
+
+		// set the index to ZERO
+		MEM_INDEX_OF_LAST_POPULATED_DATASTRUCT = 0;
+	}	else{
+		// increment the index by one if memory was not blank at bootup
+		if(!WAS_MEMORY_BLANK)
+			MEM_INDEX_OF_LAST_POPULATED_DATASTRUCT++;
+		else
+			MEM_INDEX_OF_LAST_POPULATED_DATASTRUCT = 0;	//<-- should already be zero, but just in case
+	}
+
+	//-- WRITE THE NVSTORAGE STRUCTURE TO THE PROPER-LOCATION IN FLASH
+	status = IAP_PrepareSectorForWrite(DEMO_IAP_FLASH_SECTOR, DEMO_IAP_FLASH_SECTOR);
+	if (status != kStatus_IAP_Success)
+	{
+		PRINTF("\r\nPrepare flash sector for write failed\r\n");
+		return false;
+	}
+	status = IAP_CopyRamToFlash(
+				/* dstAddr */
+				convert_nvstorage_slot_index_to_memory_address(MEM_INDEX_OF_LAST_POPULATED_DATASTRUCT),
+
+				/* srcAddr */
+				&NVSTORAGE,
+
+				/* numOfBytes, must be either 64,128,256,512,1024 */
+				sizeof(h2go_nonvolatile_storage_t),
+
+				/* straight from example, something about the clock */
+				SystemCoreClock
+			);
+	if (status != kStatus_IAP_Success)
+	{
+		PRINTF("\r\nWrite nvstorage datastructure to flash has failed\r\n");
+		return false;
+	}
+
+	//-- VERIFY THE WRITTEN DATA
+	status = IAP_Compare(
+			/* dstAddr */
+			convert_nvstorage_slot_index_to_memory_address(MEM_INDEX_OF_LAST_POPULATED_DATASTRUCT),
+
+			/* srcAddr */
+			&NVSTORAGE,
+
+			/* numOfBytes, must be either 64,128,256,512,1024 */
+			sizeof(h2go_nonvolatile_storage_t)
+	);
+    if (status != kStatus_IAP_Success)
+    {
+        PRINTF("\r\nVerify of written nvstorage datastructure to flash has failed\r\n");
+        return false;
+    }
+
+
+    //EVERYTHING WRITTEN-PROPERLY NOW!
+    return true;
+}
+
+uint8_t nvstorage_debug_get_last_memory_slot_index()	{
+	return MEM_INDEX_OF_LAST_POPULATED_DATASTRUCT;
 }

@@ -39,3 +39,16 @@
   * channel 0: used for SW1 detecting long-push
   * channel 1: used for SW2 detecting long-push
   * channel 2&3 are still available for use
+  
+* IAP (allows MCU flash-memory writing)
+  * Firmware will use Sector 63 of the flash-memory (1024 bytes) to store application information.
+  * A single 64-byte data structure will be written to incremental locations in this flash sector, for wear leveling.
+    * When full, the sector will be entirely erased and writes starting at the beginning again.
+  * 64-bytes is the smallest amount that can be written to the flash.
+  * 16 data structures will fit in the flash sector.
+  * NXP flash endurance is 10000 erase cycles. We only need to erase every 16 writes.
+  * Intention is to write to the flash just before power-off.
+  * Endurance calculation assumptions:
+    * 4 cycles per day
+    * 1 Flash Sector 63 erase every 4 days
+    * 10000 cycles = 40000 day operating lifetime before flash is worn-out from writing

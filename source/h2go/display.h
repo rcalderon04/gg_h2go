@@ -20,6 +20,7 @@ void disp_screen_main(void);
 void disp_screen_battery(uint8_t);
 
 void disp_screen_rpmUTest(uint32_t, uint32_t);
+void disp_screen_nvstorageUTest(uint32_t counterValue, char * lastHashCode, uint8_t lastMemSlotIdx);
 
 
 #endif /* H2GO_DISPLAY_H_ */
