@@ -1,7 +1,7 @@
 # H2GOV3 Firmware
 
 ## Hardware - Custom Board
-* NXP LPC845 64kb FLASH, 16kb RAM
+* NXP LPC845 64kByte FLASH, 16kByte RAM
 * Display: OLED SSD1306
 * Single-cell lithium ion power path with charging and fuel gauge
 * 2 momentary push buttons 
@@ -51,4 +51,4 @@
   * Endurance calculation assumptions:
     * 4 writes per day
     * 1 Flash Sector (#63) got erased every 4 days (4 writes/day x 4 days)
-    * 10000 cycles = 40000 day operating lifetime before flash is worn-out from writing
+    * 10000 erase cycles = 40000 day operating lifetime before flash is worn-out from writing
