@@ -1,0 +1,54 @@
+# H2GOV3 Firmware
+
+## Hardware - Custom Board
+* NXP LPC845 64kByte FLASH, 16kByte RAM
+* Display: OLED SSD1306
+* Single-cell lithium ion power path with charging and fuel gauge
+* 2 momentary push buttons 
+
+
+## Development Environment
+* MCUXpresso IDE v11.1.1
+* LPCXpresso845MAX Development Board
+
+
+## Software
+* SDK_2.x_LPCXpresso845MAX (version 2.7.0, manifest 3.6.0)
+* u8g2 graphics library
+
+
+## USAGE / ALLOCATION OF Microcontroller PERIPHERALS
+* SCTimer (sc? timer peripheral)
+  * The SCTIMER peripheral is monopolized by the RPM counter functionality.
+  * 100 kHz tick rate (180 prescalar from 18 MHz main system clock)
+  * Timer is controlled by a PWM signal applied to a capture pin (RPM input) coming from hall-effect sensor and rotating shaft
+  * Capture mechanism is configured to measure the repetition rate as well as pulse-width
+  * ISR / callback fires when:
+    * When new data available
+    * When no data available for 1 second (motorcycle turned off?)
+
+* PINT (pin interrupt)
+  * External pin-interrupts/callbacks are configured for
+    * SW1
+    * SW2
+    * Fuel-gauge Alarm
+
+* MRT (multi-rate timer)
+  * 100 kHz tick rate (180 prescalar from 18 MHz main system clock)
+  * 4 channels available
+  * channel 0: used for SW1 detecting long-push
+  * channel 1: used for SW2 detecting long-push
+  * channel 2&3 are still available for use
+  
+* IAP (allows MCU flash-memory writing)
+  * Firmware will use Sector 63 of the flash-memory (1024 bytes) to store application information.
+  * A single 64-byte data structure will be written to incremental locations in this flash sector, for wear leveling.
+    * When full, the sector will be entirely erased and writes starting at the beginning again.
+  * 64-bytes is the smallest amount that can be written to the flash.
+  * 16 data structures will fit in the flash sector.
+  * NXP flash endurance is 10000 erase cycles. We only need to erase every 16 writes. 
+  * Intention is to write to the flash just before power-off.
+  * Endurance calculation assumptions:
+    * 4 writes per day
+    * 1 Flash Sector (#63) got erased every 4 days (4 writes/day x 4 days)
+    * 10000 erase cycles = 40000 day operating lifetime before flash is worn-out from writing
