@@ -151,7 +151,7 @@ bool nvstorage_write()	{
 				convert_nvstorage_slot_index_to_memory_address(MEM_INDEX_OF_LAST_POPULATED_DATASTRUCT),
 
 				/* srcAddr */
-				&NVSTORAGE,
+				(uint32_t*) &NVSTORAGE,
 
 				/* numOfBytes, must be either 64,128,256,512,1024 */
 				sizeof(h2go_nonvolatile_storage_t),
@@ -171,7 +171,7 @@ bool nvstorage_write()	{
 			convert_nvstorage_slot_index_to_memory_address(MEM_INDEX_OF_LAST_POPULATED_DATASTRUCT),
 
 			/* srcAddr */
-			&NVSTORAGE,
+			(uint32_t*) &NVSTORAGE,
 
 			/* numOfBytes, must be either 64,128,256,512,1024 */
 			sizeof(h2go_nonvolatile_storage_t)

@@ -2,9 +2,9 @@
 
 ## Hardware - Custom Board
 * NXP LPC845 64kb FLASH, 16kb RAM
-* Display: OLED SSD1906
+* Display: OLED SSD1306
 * Single-cell lithium ion power path with charging and fuel gauge
-* 2 mometary push buttons 
+* 2 momentary push buttons 
 
 
 ## Development Environment
@@ -46,9 +46,9 @@
     * When full, the sector will be entirely erased and writes starting at the beginning again.
   * 64-bytes is the smallest amount that can be written to the flash.
   * 16 data structures will fit in the flash sector.
-  * NXP flash endurance is 10000 erase cycles. We only need to erase every 16 writes.
+  * NXP flash endurance is 10000 erase cycles. We only need to erase every 16 writes. 
   * Intention is to write to the flash just before power-off.
   * Endurance calculation assumptions:
-    * 4 cycles per day
-    * 1 Flash Sector 63 erase every 4 days
+    * 4 writes per day
+    * 1 Flash Sector (#63) got erased every 4 days (4 writes/day x 4 days)
     * 10000 cycles = 40000 day operating lifetime before flash is worn-out from writing
