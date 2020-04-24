@@ -52,3 +52,7 @@
     * 4 writes per day
     * 1 Flash Sector (#63) got erased every 4 days (4 writes/day x 4 days)
     * 10000 erase cycles = 40000 day operating lifetime before flash is worn-out from writing
+    
+* LIS2DE12 (3-axis accelerometer for motion wake up)
+  * Original driver comes from [STMicoelectronics](https://github.com/STMicroelectronics/STMems_Standard_C_drivers).
+      

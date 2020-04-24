@@ -22,8 +22,8 @@ pin_labels:
 - {pin_num: '14', pin_signal: SWDIO/PIO0_2, label: 'U4[17]/P4[2]/TARGET_SWDIO', identifier: DEBUG_SWD_SWDIO}
 - {pin_num: '12', pin_signal: SWCLK/PIO0_3, label: 'U4[16]/P4[4]/TARGET_SWCLK', identifier: DEBUG_SWD_SWCLK}
 - {pin_num: '5', pin_signal: RESETN/PIO0_5, label: 'P3[4]/J5[3]/U4[8]/P4[10]/SW3[1]/TARGET_nRESET-P0_5', identifier: DEBUG_SWD_RESETN}
-- {pin_num: '6', pin_signal: PIO0_4/ADC_11, label: 'P3[50]/SW2/P0_4-WAKEUP', identifier: H2GOSW1, comment: 'eval board SW2, it is active-low on the board with a 100kohm
-    pullup'}
+- {pin_num: '6', pin_signal: PIO0_4/ADC_11, label: 'P3[50]/SW2/P0_4-WAKEUP', identifier: H2GOSW1;H2GOWAKEUP, comment: 'eval board SW2, it is active-low on the board
+    with a 100kohm pullup'}
 - {pin_num: '1', pin_signal: PIO1_8/CAPT_YL, label: 'SJ13/P3[24]/P1_8-CAPT_Y_LOW'}
 - {pin_num: '2', pin_signal: PIO0_13/ADC_10, label: 'J3[8]/P0_13'}
 - {pin_num: '3', pin_signal: PIO1_9/CAPT_YH, label: 'U3[54]/C19/P3[27]/CAPT_Y_HIGH'}
@@ -64,7 +64,7 @@ pin_labels:
 - {pin_num: '56', pin_signal: PIO1_20, label: 'J2[3]/P1_20', identifier: BATT_ARM;BATT_ALM}
 - {pin_num: '57', pin_signal: PIO0_21/ADC_5, label: 'J2[6]/P0_21'}
 - {pin_num: '58', pin_signal: PIO0_20/ADC_6, label: 'J2[5]/P0_20'}
-- {pin_num: '59', pin_signal: PIO1_21, label: 'J2[4]/P1_21'}
+- {pin_num: '59', pin_signal: PIO1_21, label: 'J2[4]/P1_21', identifier: H2GOSW1}
 - {pin_num: '60', pin_signal: PIO0_19/ADC_7, label: 'P3[17]/J6[3]/P0_19-ADC7'}
 - {pin_num: '61', pin_signal: PIO0_18/ADC_8, label: 'P3[19]/J6[4]/P0_18-ADC8'}
 - {pin_num: '62', pin_signal: PIO1_11, label: 'U1[7]/P3[21]/P1_11'}
@@ -104,7 +104,8 @@ void BOARD_InitBootPins(void)
     BOARD_InitDEBUG_UARTPins();
     BOARD_H2GO_InitI2CPINS();
     BOARD_H2GO_InitSPI_OLED_PINS();
-    Board_H2GO_INT_BATT_ALM_PINS();
+    BOARD_H2GO_InitBATT_ALM_PINS();
+    BOARD_H2GO_InitWAKE_UP();
 }
 
 /* clang-format off */
@@ -389,9 +390,9 @@ void BOARD_InitSWD_DEBUGPins(void)
 BOARD_H2GO_InitBUTTONsPins:
 - options: {callFromInitBoot: 'false', coreID: core0, enableClock: 'true'}
 - pin_list:
-  - {pin_num: '6', peripheral: GPIO, signal: 'PIO0, 4', pin_signal: PIO0_4/ADC_11, direction: INPUT, mode: inactive, invert: disabled, hysteresis: enabled, opendrain: disabled,
+  - {pin_num: '59', peripheral: GPIO, signal: 'PIO1, 21', pin_signal: PIO1_21, direction: INPUT, mode: pullDown, invert: disabled, hysteresis: enabled, opendrain: disabled,
     smode: bypass, clkdiv: div0}
-  - {pin_num: '6', peripheral: PINT, signal: 'PINT, 0', pin_signal: PIO0_4/ADC_11, identifier: ''}
+  - {pin_num: '59', peripheral: PINT, signal: 'PINT, 0', pin_signal: PIO1_21, identifier: ''}
   - {pin_num: '32', peripheral: GPIO, signal: 'PIO0, 1', pin_signal: PIO0_1/ACMP_I2/CLKIN, direction: INPUT, mode: pullDown, smode: threeClockCycle, clkdiv: div0}
   - {pin_num: '32', peripheral: PINT, signal: 'PINT, 1', pin_signal: PIO0_1/ACMP_I2/CLKIN, identifier: '', smode: threeClockCycle, clkdiv: div0}
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS ***********
@@ -411,6 +412,8 @@ void BOARD_H2GO_InitBUTTONsPins(void)
     CLOCK_EnableClock(kCLOCK_Iocon);
     /* Enables the clock for the GPIO0 module */
     CLOCK_EnableClock(kCLOCK_Gpio0);
+    /* Enables the clock for the GPIO1 module */
+    CLOCK_EnableClock(kCLOCK_Gpio1);
 
     gpio_pin_config_t H2GOSW2_config = {
         .pinDirection = kGPIO_DigitalInput,
@@ -423,7 +426,7 @@ void BOARD_H2GO_InitBUTTONsPins(void)
         .pinDirection = kGPIO_DigitalInput,
         .outputLogic = 0U,
     };
-    /* Initialize GPIO functionality on pin PIO0_4 (pin 6)  */
+    /* Initialize GPIO functionality on pin PIO1_21 (pin 59)  */
     GPIO_PinInit(BOARD_H2GO_INITBUTTONSPINS_H2GOSW1_GPIO, BOARD_H2GO_INITBUTTONSPINS_H2GOSW1_PORT, BOARD_H2GO_INITBUTTONSPINS_H2GOSW1_PIN, &H2GOSW1_config);
 
     IOCON->PIO[11] = ((IOCON->PIO[11] &
@@ -442,8 +445,8 @@ void BOARD_H2GO_InitBUTTONsPins(void)
                        * IOCONCLKDIV0 */
                       | IOCON_PIO_CLK_DIV(PIO0_1_CLK_DIV_0b000));
 
-    const uint32_t H2GOSW1 = (/* No addition pin function */
-                              IOCON_PIO_MODE_INACT |
+    const uint32_t H2GOSW1 = (/* Selects pull-down function */
+                              IOCON_PIO_MODE_PULLDOWN |
                               /* Enable hysteresis */
                               IOCON_PIO_HYS_EN |
                               /* Input not invert */
@@ -454,8 +457,8 @@ void BOARD_H2GO_InitBUTTONsPins(void)
                               IOCON_PIO_SMODE_BYPASS |
                               /* IOCONCLKDIV0 */
                               IOCON_PIO_CLKDIV0);
-    /* PIO0 PIN4 (coords: 6) is configured as GPIO, PIO0, 4. */
-    IOCON_PinMuxSet(IOCON, IOCON_INDEX_PIO0_4, H2GOSW1);
+    /* PIO1 PIN21 (coords: 59) is configured as GPIO, PIO1, 21. */
+    IOCON_PinMuxSet(IOCON, IOCON_INDEX_PIO1_21, H2GOSW1);
 
     SYSCON->PINTSEL[0] = ((SYSCON->PINTSEL[0] &
                            /* Mask bits to zero which are setting */
@@ -463,8 +466,8 @@ void BOARD_H2GO_InitBUTTONsPins(void)
 
                           /* Pin number select for pin interrupt or pattern match engine input. (PIO0_0 to
                            * PIO0_31correspond to numbers 0 to 31 and PIO1_0 to PIO1_31 correspond to numbers 32 to
-                           * 63).: 0x04u */
-                          | SYSCON_PINTSEL_INTPIN(0x04u));
+                           * 63).: 0x35u */
+                          | SYSCON_PINTSEL_INTPIN(0x35u));
 
     SYSCON->PINTSEL[1] = ((SYSCON->PINTSEL[1] &
                            /* Mask bits to zero which are setting */
@@ -602,7 +605,7 @@ void BOARD_H2GO_InitSPI_OLED_PINS(void)
 /* clang-format off */
 /*
  * TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
-BOARD_H2GO_INIT_RPM_PINS:
+BOARD_H2GO_InitRPM_PINS:
 - options: {callFromInitBoot: 'false', coreID: core0, enableClock: 'true'}
 - pin_list:
   - {peripheral: SCT0, signal: 'INPUTMUX, 0', pin_signal: SCT_PIN0}
@@ -613,12 +616,12 @@ BOARD_H2GO_INIT_RPM_PINS:
 
 /* FUNCTION ************************************************************************************************************
  *
- * Function Name : BOARD_H2GO_INIT_RPM_PINS
+ * Function Name : BOARD_H2GO_InitRPM_PINS
  * Description   : Configures pin routing and optionally pin electrical features.
  *
  * END ****************************************************************************************************************/
 /* Function assigned for the Cortex-M0P */
-void BOARD_H2GO_INIT_RPM_PINS(void)
+void BOARD_H2GO_InitRPM_PINS(void)
 {
     /* Enables clock for IOCON.: enable */
     CLOCK_EnableClock(kCLOCK_Iocon);
@@ -651,7 +654,7 @@ void BOARD_H2GO_INIT_RPM_PINS(void)
 /* clang-format off */
 /*
  * TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
-Board_H2GO_INT_BATT_ALM_PINS:
+BOARD_H2GO_InitBATT_ALM_PINS:
 - options: {callFromInitBoot: 'true', coreID: core0, enableClock: 'true'}
 - pin_list:
   - {pin_num: '56', peripheral: PINT, signal: 'PINT, 2', pin_signal: PIO1_20, mode: inactive}
@@ -662,12 +665,12 @@ Board_H2GO_INT_BATT_ALM_PINS:
 
 /* FUNCTION ************************************************************************************************************
  *
- * Function Name : Board_H2GO_INT_BATT_ALM_PINS
+ * Function Name : BOARD_H2GO_InitBATT_ALM_PINS
  * Description   : Configures pin routing and optionally pin electrical features.
  *
  * END ****************************************************************************************************************/
 /* Function assigned for the Cortex-M0P */
-void Board_H2GO_INT_BATT_ALM_PINS(void)
+void BOARD_H2GO_InitBATT_ALM_PINS(void)
 {
     /* Enables clock for IOCON.: enable */
     CLOCK_EnableClock(kCLOCK_Iocon);
@@ -679,7 +682,7 @@ void Board_H2GO_INT_BATT_ALM_PINS(void)
         .outputLogic = 0U,
     };
     /* Initialize GPIO functionality on pin PIO1_20 (pin 56)  */
-    GPIO_PinInit(BOARD_H2GO_INT_BATT_ALM_PINS_BATT_ALM_GPIO, BOARD_H2GO_INT_BATT_ALM_PINS_BATT_ALM_PORT, BOARD_H2GO_INT_BATT_ALM_PINS_BATT_ALM_PIN, &BATT_ALM_config);
+    GPIO_PinInit(BOARD_H2GO_INITBATT_ALM_PINS_BATT_ALM_GPIO, BOARD_H2GO_INITBATT_ALM_PINS_BATT_ALM_PORT, BOARD_H2GO_INITBATT_ALM_PINS_BATT_ALM_PIN, &BATT_ALM_config);
 
     IOCON->PIO[52] = ((IOCON->PIO[52] &
                        /* Mask bits to zero which are setting */
@@ -697,6 +700,50 @@ void Board_H2GO_INT_BATT_ALM_PINS(void)
                            * PIO0_31correspond to numbers 0 to 31 and PIO1_0 to PIO1_31 correspond to numbers 32 to
                            * 63).: 0x34u */
                           | SYSCON_PINTSEL_INTPIN(0x34u));
+
+    /* Disable clock for switch matrix. */
+    CLOCK_DisableClock(kCLOCK_Swm);
+}
+
+/* clang-format off */
+/*
+ * TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
+BOARD_H2GO_InitWAKE_UP:
+- options: {callFromInitBoot: 'true', coreID: core0, enableClock: 'true'}
+- pin_list:
+  - {pin_num: '6', peripheral: GPIO, signal: 'PIO0, 4', pin_signal: PIO0_4/ADC_11, identifier: H2GOWAKEUP, direction: INPUT}
+  - {pin_num: '6', peripheral: PINT, signal: 'PINT, 3', pin_signal: PIO0_4/ADC_11}
+ * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS ***********
+ */
+/* clang-format on */
+
+/* FUNCTION ************************************************************************************************************
+ *
+ * Function Name : BOARD_H2GO_InitWAKE_UP
+ * Description   : Configures pin routing and optionally pin electrical features.
+ *
+ * END ****************************************************************************************************************/
+/* Function assigned for the Cortex-M0P */
+void BOARD_H2GO_InitWAKE_UP(void)
+{
+    /* Enables the clock for the GPIO0 module */
+    CLOCK_EnableClock(kCLOCK_Gpio0);
+
+    gpio_pin_config_t H2GOWAKEUP_config = {
+        .pinDirection = kGPIO_DigitalInput,
+        .outputLogic = 0U,
+    };
+    /* Initialize GPIO functionality on pin PIO0_4 (pin 6)  */
+    GPIO_PinInit(BOARD_H2GO_INITWAKE_UP_H2GOWAKEUP_GPIO, BOARD_H2GO_INITWAKE_UP_H2GOWAKEUP_PORT, BOARD_H2GO_INITWAKE_UP_H2GOWAKEUP_PIN, &H2GOWAKEUP_config);
+
+    SYSCON->PINTSEL[3] = ((SYSCON->PINTSEL[3] &
+                           /* Mask bits to zero which are setting */
+                           (~(SYSCON_PINTSEL_INTPIN_MASK)))
+
+                          /* Pin number select for pin interrupt or pattern match engine input. (PIO0_0 to
+                           * PIO0_31correspond to numbers 0 to 31 and PIO1_0 to PIO1_31 correspond to numbers 32 to
+                           * 63).: 0x04u */
+                          | SYSCON_PINTSEL_INTPIN(0x04u));
 
     /* Disable clock for switch matrix. */
     CLOCK_DisableClock(kCLOCK_Swm);

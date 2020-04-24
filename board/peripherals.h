@@ -97,6 +97,15 @@ extern "C" {
 /* Definition of PINT interrupt ID for interrupt 2  */
 #define PINT_2_INT_2 kPINT_PinInt2
 
+/* Definitions for BOARD_H2GO_Init_WKE_Peripherals functional group */
+/* BOARD_H2GO_Init_WKE_Peripherals defines for PINT */
+/* Definition of peripheral ID */
+#define PINT_3_PERIPHERAL ((PINT_Type *) PINT_BASE)
+/* PINT_3 interrupt vector ID (number). */
+#define PINT_3_PINT_3_IRQN PIN_INT3_IRQn
+/* Definition of PINT interrupt ID for interrupt 3  */
+#define PINT_3_INT_3 kPINT_PinInt3
+
 /***********************************************************************************************************************
  * Global variables
  **********************************************************************************************************************/
@@ -114,6 +123,8 @@ extern void PINT_CALLBACK0_SW1(pint_pin_int_t,uint32_t);
 extern void PINT_CALLBACK1_SW2(pint_pin_int_t,uint32_t);
 /* INT_2 callback function for the PINT_2 component */
 extern void PINT_CALLBACK2_BATTALM(pint_pin_int_t,uint32_t);
+/* INT_3 callback function for the PINT_3 component */
+extern void PINT_CALLBACK3_WAKEUP(pint_pin_int_t,uint32_t);
 
 /***********************************************************************************************************************
  * Initialization functions
@@ -122,6 +133,7 @@ void BOARD_InitPeripherals(void);
 void BOARD_H2GO_Init_RPM_Peripherals(void);
 void BOARD_H2GO_Init_Button_Peripherals(void);
 void BOARD_H2GO_Init_BAT_Peripherals(void);
+void BOARD_H2GO_Init_WKE_Peripherals(void);
 
 /***********************************************************************************************************************
  * BOARD_InitBootPeripherals function

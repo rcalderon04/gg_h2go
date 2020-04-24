@@ -29,7 +29,7 @@ void h2go_rpm_counter_init()	{
 
 	// this function will call ConfigTools pin setup for rpm-measurement
     INPUTMUX_Init( (INPUTMUX_Type *) INPUTMUX_BASE);						//<---- ADDED BY SG, the ConfigTools did not do this and it is needed
-	BOARD_H2GO_INIT_RPM_PINS();			//<--- setup the input pin to the SCTIMER (as configured by ConfigTools)
+    BOARD_H2GO_InitRPM_PINS();			//<--- setup the input pin to the SCTIMER (as configured by ConfigTools)
 
 	// ConfigTools peripheral-setup has been setup to perform a minimal setup. Run that here
 	// INIT the SCTIMER peripheral

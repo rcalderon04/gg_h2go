@@ -26,6 +26,9 @@ functionalGroups:
 - name: BOARD_H2GO_Init_BAT_Peripherals
   UUID: 63afbed3-deb4-4c4f-adbb-b6cf05eeac09
   selectedCore: core0
+- name: BOARD_H2GO_Init_WKE_Peripherals
+  UUID: 996c196d-1605-4624-8ce7-6e6c770674a5
+  selectedCore: core0
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
 
 /* TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
@@ -365,6 +368,47 @@ void PINT_2_init(void) {
 }
 
 /***********************************************************************************************************************
+ * BOARD_H2GO_Init_WKE_Peripherals functional group
+ **********************************************************************************************************************/
+/***********************************************************************************************************************
+ * PINT_3 initialization code
+ **********************************************************************************************************************/
+/* clang-format off */
+/* TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
+instance:
+- name: 'PINT_3'
+- type: 'pint'
+- mode: 'interrupt_mode'
+- custom_name_enabled: 'false'
+- type_id: 'pint_cf4a806bb2a6c1ffced58ae2ed7b43af'
+- functional_group: 'BOARD_H2GO_Init_WKE_Peripherals'
+- peripheral: 'PINT'
+- config_sets:
+  - general:
+    - interrupt_array:
+      - 0:
+        - interrupt_id: 'INT_3'
+        - interrupt_selection: 'PINT.3'
+        - interrupt_type: 'kPINT_PinIntEnableRiseEdge'
+        - callback_function: 'PINT_CALLBACK3_WAKEUP'
+        - enable_callback: 'true'
+        - interrupt:
+          - IRQn: 'PIN_INT3_IRQn'
+          - enable_priority: 'false'
+          - priority: '0'
+ * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
+/* clang-format on */
+
+void PINT_3_init(void) {
+  /* PINT_3 initiation  */
+  PINT_Init(PINT);
+  /* PINT_3 PINT.3 configuration */
+  PINT_PinInterruptConfig(PINT_3_PERIPHERAL, PINT_3_INT_3, kPINT_PinIntEnableRiseEdge, PINT_CALLBACK3_WAKEUP);
+  /* Enable PINT_3 PINT.3 callback */
+  PINT_EnableCallbackByIndex(PINT_3_PERIPHERAL, kPINT_PinInt3);
+}
+
+/***********************************************************************************************************************
  * Initialization functions
  **********************************************************************************************************************/
 void BOARD_InitPeripherals(void)
@@ -391,6 +435,12 @@ void BOARD_H2GO_Init_BAT_Peripherals(void)
 {
   /* Initialize components */
   PINT_2_init();
+}
+
+void BOARD_H2GO_Init_WKE_Peripherals(void)
+{
+  /* Initialize components */
+  PINT_3_init();
 }
 
 /***********************************************************************************************************************
