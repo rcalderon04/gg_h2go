@@ -292,6 +292,30 @@ void BOARD_H2GO_InitBATT_ALM_PINS(void); /* Function assigned for the Cortex-M0P
 #define BOARD_H2GO_INITWAKE_UP_H2GOWAKEUP_PIN 4U    /*!<@brief PIO0 GPIO pin index: 4 */
                                                     /* @} */
 
+/*! @name PIO0_14 (number 49), P3[15]/J6[1]/P0_14-ADC2-ACMP3
+  @{ */
+#define BOARD_H2GO_INITWAKE_UP_SPI0_MISO_PORT 0U /*!<@brief PORT device index: 0 */
+#define BOARD_H2GO_INITWAKE_UP_SPI0_MISO_PIN 14U /*!<@brief PIO0 GPIO pin index: 14 */
+                                                 /* @} */
+
+/*! @name PIO0_23 (number 51), P3[16]/J6[2]/P0_23-ADC3-ACMP4
+  @{ */
+#define BOARD_H2GO_INITWAKE_UP_SPI0_MOSI_PORT 0U /*!<@brief PORT device index: 0 */
+#define BOARD_H2GO_INITWAKE_UP_SPI0_MOSI_PIN 23U /*!<@brief PIO0 GPIO pin index: 23 */
+                                                 /* @} */
+
+/*! @name PIO0_19 (number 60), P3[17]/J6[3]/P0_19-ADC7
+  @{ */
+#define BOARD_H2GO_INITWAKE_UP_SPI0_SCK_PORT 0U /*!<@brief PORT device index: 0 */
+#define BOARD_H2GO_INITWAKE_UP_SPI0_SCK_PIN 19U /*!<@brief PIO0 GPIO pin index: 19 */
+                                                /* @} */
+
+/*! @name PIO0_18 (number 61), P3[19]/J6[4]/P0_18-ADC8
+  @{ */
+#define BOARD_H2GO_INITWAKE_UP_SPI0_SSEL0_PORT 0U /*!<@brief PORT device index: 0 */
+#define BOARD_H2GO_INITWAKE_UP_SPI0_SSEL0_PIN 18U /*!<@brief PIO0 GPIO pin index: 18 */
+                                                  /* @} */
+
 /*!
  * @brief Configures pin routing and optionally pin electrical features.
  *

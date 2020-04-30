@@ -56,17 +56,17 @@ pin_labels:
 - {pin_num: '45', pin_signal: PIO0_7/ADC_0, label: 'P3[6]/J1[6]/P0_7-SPI1_MISO', identifier: SPI1_MISO}
 - {pin_num: '46', pin_signal: PIO0_6/ADC_1/ACMPVREF, label: 'P3[7]/J1[5]/P0_6-SPI1_SCK', identifier: SPI1_CLK}
 - {pin_num: '47', pin_signal: PIO1_7/CAPT_X8, label: 'P3[10]/P1_7'}
-- {pin_num: '49', pin_signal: PIO0_14/ACMP_I3/ADC_2, label: 'P3[15]/J6[1]/P0_14-ADC2-ACMP3'}
+- {pin_num: '49', pin_signal: PIO0_14/ACMP_I3/ADC_2, label: 'P3[15]/J6[1]/P0_14-ADC2-ACMP3', identifier: SPI0_MISO}
 - {pin_num: '50', pin_signal: PIO0_29/DACOUT_1, label: 'U1[3]/P0_29-DACOUT1'}
-- {pin_num: '51', pin_signal: PIO0_23/ADC_3/ACMP_I4, label: 'P3[16]/J6[2]/P0_23-ADC3-ACMP4'}
+- {pin_num: '51', pin_signal: PIO0_23/ADC_3/ACMP_I4, label: 'P3[16]/J6[2]/P0_23-ADC3-ACMP4', identifier: SPI0_MOSI}
 - {pin_num: '54', pin_signal: PIO0_30/ACMP_I5, label: 'SJ14/P3[27]/U3[3]/CAPT_Y_HIGH'}
 - {pin_num: '55', pin_signal: PIO0_22/ADC_4, label: 'J3[1]/P0_22-SPI_SSEL'}
 - {pin_num: '56', pin_signal: PIO1_20, label: 'J2[3]/P1_20', identifier: BATT_ARM;BATT_ALM}
 - {pin_num: '57', pin_signal: PIO0_21/ADC_5, label: 'J2[6]/P0_21'}
 - {pin_num: '58', pin_signal: PIO0_20/ADC_6, label: 'J2[5]/P0_20'}
 - {pin_num: '59', pin_signal: PIO1_21, label: 'J2[4]/P1_21', identifier: H2GOSW1}
-- {pin_num: '60', pin_signal: PIO0_19/ADC_7, label: 'P3[17]/J6[3]/P0_19-ADC7'}
-- {pin_num: '61', pin_signal: PIO0_18/ADC_8, label: 'P3[19]/J6[4]/P0_18-ADC8'}
+- {pin_num: '60', pin_signal: PIO0_19/ADC_7, label: 'P3[17]/J6[3]/P0_19-ADC7', identifier: SPI0_SCK}
+- {pin_num: '61', pin_signal: PIO0_18/ADC_8, label: 'P3[19]/J6[4]/P0_18-ADC8', identifier: SPI0_SSEL0}
 - {pin_num: '62', pin_signal: PIO1_11, label: 'U1[7]/P3[21]/P1_11'}
 - {pin_num: '63', pin_signal: PIO0_17/ADC_9/DACOUT_0, label: 'P3[20]/J6[5]/P0_17-ADC9-DACOUT0'}
 - {pin_num: '64', pin_signal: PIO1_10, label: 'J3[7]/P1_10'}
@@ -713,6 +713,10 @@ BOARD_H2GO_InitWAKE_UP:
 - pin_list:
   - {pin_num: '6', peripheral: GPIO, signal: 'PIO0, 4', pin_signal: PIO0_4/ADC_11, identifier: H2GOWAKEUP, direction: INPUT}
   - {pin_num: '6', peripheral: PINT, signal: 'PINT, 3', pin_signal: PIO0_4/ADC_11}
+  - {pin_num: '49', peripheral: SPI0, signal: MISO, pin_signal: PIO0_14/ACMP_I3/ADC_2, direction: INPUT}
+  - {pin_num: '51', peripheral: SPI0, signal: MOSI, pin_signal: PIO0_23/ADC_3/ACMP_I4, direction: OUTPUT}
+  - {pin_num: '60', peripheral: SPI0, signal: SCK, pin_signal: PIO0_19/ADC_7, direction: OUTPUT}
+  - {pin_num: '61', peripheral: SPI0, signal: SSEL0, pin_signal: PIO0_18/ADC_8, direction: OUTPUT}
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS ***********
  */
 /* clang-format on */
@@ -726,6 +730,8 @@ BOARD_H2GO_InitWAKE_UP:
 /* Function assigned for the Cortex-M0P */
 void BOARD_H2GO_InitWAKE_UP(void)
 {
+    /* Enables clock for switch matrix.: enable */
+    CLOCK_EnableClock(kCLOCK_Swm);
     /* Enables the clock for the GPIO0 module */
     CLOCK_EnableClock(kCLOCK_Gpio0);
 
@@ -735,6 +741,18 @@ void BOARD_H2GO_InitWAKE_UP(void)
     };
     /* Initialize GPIO functionality on pin PIO0_4 (pin 6)  */
     GPIO_PinInit(BOARD_H2GO_INITWAKE_UP_H2GOWAKEUP_GPIO, BOARD_H2GO_INITWAKE_UP_H2GOWAKEUP_PORT, BOARD_H2GO_INITWAKE_UP_H2GOWAKEUP_PIN, &H2GOWAKEUP_config);
+
+    /* SPI0_SCK connect to P0_19 */
+    SWM_SetMovablePinSelect(SWM0, kSWM_SPI0_SCK, kSWM_PortPin_P0_19);
+
+    /* SPI0_MOSI connect to P0_23 */
+    SWM_SetMovablePinSelect(SWM0, kSWM_SPI0_MOSI, kSWM_PortPin_P0_23);
+
+    /* SPI0_MISO connect to P0_14 */
+    SWM_SetMovablePinSelect(SWM0, kSWM_SPI0_MISO, kSWM_PortPin_P0_14);
+
+    /* SPI0_SSEL0 connect to P0_18 */
+    SWM_SetMovablePinSelect(SWM0, kSWM_SPI0_SSEL0, kSWM_PortPin_P0_18);
 
     SYSCON->PINTSEL[3] = ((SYSCON->PINTSEL[3] &
                            /* Mask bits to zero which are setting */

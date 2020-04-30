@@ -90,6 +90,65 @@ void I2C0_init(void) {
 }
 
 /***********************************************************************************************************************
+ * SPI0 initialization code
+ **********************************************************************************************************************/
+/* clang-format off */
+/* TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
+instance:
+- name: 'SPI0'
+- type: 'lpc_minispi'
+- mode: 'polling'
+- custom_name_enabled: 'false'
+- type_id: 'lpc_minispi_f45b6e04ed20bff9f52c4f4d863b265d'
+- functional_group: 'BOARD_InitPeripherals'
+- peripheral: 'SPI0'
+- config_sets:
+  - fsl_spi:
+    - spiConfig:
+      - spi_mode: 'kSPI_Master'
+      - clockSource: 'FunctionClock'
+      - clockSourceFreq: 'BOARD_BootClockFRO18M'
+      - spi_master_config:
+        - baudRate_Bps: '10000000'
+        - clockPolarity: 'kSPI_ClockPolarityActiveHigh'
+        - clockPhase: 'kSPI_ClockPhaseFirstEdge'
+        - direction: 'kSPI_MsbFirst'
+        - dataWidth_enum: 'kSPI_Data8Bits'
+        - sselNumber: 'kSPI_Ssel0Assert'
+        - sselPol: 'false'
+        - enableLoopback: 'false'
+        - enableMaster: 'true'
+        - delayConfig:
+          - preDelay: '0'
+          - postDelay: '0'
+          - frameDelay: '0'
+          - transferDelay: '0'
+ * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
+/* clang-format on */
+const spi_master_config_t SPI0_config = {
+  .baudRate_Bps = 10000000,
+  .clockPolarity = kSPI_ClockPolarityActiveHigh,
+  .clockPhase = kSPI_ClockPhaseFirstEdge,
+  .direction = kSPI_MsbFirst,
+  .dataWidth = 7,
+  .sselNumber = kSPI_Ssel0Assert,
+  .sselPolarity = kSPI_SpolActiveAllLow,
+  .enableLoopback = false,
+  .enableMaster = true,
+  .delayConfig = {
+    .preDelay = 0,
+    .postDelay = 0,
+    .frameDelay = 0,
+    .transferDelay = 0
+  }
+};
+
+void SPI0_init(void) {
+  /* Initialization function */
+  SPI_MasterInit(SPI0_PERIPHERAL, &SPI0_config, SPI0_CLOCK_SOURCE);
+}
+
+/***********************************************************************************************************************
  * SPI1 initialization code
  **********************************************************************************************************************/
 /* clang-format off */
@@ -415,6 +474,7 @@ void BOARD_InitPeripherals(void)
 {
   /* Initialize components */
   I2C0_init();
+  SPI0_init();
   SPI1_init();
 }
 
