@@ -9,6 +9,7 @@ void unit_test_buttons();
 void unit_test_nonvolatile_mcu_flash_readwrite();
 void unit_test_stc3115();
 void unit_test_stm3xa();
+void unit_test_motion_wakeup();
 
 void H2GO_Unit_Tests_Run_All()	{
 	// simon used this test to sanity-check/verify that I2C communication was happening okay
@@ -33,5 +34,8 @@ void H2GO_Unit_Tests_Run_All()	{
 	//unit_test_nonvolatile_mcu_flash_readwrite();
 
 	// stmicroelectronics 3-axis accelerometer
-	unit_test_stm3xa();
+	//unit_test_stm3xa();
+
+	// test motion wake up
+	unit_test_motion_wakeup();
 }
