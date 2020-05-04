@@ -76,7 +76,7 @@
                <pin_label pin_num="60" pin_signal="PIO0_19/ADC_7" label="P3[17]/J6[3]/P0_19-ADC7" identifier="SPI0_SCK"/>
                <pin_label pin_num="61" pin_signal="PIO0_18/ADC_8" label="P3[19]/J6[4]/P0_18-ADC8" identifier="SPI0_SSEL0"/>
                <pin_label pin_num="62" pin_signal="PIO1_11" label="U1[7]/P3[21]/P1_11"/>
-               <pin_label pin_num="63" pin_signal="PIO0_17/ADC_9/DACOUT_0" label="P3[20]/J6[5]/P0_17-ADC9-DACOUT0"/>
+               <pin_label pin_num="63" pin_signal="PIO0_17/ADC_9/DACOUT_0" label="P3[20]/J6[5]/P0_17-ADC9-DACOUT0" identifier="SPI0_SSEL1"/>
                <pin_label pin_num="64" pin_signal="PIO1_10" label="J3[7]/P1_10"/>
                <pin_label pin_num="7" pin_signal="VDD7" label="JP2[1]/VDD"/>
                <pin_label pin_num="26" pin_signal="VDD26" label="JP2[1]/C10/C11/C2/VDD"/>
@@ -600,6 +600,11 @@
                      </pin_features>
                   </pin>
                   <pin peripheral="SPI0" signal="SSEL0" pin_num="61" pin_signal="PIO0_18/ADC_8">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="SPI0" signal="SSEL1" pin_num="63" pin_signal="PIO0_17/ADC_9/DACOUT_0">
                      <pin_features>
                         <pin_feature name="direction" value="OUTPUT"/>
                      </pin_features>
@@ -1202,7 +1207,7 @@
             <component name="system" uuid="468b7664-08bd-41da-80b9-665ee44e0095" type_id="system_54b53072540eeeb8f8e9343e71f28176">
                <config_set_global name="global_system_definitions"/>
             </component>
-            <component name="msg" uuid="a3bf6527-d737-4a74-a62f-106892b23f69" type_id="msg_6e2baaf3b97dbeef01c0043275f9a0e7">
+            <component name="msg" uuid="511c2029-57ad-445f-a0f4-71961fe3fc93" type_id="msg_6e2baaf3b97dbeef01c0043275f9a0e7">
                <config_set_global name="global_messages"/>
             </component>
          </components>

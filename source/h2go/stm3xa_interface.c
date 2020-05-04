@@ -9,6 +9,7 @@
 #include "stm3xa_interface.h"
 
 static int32_t platform_clear_spi_flag(SPI_Type *);
+static int32_t platform_spi_slave_sel(SPI_Type *, spi_ssel_t);
 
 /*
  * @brief  Write device register using spi (LPC845)
@@ -25,6 +26,7 @@ int32_t platform_write_spi(void *handle, uint8_t reg, uint8_t *bufp, uint16_t le
 	spi_transfer_t xfer = {0};
     uint8_t txBuffer[len+1];  // plus the address
     uint8_t null=0;
+	spi_ssel_t stm3xa_spi_ssel = SPI_SSEL;
 
     if (len > 1) {
     	txBuffer[0] = (reg | (STM_3XA_WRITE_BIT << 7) | (STM_3XA_MULTIPLE_BYTE << 6));
@@ -37,6 +39,7 @@ int32_t platform_write_spi(void *handle, uint8_t reg, uint8_t *bufp, uint16_t le
     }
 
     platform_clear_spi_flag((SPI_Type *) handle);
+    platform_spi_slave_sel((SPI_Type *) handle, stm3xa_spi_ssel);
 
     /*Start Transfer*/
     xfer.txData      = txBuffer;
@@ -64,6 +67,7 @@ int32_t platform_read_spi(void *handle, uint8_t reg, uint8_t *bufp, uint16_t len
 	spi_transfer_t xfer = {0};
     uint8_t txBuffer;  // address
     uint8_t null=0;
+	spi_ssel_t stm3xa_spi_ssel = SPI_SSEL;
 
     if (len > 1) {
     	txBuffer = (reg | (STM_3XA_READ_BIT << 7) | (STM_3XA_MULTIPLE_BYTE << 6));
@@ -72,6 +76,7 @@ int32_t platform_read_spi(void *handle, uint8_t reg, uint8_t *bufp, uint16_t len
     }
 
     platform_clear_spi_flag((SPI_Type *) handle);
+    platform_spi_slave_sel((SPI_Type *) handle, stm3xa_spi_ssel);
 
     /*Start Transfer*/
     xfer.txData      = &txBuffer;
@@ -93,7 +98,7 @@ int32_t platform_read_spi(void *handle, uint8_t reg, uint8_t *bufp, uint16_t len
 }
 
 /*
- * @brief  Read device register using spi (LPC845)
+ * @brief  clear spi flag (LPC845)
  *
  * @param  spi    spi base
  *
@@ -101,6 +106,18 @@ int32_t platform_read_spi(void *handle, uint8_t reg, uint8_t *bufp, uint16_t len
 static int32_t platform_clear_spi_flag(SPI_Type * spi)
 {
     spi->TXCTL = (spi->TXCTL & ~(SPI_TXCTL_EOT_MASK | SPI_TXCTL_EOF_MASK | SPI_TXCTL_RXIGNORE_MASK));
+    return 0;
+}
+
+/*
+ * @brief  select spi slave (LPC845)
+ *
+ * @param  spi    spi base
+ *
+ */
+static int32_t platform_spi_slave_sel(SPI_Type * spi, spi_ssel_t ssel)
+{
+    spi->TXCTL = (spi->TXCTL & ~(kSPI_SselDeAssertAll)) | ((uint32_t)ssel & (uint32_t)kSPI_SselDeAssertAll);
     return 0;
 }
 

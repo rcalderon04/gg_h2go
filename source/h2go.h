@@ -10,5 +10,5 @@
 #define BOARD_LED_PIN BOARD_INITLEDSPINS_LED_RED_PIN
 
 /* OLED option between I2C and 4-wire SPI */
-#define BOARD_OLED_I2C
-//#define BOARD_OLED_SPI
+//#define BOARD_OLED_I2C
+#define BOARD_OLED_SPI

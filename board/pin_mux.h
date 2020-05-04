@@ -316,6 +316,12 @@ void BOARD_H2GO_InitBATT_ALM_PINS(void); /* Function assigned for the Cortex-M0P
 #define BOARD_H2GO_INITWAKE_UP_SPI0_SSEL0_PIN 18U /*!<@brief PIO0 GPIO pin index: 18 */
                                                   /* @} */
 
+/*! @name PIO0_17 (number 63), P3[20]/J6[5]/P0_17-ADC9-DACOUT0
+  @{ */
+#define BOARD_H2GO_INITWAKE_UP_SPI0_SSEL1_PORT 0U /*!<@brief PORT device index: 0 */
+#define BOARD_H2GO_INITWAKE_UP_SPI0_SSEL1_PIN 17U /*!<@brief PIO0 GPIO pin index: 17 */
+                                                  /* @} */
+
 /*!
  * @brief Configures pin routing and optionally pin electrical features.
  *

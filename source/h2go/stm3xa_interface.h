@@ -24,6 +24,8 @@
 #define STM_3XA_READ_BIT            1
 #define STM_3XA_MULTIPLE_BYTE       1
 
+#define SPI_SSEL kSPI_Ssel1Assert
+
 typedef union{
   int16_t i16bit[3];
   uint8_t u8bit[6];

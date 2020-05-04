@@ -68,7 +68,7 @@ pin_labels:
 - {pin_num: '60', pin_signal: PIO0_19/ADC_7, label: 'P3[17]/J6[3]/P0_19-ADC7', identifier: SPI0_SCK}
 - {pin_num: '61', pin_signal: PIO0_18/ADC_8, label: 'P3[19]/J6[4]/P0_18-ADC8', identifier: SPI0_SSEL0}
 - {pin_num: '62', pin_signal: PIO1_11, label: 'U1[7]/P3[21]/P1_11'}
-- {pin_num: '63', pin_signal: PIO0_17/ADC_9/DACOUT_0, label: 'P3[20]/J6[5]/P0_17-ADC9-DACOUT0'}
+- {pin_num: '63', pin_signal: PIO0_17/ADC_9/DACOUT_0, label: 'P3[20]/J6[5]/P0_17-ADC9-DACOUT0', identifier: SPI0_SSEL1}
 - {pin_num: '64', pin_signal: PIO1_10, label: 'J3[7]/P1_10'}
 - {pin_num: '7', pin_signal: VDD7, label: 'JP2[1]/VDD'}
 - {pin_num: '26', pin_signal: VDD26, label: 'JP2[1]/C10/C11/C2/VDD'}
@@ -717,6 +717,7 @@ BOARD_H2GO_InitWAKE_UP:
   - {pin_num: '51', peripheral: SPI0, signal: MOSI, pin_signal: PIO0_23/ADC_3/ACMP_I4, direction: OUTPUT}
   - {pin_num: '60', peripheral: SPI0, signal: SCK, pin_signal: PIO0_19/ADC_7, direction: OUTPUT}
   - {pin_num: '61', peripheral: SPI0, signal: SSEL0, pin_signal: PIO0_18/ADC_8, direction: OUTPUT}
+  - {pin_num: '63', peripheral: SPI0, signal: SSEL1, pin_signal: PIO0_17/ADC_9/DACOUT_0, direction: OUTPUT}
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS ***********
  */
 /* clang-format on */
@@ -753,6 +754,9 @@ void BOARD_H2GO_InitWAKE_UP(void)
 
     /* SPI0_SSEL0 connect to P0_18 */
     SWM_SetMovablePinSelect(SWM0, kSWM_SPI0_SSEL0, kSWM_PortPin_P0_18);
+
+    /* SPI0_SSEL1 connect to P0_17 */
+    SWM_SetMovablePinSelect(SWM0, kSWM_SPI0_SSEL1, kSWM_PortPin_P0_17);
 
     SYSCON->PINTSEL[3] = ((SYSCON->PINTSEL[3] &
                            /* Mask bits to zero which are setting */

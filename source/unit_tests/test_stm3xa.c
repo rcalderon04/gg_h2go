@@ -92,6 +92,6 @@ void unit_test_stm3xa(void)
 		}
 	}
 
-	PRINTF("<UNIT_TEST_STM3XA>WhoAmI = done\r\n");
+	PRINTF("<UNIT_TEST_STM3XA> done\r\n");
 
 }

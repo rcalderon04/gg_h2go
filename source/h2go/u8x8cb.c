@@ -22,8 +22,8 @@
 #define EXAMPLE_I2C_MASTER_BASE (I2C0_BASE)
 #define EXAMPLE_I2C_MASTER ( (I2C_Type *) EXAMPLE_I2C_MASTER_BASE )
 
-#define OLED_SPI_MASTER SPI_MASTER
-
+#define OLED_SPI_MASTER SPI0_PERIPHERAL
+#define OLED_SPI_SSEL kSPI_Ssel0Assert
 
 uint8_t u8x8_gpio_and_delay_h2go(u8x8_t *u8x8, uint8_t msg, uint8_t arg_int, void *arg_ptr)
 {
@@ -260,19 +260,23 @@ uint8_t u8x8_byte_LPC845_hw_spi(u8x8_t *u8x8, uint8_t msg, uint8_t arg_int, void
 {
     uint8_t *data;
 	spi_transfer_t xfer = {0};
-
+	spi_ssel_t oled_spi_ssel = OLED_SPI_SSEL;
     switch(msg)
     {
     //Send one or more bytes, located at arg_ptr, arg_int contains the number of bytes.
 	case U8X8_MSG_BYTE_SEND:
 		data = (uint8_t *)arg_ptr;
-	    /*Start Transfer*/
+        /*Select Slave SSEL*/
+		OLED_SPI_MASTER->TXCTL = (OLED_SPI_MASTER->TXCTL & ~(kSPI_SselDeAssertAll))
+				                  | ((uint32_t)oled_spi_ssel & (uint32_t)kSPI_SselDeAssertAll);
+
+		/*Start Transfer*/
 	    xfer.txData      = data;
 	    xfer.rxData      = 0U;
 	    xfer.dataSize    = arg_int;
 		xfer.configFlags = kSPI_EndOfTransfer | kSPI_EndOfFrame |  kSPI_ReceiveIgnore;
 		/* Transfer data in polling mode. */
-		SPI_MasterTransferBlocking(SPI1_PERIPHERAL, &xfer);
+		SPI_MasterTransferBlocking(OLED_SPI_MASTER, &xfer);
 		break;
 
 	//Send once during the init phase of the display.
