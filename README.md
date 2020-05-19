@@ -32,6 +32,7 @@
     * SW1
     * SW2
     * Fuel-gauge Alarm
+    * Wakeup pin
 
 * MRT (multi-rate timer)
   * 100 kHz tick rate (180 prescalar from 18 MHz main system clock)
