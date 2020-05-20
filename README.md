@@ -10,7 +10,7 @@
 
 ## Development Environment
 * MCUXpresso IDE v11.1.1
-* H2GO Main Board Rev. A (May 2020)  [Schematics](/doc/schematics/MainBoardRevA_Schematic.pdf).
+* H2GO Main Board Rev. A (May 2020)  [Schematics](doc/schematics/MainBoardRevA_Schematic.pdf).
 
 
 ## Software
