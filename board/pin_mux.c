@@ -9,77 +9,41 @@
 !!GlobalInfo
 product: Pins v7.0
 processor: LPC845
-package_id: LPC845M301JBD64
+package_id: LPC845M301JHI33
 mcu_data: ksdk2_0
 processor_version: 7.0.1
-board: LPCXpresso845
 pin_labels:
-- {pin_num: '48', pin_signal: PIO0_0/ACMP_I1, label: D1/P0_0-GREEN, identifier: LED_GREEN}
-- {pin_num: '24', pin_signal: PIO1_15, label: 'D2/P3[44]/P1_15-BLUE', identifier: LED_BLUE}
-- {pin_num: '4', pin_signal: PIO0_12, label: 'D3/P3[45]/SW1/P0_12-RED-ISP', identifier: LED_RED;SW1}
-- {pin_num: '37', pin_signal: PIO1_17, label: 'P3[13]/P6[1]/U4[31]/TARGET_TX_DEBUG_P1_17', identifier: DEBUG_UART_TX}
-- {pin_num: '36', pin_signal: PIO1_16, label: 'P7[1]/U4[32]/TARGET_RX_DEBUG_P1_16', identifier: DEBUG_UART_RX}
-- {pin_num: '14', pin_signal: SWDIO/PIO0_2, label: 'U4[17]/P4[2]/TARGET_SWDIO', identifier: DEBUG_SWD_SWDIO}
-- {pin_num: '12', pin_signal: SWCLK/PIO0_3, label: 'U4[16]/P4[4]/TARGET_SWCLK', identifier: DEBUG_SWD_SWCLK}
-- {pin_num: '5', pin_signal: RESETN/PIO0_5, label: 'P3[4]/J5[3]/U4[8]/P4[10]/SW3[1]/TARGET_nRESET-P0_5', identifier: DEBUG_SWD_RESETN}
-- {pin_num: '6', pin_signal: PIO0_4/ADC_11, label: 'P3[50]/SW2/P0_4-WAKEUP', identifier: H2GOSW1;H2GOWAKEUP, comment: 'eval board SW2, it is active-low on the board
-    with a 100kohm pullup'}
-- {pin_num: '1', pin_signal: PIO1_8/CAPT_YL, label: 'SJ13/P3[24]/P1_8-CAPT_Y_LOW'}
-- {pin_num: '2', pin_signal: PIO0_13/ADC_10, label: 'J3[8]/P0_13'}
-- {pin_num: '3', pin_signal: PIO1_9/CAPT_YH, label: 'U3[54]/C19/P3[27]/CAPT_Y_HIGH'}
-- {pin_num: '9', pin_signal: PIO1_12, label: 'J3[9]/P1_12-I2C_SCL1'}
-- {pin_num: '10', pin_signal: PIO0_28/WKTCLKIN, label: 'J2[2]/P0_28', identifier: OLED_CD}
-- {pin_num: '11', pin_signal: PIO1_13, label: 'J3[10]/P1_13-I2C_SDA1'}
-- {pin_num: '13', pin_signal: PIO0_31/CAPT_X0, label: 'P3[53]/P0_31-CAPT_X0'}
-- {pin_num: '15', pin_signal: PIO1_0/CAPT_X1, label: 'P3[52]/P1_0-CAPT_X1'}
-- {pin_num: '16', pin_signal: PIO0_11/I2C0_SDA, label: 'P3[40]/J1[2]/P0_11-I2C0_SDA', identifier: I2C_SDA}
-- {pin_num: '17', pin_signal: PIO0_10/I2C0_SCL, label: 'P3[41]/J1[1]/P0_10-I2C0_SCL', identifier: I2C_SCL}
-- {pin_num: '18', pin_signal: PIO1_1/CAPT_X2, label: 'P3[51]/P1_1-CAPT_X2'}
-- {pin_num: '19', pin_signal: PIO0_16, label: 'J1[10]/P0_16'}
-- {pin_num: '20', pin_signal: PIO1_2/CAPT_X3, label: 'P3[46]/P1_2'}
-- {pin_num: '21', pin_signal: PIO0_27, label: 'J3[2]/P0_27-SPI_MOSI'}
-- {pin_num: '22', pin_signal: PIO1_14, label: 'J1[9]/P1_14', identifier: OLED_RST}
-- {pin_num: '23', pin_signal: PIO0_26, label: 'J3[3]/P0_26-SPI_MISO'}
-- {pin_num: '27', pin_signal: PIO0_25, label: 'J2[7]/P3[48]/P0_25-ISP_U_TXD'}
-- {pin_num: '28', pin_signal: PIO0_24, label: 'J2[8]/P3[49]/P0_24-ISP_U_RXD'}
-- {pin_num: '29', pin_signal: PIO1_3/CAPT_X4, label: 'P3[39]/P1_3'}
-- {pin_num: '30', pin_signal: PIO0_15, label: 'J3[4]/P0_15-SPI_SCK'}
-- {pin_num: '31', pin_signal: PIO1_4/CAPT_X5, label: 'P3[38]/P1_4'}
-- {pin_num: '32', pin_signal: PIO0_1/ACMP_I2/CLKIN, label: 'P3[43]/J2[1]/P0_1-CLKIN', identifier: H2GOSW2, comment: 'eval board J2 pin 1, active-high switch connected
-    externally on breadboard'}
-- {pin_num: '33', pin_signal: PIO0_9/XTALOUT, label: 'P3[11]/U4[26]/P0_9-LINK_nWAKE'}
-- {pin_num: '34', pin_signal: PIO0_8/XTALIN, label: 'P3[12]/U4[27]/P0_8-LINK_nSLEEP'}
-- {pin_num: '35', pin_signal: PIO1_5/CAPT_X6, label: 'P3[8]/P1_5'}
-- {pin_num: '38', pin_signal: PIO1_6/CAPT_X7, label: 'P3[9]/P1_6'}
-- {pin_num: '43', pin_signal: PIO1_18, label: 'P3[42]/J1[8]/P1_18-SPI1_SSEL0', identifier: SPI1_SSEL0}
-- {pin_num: '44', pin_signal: PIO1_19, label: 'P3[5]/J1[7]/P1_19-SPI1_MOSI', identifier: SPI1_MOSI}
-- {pin_num: '45', pin_signal: PIO0_7/ADC_0, label: 'P3[6]/J1[6]/P0_7-SPI1_MISO', identifier: SPI1_MISO}
-- {pin_num: '46', pin_signal: PIO0_6/ADC_1/ACMPVREF, label: 'P3[7]/J1[5]/P0_6-SPI1_SCK', identifier: SPI1_CLK}
-- {pin_num: '47', pin_signal: PIO1_7/CAPT_X8, label: 'P3[10]/P1_7'}
-- {pin_num: '49', pin_signal: PIO0_14/ACMP_I3/ADC_2, label: 'P3[15]/J6[1]/P0_14-ADC2-ACMP3', identifier: SPI0_MISO}
-- {pin_num: '50', pin_signal: PIO0_29/DACOUT_1, label: 'U1[3]/P0_29-DACOUT1'}
-- {pin_num: '51', pin_signal: PIO0_23/ADC_3/ACMP_I4, label: 'P3[16]/J6[2]/P0_23-ADC3-ACMP4', identifier: SPI0_MOSI}
-- {pin_num: '54', pin_signal: PIO0_30/ACMP_I5, label: 'SJ14/P3[27]/U3[3]/CAPT_Y_HIGH'}
-- {pin_num: '55', pin_signal: PIO0_22/ADC_4, label: 'J3[1]/P0_22-SPI_SSEL'}
-- {pin_num: '56', pin_signal: PIO1_20, label: 'J2[3]/P1_20', identifier: BATT_ARM;BATT_ALM}
-- {pin_num: '57', pin_signal: PIO0_21/ADC_5, label: 'J2[6]/P0_21'}
-- {pin_num: '58', pin_signal: PIO0_20/ADC_6, label: 'J2[5]/P0_20'}
-- {pin_num: '59', pin_signal: PIO1_21, label: 'J2[4]/P1_21', identifier: H2GOSW1}
-- {pin_num: '60', pin_signal: PIO0_19/ADC_7, label: 'P3[17]/J6[3]/P0_19-ADC7', identifier: SPI0_SCK}
-- {pin_num: '61', pin_signal: PIO0_18/ADC_8, label: 'P3[19]/J6[4]/P0_18-ADC8', identifier: SPI0_SSEL0}
-- {pin_num: '62', pin_signal: PIO1_11, label: 'U1[7]/P3[21]/P1_11'}
-- {pin_num: '63', pin_signal: PIO0_17/ADC_9/DACOUT_0, label: 'P3[20]/J6[5]/P0_17-ADC9-DACOUT0', identifier: SPI0_SSEL1}
-- {pin_num: '64', pin_signal: PIO1_10, label: 'J3[7]/P1_10'}
-- {pin_num: '7', pin_signal: VDD7, label: 'JP2[1]/VDD'}
-- {pin_num: '26', pin_signal: VDD26, label: 'JP2[1]/C10/C11/C2/VDD'}
-- {pin_num: '39', pin_signal: VDD39, label: 'JP2[1]/C10/C11/C2/VDD'}
-- {pin_num: '52', pin_signal: VDDA, label: C17/FB6/VDDA}
-- {pin_num: '53', pin_signal: VSSA, label: GND}
-- {pin_num: '40', pin_signal: VSS40, label: GND}
-- {pin_num: '25', pin_signal: VSS25, label: GND}
-- {pin_num: '8', pin_signal: VSS8, label: GND}
-- {pin_num: '41', pin_signal: VREFN, label: C14/C25/VREFN}
-- {pin_num: '42', pin_signal: VREFP, label: C14/C25/FB3/VREFP}
+- {pin_num: '24', pin_signal: PIO0_0/ACMP_I1, label: PIO0_0/ACMP_I1/TDO, identifier: VBUS_DET}
+- {pin_num: '2', pin_signal: PIO0_12, label: PIO0_12, identifier: LED_RED}
+- {pin_num: '7', pin_signal: SWDIO/PIO0_2, label: SWDIO/PIO0_2/TMS, identifier: SWDIO}
+- {pin_num: '6', pin_signal: SWCLK/PIO0_3, label: SWCLK/PIO0_3/TCK, identifier: SWCLK}
+- {pin_num: '3', pin_signal: RESETN/PIO0_5, label: RESET/PIO0_5, identifier: RESET}
+- {pin_num: '4', pin_signal: PIO0_4/ADC_11, label: PIO0_4/ADC_11/TRSTN/WAKEUP, identifier: H2GO_WAKEUP_PIN}
+- {pin_num: '1', pin_signal: PIO0_13/ADC_10, label: PIO0_13/ADC_10, identifier: LED_BLUE}
+- {pin_num: '9', pin_signal: PIO0_10/I2C0_SCL, label: PIO0_10/I2C0_SCL, identifier: I2C0_SCL}
+- {pin_num: '5', pin_signal: PIO0_28/WKTCLKIN, label: PIO0_28/WKTCLKIN, identifier: HALL_EFFECT}
+- {pin_num: '11', pin_signal: PIO0_27, label: PIO0_27, identifier: STC3115_ALM}
+- {pin_num: '13', pin_signal: PIO0_25, label: PIO_25, identifier: SPI0_SCK}
+- {pin_num: '15', pin_signal: PIO0_15, label: PIO0_15, identifier: OLED_RST}
+- {pin_num: '8', pin_signal: PIO0_11/I2C0_SDA, label: PIO0_11/I2C0_SDA, identifier: I2C0_SDA}
+- {pin_num: '18', pin_signal: PIO0_8/XTALIN, label: PIO0_9/XTALOUT}
+- {pin_num: '10', pin_signal: PIO0_16, label: PIO0_16, identifier: LED_GRN}
+- {pin_num: '20', pin_signal: VREFN, label: C14/C25/VREFN}
+- {pin_num: '22', pin_signal: PIO0_7/ADC_0, label: PIO0_7/ADC_0, identifier: LED_CHG2}
+- {pin_num: '12', pin_signal: PIO0_26, label: PIO0_26, identifier: SPI0_MOSI}
+- {pin_num: '14', pin_signal: PIO0_24, label: PIO0_24, identifier: OLED_DC}
+- {pin_num: '29', pin_signal: PIO0_20/ADC_6, label: PIO0_20/ADC_6, identifier: ACCEL_INT1}
+- {pin_num: '31', pin_signal: PIO0_18/ADC_8, label: PIO0_18/ADC_8, identifier: MCU_HOLD_PWR}
+- {pin_num: '16', pin_signal: PIO0_1/ACMP_I2/CLKIN, label: PIO0_1/ACMP_I2/CLKIN/TDI, identifier: OLED_CS}
+- {pin_num: '17', pin_signal: PIO0_9/XTALOUT, label: PIO0_8/XTALIN}
+- {pin_num: '23', pin_signal: PIO0_6/ADC_1/ACMPVREF, label: PIO0_6/ADC_1/ACMPVREF, identifier: LED_CHG1}
+- {pin_num: '25', pin_signal: PIO0_14/ACMP_I3/ADC_2, label: PIO0_14/ACMP_I3/ADC_2, identifier: CHRG_STAT}
+- {pin_num: '26', pin_signal: PIO0_23/ADC_3/ACMP_I4, label: PIO0_23/ADC_3/ACMP_I4, identifier: KEY2}
+- {pin_num: '27', pin_signal: PIO0_22/ADC_4, label: PIO0_22/ADC_4, identifier: ACCEL_CS}
+- {pin_num: '28', pin_signal: PIO0_21/ADC_5, label: PIO0_21/ADC_5, identifier: SPI0_MISO}
+- {pin_num: '30', pin_signal: PIO0_19/ADC_7, label: PIO0_19/ADC_7, identifier: ACCEL_INT2}
+- {pin_num: '32', pin_signal: PIO0_17/ADC_9/DACOUT_0, label: PIO0_17/ADC_9/DACOUT_0, identifier: KEY1}
+- {pin_num: '21', pin_signal: VREFP, label: C14/C25/FB3/VREFP}
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS ***********
  */
 /* clang-format on */
@@ -101,10 +65,12 @@ void BOARD_InitBootPins(void)
 {
     BOARD_InitPins();
     BOARD_InitLEDsPins();
-    BOARD_InitDEBUG_UARTPins();
-    BOARD_H2GO_InitI2CPINS();
-    BOARD_H2GO_InitSPI_OLED_PINS();
-    BOARD_H2GO_InitBATT_ALM_PINS();
+    BOARD_InitSWD_DEBUGPins();
+    BOARD_H2GO_InitBUTTONsPins();
+    BOARD_H2GO_InitI2C();
+    BOARD_H2GO_InitSPI_OLED();
+    BOARD_H2GO_InitRPM();
+    BOARD_H2GO_InitPWR_MGN();
     BOARD_H2GO_InitWAKE_UP();
 }
 
@@ -135,12 +101,14 @@ void BOARD_InitPins(void)
 BOARD_InitLEDsPins:
 - options: {callFromInitBoot: 'true', coreID: core0, enableClock: 'true'}
 - pin_list:
-  - {pin_num: '48', peripheral: GPIO, signal: 'PIO0, 0', pin_signal: PIO0_0/ACMP_I1, direction: OUTPUT, gpio_init_state: 'true', mode: pullUp, invert: disabled, hysteresis: enabled,
-    opendrain: disabled, smode: bypass, clkdiv: div0}
-  - {pin_num: '24', peripheral: GPIO, signal: 'PIO1, 15', pin_signal: PIO1_15, direction: OUTPUT, gpio_init_state: 'true', mode: pullUp, invert: disabled, hysteresis: enabled,
-    opendrain: disabled, smode: bypass, clkdiv: div0}
-  - {pin_num: '4', peripheral: GPIO, signal: 'PIO0, 12', pin_signal: PIO0_12, identifier: LED_RED, direction: OUTPUT, gpio_init_state: 'true', mode: pullUp, invert: disabled,
+  - {pin_num: '1', peripheral: GPIO, signal: 'PIO0, 13', pin_signal: PIO0_13/ADC_10, direction: OUTPUT, gpio_init_state: 'false', mode: pullUp, invert: disabled,
     hysteresis: enabled, opendrain: disabled, smode: bypass, clkdiv: div0}
+  - {pin_num: '10', peripheral: GPIO, signal: 'PIO0, 16', pin_signal: PIO0_16, direction: OUTPUT, gpio_init_state: 'false', mode: pullUp, invert: disabled, hysteresis: enabled,
+    opendrain: disabled, smode: bypass, clkdiv: div0}
+  - {pin_num: '2', peripheral: GPIO, signal: 'PIO0, 12', pin_signal: PIO0_12, direction: OUTPUT, gpio_init_state: 'false', mode: pullUp, invert: disabled, hysteresis: enabled,
+    opendrain: disabled, smode: bypass, clkdiv: div0}
+  - {pin_num: '23', peripheral: GPIO, signal: 'PIO0, 6', pin_signal: PIO0_6/ADC_1/ACMPVREF, direction: OUTPUT}
+  - {pin_num: '22', peripheral: GPIO, signal: 'PIO0, 7', pin_signal: PIO0_7/ADC_0, direction: OUTPUT}
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS ***********
  */
 /* clang-format on */
@@ -158,44 +126,41 @@ void BOARD_InitLEDsPins(void)
     CLOCK_EnableClock(kCLOCK_Iocon);
     /* Enables the clock for the GPIO0 module */
     CLOCK_EnableClock(kCLOCK_Gpio0);
-    /* Enables the clock for the GPIO1 module */
-    CLOCK_EnableClock(kCLOCK_Gpio1);
 
-    gpio_pin_config_t LED_GREEN_config = {
+    gpio_pin_config_t LED_CHG1_config = {
         .pinDirection = kGPIO_DigitalOutput,
-        .outputLogic = 1U,
+        .outputLogic = 0U,
     };
-    /* Initialize GPIO functionality on pin PIO0_0 (pin 48)  */
-    GPIO_PinInit(BOARD_INITLEDSPINS_LED_GREEN_GPIO, BOARD_INITLEDSPINS_LED_GREEN_PORT, BOARD_INITLEDSPINS_LED_GREEN_PIN, &LED_GREEN_config);
+    /* Initialize GPIO functionality on pin PIO0_6 (pin 23)  */
+    GPIO_PinInit(BOARD_INITLEDSPINS_LED_CHG1_GPIO, BOARD_INITLEDSPINS_LED_CHG1_PORT, BOARD_INITLEDSPINS_LED_CHG1_PIN, &LED_CHG1_config);
+
+    gpio_pin_config_t LED_CHG2_config = {
+        .pinDirection = kGPIO_DigitalOutput,
+        .outputLogic = 0U,
+    };
+    /* Initialize GPIO functionality on pin PIO0_7 (pin 22)  */
+    GPIO_PinInit(BOARD_INITLEDSPINS_LED_CHG2_GPIO, BOARD_INITLEDSPINS_LED_CHG2_PORT, BOARD_INITLEDSPINS_LED_CHG2_PIN, &LED_CHG2_config);
 
     gpio_pin_config_t LED_RED_config = {
         .pinDirection = kGPIO_DigitalOutput,
-        .outputLogic = 1U,
+        .outputLogic = 0U,
     };
-    /* Initialize GPIO functionality on pin PIO0_12 (pin 4)  */
+    /* Initialize GPIO functionality on pin PIO0_12 (pin 2)  */
     GPIO_PinInit(BOARD_INITLEDSPINS_LED_RED_GPIO, BOARD_INITLEDSPINS_LED_RED_PORT, BOARD_INITLEDSPINS_LED_RED_PIN, &LED_RED_config);
 
     gpio_pin_config_t LED_BLUE_config = {
         .pinDirection = kGPIO_DigitalOutput,
-        .outputLogic = 1U,
+        .outputLogic = 0U,
     };
-    /* Initialize GPIO functionality on pin PIO1_15 (pin 24)  */
+    /* Initialize GPIO functionality on pin PIO0_13 (pin 1)  */
     GPIO_PinInit(BOARD_INITLEDSPINS_LED_BLUE_GPIO, BOARD_INITLEDSPINS_LED_BLUE_PORT, BOARD_INITLEDSPINS_LED_BLUE_PIN, &LED_BLUE_config);
 
-    const uint32_t LED_GREEN = (/* Selects pull-up function */
-                                IOCON_PIO_MODE_PULLUP |
-                                /* Enable hysteresis */
-                                IOCON_PIO_HYS_EN |
-                                /* Input not invert */
-                                IOCON_PIO_INV_DI |
-                                /* Disables Open-drain function */
-                                IOCON_PIO_OD_DI |
-                                /* Bypass input filter */
-                                IOCON_PIO_SMODE_BYPASS |
-                                /* IOCONCLKDIV0 */
-                                IOCON_PIO_CLKDIV0);
-    /* PIO0 PIN0 (coords: 48) is configured as GPIO, PIO0, 0. */
-    IOCON_PinMuxSet(IOCON, IOCON_INDEX_PIO0_0, LED_GREEN);
+    gpio_pin_config_t LED_GRN_config = {
+        .pinDirection = kGPIO_DigitalOutput,
+        .outputLogic = 0U,
+    };
+    /* Initialize GPIO functionality on pin PIO0_16 (pin 10)  */
+    GPIO_PinInit(BOARD_INITLEDSPINS_LED_GRN_GPIO, BOARD_INITLEDSPINS_LED_GRN_PORT, BOARD_INITLEDSPINS_LED_GRN_PIN, &LED_GRN_config);
 
     const uint32_t LED_RED = (/* Selects pull-up function */
                               IOCON_PIO_MODE_PULLUP |
@@ -209,7 +174,7 @@ void BOARD_InitLEDsPins(void)
                               IOCON_PIO_SMODE_BYPASS |
                               /* IOCONCLKDIV0 */
                               IOCON_PIO_CLKDIV0);
-    /* PIO0 PIN12 (coords: 4) is configured as GPIO, PIO0, 12. */
+    /* PIO0 PIN12 (coords: 2) is configured as GPIO, PIO0, 12. */
     IOCON_PinMuxSet(IOCON, IOCON_INDEX_PIO0_12, LED_RED);
 
     const uint32_t LED_BLUE = (/* Selects pull-up function */
@@ -224,89 +189,36 @@ void BOARD_InitLEDsPins(void)
                                IOCON_PIO_SMODE_BYPASS |
                                /* IOCONCLKDIV0 */
                                IOCON_PIO_CLKDIV0);
-    /* PIO1 PIN15 (coords: 24) is configured as GPIO, PIO1, 15. */
-    IOCON_PinMuxSet(IOCON, IOCON_INDEX_PIO1_15, LED_BLUE);
-}
+    /* PIO0 PIN13 (coords: 1) is configured as GPIO, PIO0, 13. */
+    IOCON_PinMuxSet(IOCON, IOCON_INDEX_PIO0_13, LED_BLUE);
 
-/* clang-format off */
-/*
- * TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
-BOARD_InitDEBUG_UARTPins:
-- options: {callFromInitBoot: 'true', coreID: core0, enableClock: 'true'}
-- pin_list:
-  - {pin_num: '37', peripheral: USART0, signal: TXD, pin_signal: PIO1_17, mode: pullUp, invert: disabled, hysteresis: enabled, opendrain: disabled, smode: bypass,
-    clkdiv: div0}
-  - {pin_num: '36', peripheral: USART0, signal: RXD, pin_signal: PIO1_16, mode: pullUp, invert: disabled, hysteresis: enabled, opendrain: disabled, smode: bypass,
-    clkdiv: div0}
- * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS ***********
- */
-/* clang-format on */
-
-/* FUNCTION ************************************************************************************************************
- *
- * Function Name : BOARD_InitDEBUG_UARTPins
- * Description   : Configures pin routing and optionally pin electrical features.
- *
- * END ****************************************************************************************************************/
-/* Function assigned for the Cortex-M0P */
-void BOARD_InitDEBUG_UARTPins(void)
-{
-    /* Enables clock for IOCON.: enable */
-    CLOCK_EnableClock(kCLOCK_Iocon);
-    /* Enables clock for switch matrix.: enable */
-    CLOCK_EnableClock(kCLOCK_Swm);
-
-    const uint32_t DEBUG_UART_RX = (/* Selects pull-up function */
-                                    IOCON_PIO_MODE_PULLUP |
-                                    /* Enable hysteresis */
-                                    IOCON_PIO_HYS_EN |
-                                    /* Input not invert */
-                                    IOCON_PIO_INV_DI |
-                                    /* Disables Open-drain function */
-                                    IOCON_PIO_OD_DI |
-                                    /* Bypass input filter */
-                                    IOCON_PIO_SMODE_BYPASS |
-                                    /* IOCONCLKDIV0 */
-                                    IOCON_PIO_CLKDIV0);
-    /* PIO1 PIN16 (coords: 36) is configured as USART0, RXD. */
-    IOCON_PinMuxSet(IOCON, IOCON_INDEX_PIO1_16, DEBUG_UART_RX);
-
-    const uint32_t DEBUG_UART_TX = (/* Selects pull-up function */
-                                    IOCON_PIO_MODE_PULLUP |
-                                    /* Enable hysteresis */
-                                    IOCON_PIO_HYS_EN |
-                                    /* Input not invert */
-                                    IOCON_PIO_INV_DI |
-                                    /* Disables Open-drain function */
-                                    IOCON_PIO_OD_DI |
-                                    /* Bypass input filter */
-                                    IOCON_PIO_SMODE_BYPASS |
-                                    /* IOCONCLKDIV0 */
-                                    IOCON_PIO_CLKDIV0);
-    /* PIO1 PIN17 (coords: 37) is configured as USART0, TXD. */
-    IOCON_PinMuxSet(IOCON, IOCON_INDEX_PIO1_17, DEBUG_UART_TX);
-
-    /* USART0_TXD connect to P1_17 */
-    SWM_SetMovablePinSelect(SWM0, kSWM_USART0_TXD, kSWM_PortPin_P1_17);
-
-    /* USART0_RXD connect to P1_16 */
-    SWM_SetMovablePinSelect(SWM0, kSWM_USART0_RXD, kSWM_PortPin_P1_16);
-
-    /* Disable clock for switch matrix. */
-    CLOCK_DisableClock(kCLOCK_Swm);
+    const uint32_t LED_GRN = (/* Selects pull-up function */
+                              IOCON_PIO_MODE_PULLUP |
+                              /* Enable hysteresis */
+                              IOCON_PIO_HYS_EN |
+                              /* Input not invert */
+                              IOCON_PIO_INV_DI |
+                              /* Disables Open-drain function */
+                              IOCON_PIO_OD_DI |
+                              /* Bypass input filter */
+                              IOCON_PIO_SMODE_BYPASS |
+                              /* IOCONCLKDIV0 */
+                              IOCON_PIO_CLKDIV0);
+    /* PIO0 PIN16 (coords: 10) is configured as GPIO, PIO0, 16. */
+    IOCON_PinMuxSet(IOCON, IOCON_INDEX_PIO0_16, LED_GRN);
 }
 
 /* clang-format off */
 /*
  * TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
 BOARD_InitSWD_DEBUGPins:
-- options: {callFromInitBoot: 'false', coreID: core0, enableClock: 'true'}
+- options: {callFromInitBoot: 'true', coreID: core0, enableClock: 'true'}
 - pin_list:
-  - {pin_num: '12', peripheral: SWD, signal: SWCLK, pin_signal: SWCLK/PIO0_3, mode: pullUp, invert: disabled, hysteresis: enabled, opendrain: disabled, smode: bypass,
+  - {pin_num: '6', peripheral: SWD, signal: SWCLK, pin_signal: SWCLK/PIO0_3, mode: pullUp, invert: disabled, hysteresis: enabled, opendrain: disabled, smode: bypass,
     clkdiv: div0}
-  - {pin_num: '14', peripheral: SWD, signal: SWDIO, pin_signal: SWDIO/PIO0_2, mode: pullUp, invert: disabled, hysteresis: enabled, opendrain: disabled, smode: bypass,
+  - {pin_num: '7', peripheral: SWD, signal: SWDIO, pin_signal: SWDIO/PIO0_2, mode: pullUp, invert: disabled, hysteresis: enabled, opendrain: disabled, smode: bypass,
     clkdiv: div0}
-  - {pin_num: '5', peripheral: SYSCON, signal: RESETN, pin_signal: RESETN/PIO0_5, mode: pullUp, invert: disabled, hysteresis: enabled, opendrain: disabled, smode: bypass,
+  - {pin_num: '3', peripheral: SYSCON, signal: RESETN, pin_signal: RESETN/PIO0_5, mode: pullUp, invert: disabled, hysteresis: enabled, opendrain: disabled, smode: bypass,
     clkdiv: div0}
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS ***********
  */
@@ -326,50 +238,50 @@ void BOARD_InitSWD_DEBUGPins(void)
     /* Enables clock for switch matrix.: enable */
     CLOCK_EnableClock(kCLOCK_Swm);
 
-    const uint32_t DEBUG_SWD_SWDIO = (/* Selects pull-up function */
-                                      IOCON_PIO_MODE_PULLUP |
-                                      /* Enable hysteresis */
-                                      IOCON_PIO_HYS_EN |
-                                      /* Input not invert */
-                                      IOCON_PIO_INV_DI |
-                                      /* Disables Open-drain function */
-                                      IOCON_PIO_OD_DI |
-                                      /* Bypass input filter */
-                                      IOCON_PIO_SMODE_BYPASS |
-                                      /* IOCONCLKDIV0 */
-                                      IOCON_PIO_CLKDIV0);
-    /* PIO0 PIN2 (coords: 14) is configured as SWD, SWDIO. */
-    IOCON_PinMuxSet(IOCON, IOCON_INDEX_PIO0_2, DEBUG_SWD_SWDIO);
+    const uint32_t SWDIO = (/* Selects pull-up function */
+                            IOCON_PIO_MODE_PULLUP |
+                            /* Enable hysteresis */
+                            IOCON_PIO_HYS_EN |
+                            /* Input not invert */
+                            IOCON_PIO_INV_DI |
+                            /* Disables Open-drain function */
+                            IOCON_PIO_OD_DI |
+                            /* Bypass input filter */
+                            IOCON_PIO_SMODE_BYPASS |
+                            /* IOCONCLKDIV0 */
+                            IOCON_PIO_CLKDIV0);
+    /* PIO0 PIN2 (coords: 7) is configured as SWD, SWDIO. */
+    IOCON_PinMuxSet(IOCON, IOCON_INDEX_PIO0_2, SWDIO);
 
-    const uint32_t DEBUG_SWD_SWCLK = (/* Selects pull-up function */
-                                      IOCON_PIO_MODE_PULLUP |
-                                      /* Enable hysteresis */
-                                      IOCON_PIO_HYS_EN |
-                                      /* Input not invert */
-                                      IOCON_PIO_INV_DI |
-                                      /* Disables Open-drain function */
-                                      IOCON_PIO_OD_DI |
-                                      /* Bypass input filter */
-                                      IOCON_PIO_SMODE_BYPASS |
-                                      /* IOCONCLKDIV0 */
-                                      IOCON_PIO_CLKDIV0);
-    /* PIO0 PIN3 (coords: 12) is configured as SWD, SWCLK. */
-    IOCON_PinMuxSet(IOCON, IOCON_INDEX_PIO0_3, DEBUG_SWD_SWCLK);
+    const uint32_t SWCLK = (/* Selects pull-up function */
+                            IOCON_PIO_MODE_PULLUP |
+                            /* Enable hysteresis */
+                            IOCON_PIO_HYS_EN |
+                            /* Input not invert */
+                            IOCON_PIO_INV_DI |
+                            /* Disables Open-drain function */
+                            IOCON_PIO_OD_DI |
+                            /* Bypass input filter */
+                            IOCON_PIO_SMODE_BYPASS |
+                            /* IOCONCLKDIV0 */
+                            IOCON_PIO_CLKDIV0);
+    /* PIO0 PIN3 (coords: 6) is configured as SWD, SWCLK. */
+    IOCON_PinMuxSet(IOCON, IOCON_INDEX_PIO0_3, SWCLK);
 
-    const uint32_t DEBUG_SWD_RESETN = (/* Selects pull-up function */
-                                       IOCON_PIO_MODE_PULLUP |
-                                       /* Enable hysteresis */
-                                       IOCON_PIO_HYS_EN |
-                                       /* Input not invert */
-                                       IOCON_PIO_INV_DI |
-                                       /* Disables Open-drain function */
-                                       IOCON_PIO_OD_DI |
-                                       /* Bypass input filter */
-                                       IOCON_PIO_SMODE_BYPASS |
-                                       /* IOCONCLKDIV0 */
-                                       IOCON_PIO_CLKDIV0);
-    /* PIO0 PIN5 (coords: 5) is configured as SYSCON, RESETN. */
-    IOCON_PinMuxSet(IOCON, IOCON_INDEX_PIO0_5, DEBUG_SWD_RESETN);
+    const uint32_t RESET = (/* Selects pull-up function */
+                            IOCON_PIO_MODE_PULLUP |
+                            /* Enable hysteresis */
+                            IOCON_PIO_HYS_EN |
+                            /* Input not invert */
+                            IOCON_PIO_INV_DI |
+                            /* Disables Open-drain function */
+                            IOCON_PIO_OD_DI |
+                            /* Bypass input filter */
+                            IOCON_PIO_SMODE_BYPASS |
+                            /* IOCONCLKDIV0 */
+                            IOCON_PIO_CLKDIV0);
+    /* PIO0 PIN5 (coords: 3) is configured as SYSCON, RESETN. */
+    IOCON_PinMuxSet(IOCON, IOCON_INDEX_PIO0_5, RESET);
 
     /* SWCLK connect to P0_3 */
     SWM_SetFixedPinSelect(SWM0, kSWM_SWCLK, true);
@@ -388,13 +300,13 @@ void BOARD_InitSWD_DEBUGPins(void)
 /*
  * TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
 BOARD_H2GO_InitBUTTONsPins:
-- options: {callFromInitBoot: 'false', coreID: core0, enableClock: 'true'}
+- options: {callFromInitBoot: 'true', coreID: core0, enableClock: 'true'}
 - pin_list:
-  - {pin_num: '59', peripheral: GPIO, signal: 'PIO1, 21', pin_signal: PIO1_21, direction: INPUT, mode: pullDown, invert: disabled, hysteresis: enabled, opendrain: disabled,
-    smode: bypass, clkdiv: div0}
-  - {pin_num: '59', peripheral: PINT, signal: 'PINT, 0', pin_signal: PIO1_21, identifier: ''}
-  - {pin_num: '32', peripheral: GPIO, signal: 'PIO0, 1', pin_signal: PIO0_1/ACMP_I2/CLKIN, direction: INPUT, mode: pullDown, smode: threeClockCycle, clkdiv: div0}
-  - {pin_num: '32', peripheral: PINT, signal: 'PINT, 1', pin_signal: PIO0_1/ACMP_I2/CLKIN, identifier: '', smode: threeClockCycle, clkdiv: div0}
+  - {pin_num: '32', peripheral: GPIO, signal: 'PIO0, 17', pin_signal: PIO0_17/ADC_9/DACOUT_0, direction: INPUT, mode: pullDown, invert: disabled, hysteresis: enabled,
+    opendrain: disabled, smode: bypass, clkdiv: div0}
+  - {pin_num: '32', peripheral: PINT, signal: 'PINT, 0', pin_signal: PIO0_17/ADC_9/DACOUT_0, identifier: ''}
+  - {pin_num: '26', peripheral: GPIO, signal: 'PIO0, 23', pin_signal: PIO0_23/ADC_3/ACMP_I4, direction: INPUT, mode: pullDown, smode: threeClockCycle, clkdiv: div0}
+  - {pin_num: '26', peripheral: PINT, signal: 'PINT, 1', pin_signal: PIO0_23/ADC_3/ACMP_I4, identifier: '', mode: pullDown, smode: threeClockCycle, clkdiv: div0}
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS ***********
  */
 /* clang-format on */
@@ -412,53 +324,59 @@ void BOARD_H2GO_InitBUTTONsPins(void)
     CLOCK_EnableClock(kCLOCK_Iocon);
     /* Enables the clock for the GPIO0 module */
     CLOCK_EnableClock(kCLOCK_Gpio0);
-    /* Enables the clock for the GPIO1 module */
-    CLOCK_EnableClock(kCLOCK_Gpio1);
 
-    gpio_pin_config_t H2GOSW2_config = {
+    gpio_pin_config_t KEY1_config = {
         .pinDirection = kGPIO_DigitalInput,
         .outputLogic = 0U,
     };
-    /* Initialize GPIO functionality on pin PIO0_1 (pin 32)  */
-    GPIO_PinInit(BOARD_H2GO_INITBUTTONSPINS_H2GOSW2_GPIO, BOARD_H2GO_INITBUTTONSPINS_H2GOSW2_PORT, BOARD_H2GO_INITBUTTONSPINS_H2GOSW2_PIN, &H2GOSW2_config);
+    /* Initialize GPIO functionality on pin PIO0_17 (pin 32)  */
+    GPIO_PinInit(BOARD_H2GO_INITBUTTONSPINS_KEY1_GPIO, BOARD_H2GO_INITBUTTONSPINS_KEY1_PORT, BOARD_H2GO_INITBUTTONSPINS_KEY1_PIN, &KEY1_config);
 
-    gpio_pin_config_t H2GOSW1_config = {
+    gpio_pin_config_t KEY2_config = {
         .pinDirection = kGPIO_DigitalInput,
         .outputLogic = 0U,
     };
-    /* Initialize GPIO functionality on pin PIO1_21 (pin 59)  */
-    GPIO_PinInit(BOARD_H2GO_INITBUTTONSPINS_H2GOSW1_GPIO, BOARD_H2GO_INITBUTTONSPINS_H2GOSW1_PORT, BOARD_H2GO_INITBUTTONSPINS_H2GOSW1_PIN, &H2GOSW1_config);
+    /* Initialize GPIO functionality on pin PIO0_23 (pin 26)  */
+    GPIO_PinInit(BOARD_H2GO_INITBUTTONSPINS_KEY2_GPIO, BOARD_H2GO_INITBUTTONSPINS_KEY2_PORT, BOARD_H2GO_INITBUTTONSPINS_KEY2_PIN, &KEY2_config);
 
-    IOCON->PIO[11] = ((IOCON->PIO[11] &
+    IOCON->PIO[0] =
+        ((IOCON->PIO[0] &
+          /* Mask bits to zero which are setting */
+          (~(IOCON_PIO_MODE_MASK | IOCON_PIO_HYS_MASK | IOCON_PIO_INV_MASK | IOCON_PIO_OD_MASK | IOCON_PIO_S_MODE_MASK | IOCON_PIO_CLK_DIV_MASK)))
+
+         /* Selects function mode (on-chip pull-up/pull-down resistor control).: Pull-down. Pull-down resistor enabled. */
+         | IOCON_PIO_MODE(PIO0_17_MODE_PULL_DOWN)
+
+         /* Hysteresis.: Enable */
+         | IOCON_PIO_HYS(PIO0_17_HYS_ENABLE)
+
+         /* Invert input: Input not inverted (HIGH on pin reads as 1; LOW on pin reads as 0). */
+         | IOCON_PIO_INV(PIO0_17_INV_NOT_INVERTED)
+
+         /* Open-drain mode.: Disable. */
+         | IOCON_PIO_OD(PIO0_17_OD_DISABLE)
+
+         /* Digital filter sample mode.: Bypass input filter. */
+         | IOCON_PIO_S_MODE(PIO0_17_S_MODE_0b00)
+
+         /* Select peripheral clock divider for input filter sampling clock. Value 0x7 is reserved.: IOCONCLKDIV0 */
+         | IOCON_PIO_CLK_DIV(PIO0_17_CLK_DIV_0b000));
+
+    IOCON->PIO[25] = ((IOCON->PIO[25] &
                        /* Mask bits to zero which are setting */
                        (~(IOCON_PIO_MODE_MASK | IOCON_PIO_S_MODE_MASK | IOCON_PIO_CLK_DIV_MASK)))
 
                       /* Selects function mode (on-chip pull-up/pull-down resistor control).: Pull-down. Pull-down
                        * resistor enabled. */
-                      | IOCON_PIO_MODE(PIO0_1_MODE_PULL_DOWN)
+                      | IOCON_PIO_MODE(PIO0_23_MODE_PULL_DOWN)
 
                       /* Digital filter sample mode.: 3 clock cycles. Input pulses shorter than three filter clocks are
                        * rejected. */
-                      | IOCON_PIO_S_MODE(PIO0_1_S_MODE_0b11)
+                      | IOCON_PIO_S_MODE(PIO0_23_S_MODE_0b11)
 
                       /* Select peripheral clock divider for input filter sampling clock. Value 0x7 is reserved.:
                        * IOCONCLKDIV0 */
-                      | IOCON_PIO_CLK_DIV(PIO0_1_CLK_DIV_0b000));
-
-    const uint32_t H2GOSW1 = (/* Selects pull-down function */
-                              IOCON_PIO_MODE_PULLDOWN |
-                              /* Enable hysteresis */
-                              IOCON_PIO_HYS_EN |
-                              /* Input not invert */
-                              IOCON_PIO_INV_DI |
-                              /* Disables Open-drain function */
-                              IOCON_PIO_OD_DI |
-                              /* Bypass input filter */
-                              IOCON_PIO_SMODE_BYPASS |
-                              /* IOCONCLKDIV0 */
-                              IOCON_PIO_CLKDIV0);
-    /* PIO1 PIN21 (coords: 59) is configured as GPIO, PIO1, 21. */
-    IOCON_PinMuxSet(IOCON, IOCON_INDEX_PIO1_21, H2GOSW1);
+                      | IOCON_PIO_CLK_DIV(PIO0_23_CLK_DIV_0b000));
 
     SYSCON->PINTSEL[0] = ((SYSCON->PINTSEL[0] &
                            /* Mask bits to zero which are setting */
@@ -466,8 +384,8 @@ void BOARD_H2GO_InitBUTTONsPins(void)
 
                           /* Pin number select for pin interrupt or pattern match engine input. (PIO0_0 to
                            * PIO0_31correspond to numbers 0 to 31 and PIO1_0 to PIO1_31 correspond to numbers 32 to
-                           * 63).: 0x35u */
-                          | SYSCON_PINTSEL_INTPIN(0x35u));
+                           * 63).: 0x11u */
+                          | SYSCON_PINTSEL_INTPIN(0x11u));
 
     SYSCON->PINTSEL[1] = ((SYSCON->PINTSEL[1] &
                            /* Mask bits to zero which are setting */
@@ -475,8 +393,8 @@ void BOARD_H2GO_InitBUTTONsPins(void)
 
                           /* Pin number select for pin interrupt or pattern match engine input. (PIO0_0 to
                            * PIO0_31correspond to numbers 0 to 31 and PIO1_0 to PIO1_31 correspond to numbers 32 to
-                           * 63).: 0x01u */
-                          | SYSCON_PINTSEL_INTPIN(0x01u));
+                           * 63).: 0x17u */
+                          | SYSCON_PINTSEL_INTPIN(0x17u));
 
     /* Disable clock for switch matrix. */
     CLOCK_DisableClock(kCLOCK_Swm);
@@ -485,50 +403,50 @@ void BOARD_H2GO_InitBUTTONsPins(void)
 /* clang-format off */
 /*
  * TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
-BOARD_H2GO_InitI2CPINS:
+BOARD_H2GO_InitI2C:
 - options: {callFromInitBoot: 'true', coreID: core0, enableClock: 'true'}
 - pin_list:
-  - {pin_num: '17', peripheral: I2C0, signal: SCL, pin_signal: PIO0_10/I2C0_SCL, invert: disabled, smode: bypass, clkdiv: div0, i2cmode: fastMode}
-  - {pin_num: '16', peripheral: I2C0, signal: SDA, pin_signal: PIO0_11/I2C0_SDA, invert: disabled, smode: bypass, clkdiv: div0, i2cmode: fastMode}
+  - {pin_num: '9', peripheral: I2C0, signal: SCL, pin_signal: PIO0_10/I2C0_SCL, invert: disabled, smode: bypass, clkdiv: div0, i2cmode: fastMode}
+  - {pin_num: '8', peripheral: I2C0, signal: SDA, pin_signal: PIO0_11/I2C0_SDA, invert: disabled, smode: bypass, clkdiv: div0, i2cmode: fastMode}
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS ***********
  */
 /* clang-format on */
 
 /* FUNCTION ************************************************************************************************************
  *
- * Function Name : BOARD_H2GO_InitI2CPINS
+ * Function Name : BOARD_H2GO_InitI2C
  * Description   : Configures pin routing and optionally pin electrical features.
  *
  * END ****************************************************************************************************************/
 /* Function assigned for the Cortex-M0P */
-void BOARD_H2GO_InitI2CPINS(void)
+void BOARD_H2GO_InitI2C(void)
 {
     /* Enables clock for IOCON.: enable */
     CLOCK_EnableClock(kCLOCK_Iocon);
     /* Enables clock for switch matrix.: enable */
     CLOCK_EnableClock(kCLOCK_Swm);
 
-    const uint32_t I2C_SCL = (/* Input not invert */
-                              IOCON_PIO_INV_DI |
-                              /* Standard/Fast mode */
-                              IOCON_PIO_I2CMODE_FAST |
-                              /* Bypass input filter */
-                              IOCON_PIO_SMODE_BYPASS |
-                              /* IOCONCLKDIV0 */
-                              IOCON_PIO_CLKDIV0);
-    /* PIO0 PIN10 (coords: 17) is configured as I2C0, SCL. */
-    IOCON_PinMuxSet(IOCON, IOCON_INDEX_PIO0_10, I2C_SCL);
+    const uint32_t I2C0_SCL = (/* Input not invert */
+                               IOCON_PIO_INV_DI |
+                               /* Standard/Fast mode */
+                               IOCON_PIO_I2CMODE_FAST |
+                               /* Bypass input filter */
+                               IOCON_PIO_SMODE_BYPASS |
+                               /* IOCONCLKDIV0 */
+                               IOCON_PIO_CLKDIV0);
+    /* PIO0 PIN10 (coords: 9) is configured as I2C0, SCL. */
+    IOCON_PinMuxSet(IOCON, IOCON_INDEX_PIO0_10, I2C0_SCL);
 
-    const uint32_t I2C_SDA = (/* Input not invert */
-                              IOCON_PIO_INV_DI |
-                              /* Standard/Fast mode */
-                              IOCON_PIO_I2CMODE_FAST |
-                              /* Bypass input filter */
-                              IOCON_PIO_SMODE_BYPASS |
-                              /* IOCONCLKDIV0 */
-                              IOCON_PIO_CLKDIV0);
-    /* PIO0 PIN11 (coords: 16) is configured as I2C0, SDA. */
-    IOCON_PinMuxSet(IOCON, IOCON_INDEX_PIO0_11, I2C_SDA);
+    const uint32_t I2C0_SDA = (/* Input not invert */
+                               IOCON_PIO_INV_DI |
+                               /* Standard/Fast mode */
+                               IOCON_PIO_I2CMODE_FAST |
+                               /* Bypass input filter */
+                               IOCON_PIO_SMODE_BYPASS |
+                               /* IOCONCLKDIV0 */
+                               IOCON_PIO_CLKDIV0);
+    /* PIO0 PIN11 (coords: 8) is configured as I2C0, SDA. */
+    IOCON_PinMuxSet(IOCON, IOCON_INDEX_PIO0_11, I2C0_SDA);
 
     /* I2C0_SDA connect to P0_11 */
     SWM_SetFixedPinSelect(SWM0, kSWM_I2C0_SDA, true);
@@ -543,60 +461,58 @@ void BOARD_H2GO_InitI2CPINS(void)
 /* clang-format off */
 /*
  * TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
-BOARD_H2GO_InitSPI_OLED_PINS:
+BOARD_H2GO_InitSPI_OLED:
 - options: {callFromInitBoot: 'true', coreID: core0, enableClock: 'true'}
 - pin_list:
-  - {pin_num: '46', peripheral: SPI1, signal: SCK, pin_signal: PIO0_6/ADC_1/ACMPVREF, direction: OUTPUT}
-  - {pin_num: '45', peripheral: SPI1, signal: MISO, pin_signal: PIO0_7/ADC_0, direction: INPUT}
-  - {pin_num: '44', peripheral: SPI1, signal: MOSI, pin_signal: PIO1_19, direction: OUTPUT}
-  - {pin_num: '43', peripheral: SPI1, signal: SSEL0, pin_signal: PIO1_18, direction: OUTPUT}
-  - {pin_num: '22', peripheral: GPIO, signal: 'PIO1, 14', pin_signal: PIO1_14, direction: OUTPUT, gpio_init_state: 'true'}
-  - {pin_num: '10', peripheral: GPIO, signal: 'PIO0, 28', pin_signal: PIO0_28/WKTCLKIN, direction: OUTPUT}
+  - {pin_num: '13', peripheral: SPI0, signal: SCK, pin_signal: PIO0_25, direction: OUTPUT}
+  - {pin_num: '28', peripheral: SPI0, signal: MISO, pin_signal: PIO0_21/ADC_5, direction: INPUT}
+  - {pin_num: '12', peripheral: SPI0, signal: MOSI, pin_signal: PIO0_26, direction: OUTPUT}
+  - {pin_num: '16', peripheral: SPI0, signal: SSEL0, pin_signal: PIO0_1/ACMP_I2/CLKIN, direction: OUTPUT}
+  - {pin_num: '15', peripheral: GPIO, signal: 'PIO0, 15', pin_signal: PIO0_15, direction: OUTPUT, gpio_init_state: 'true'}
+  - {pin_num: '14', peripheral: GPIO, signal: 'PIO0, 24', pin_signal: PIO0_24, direction: OUTPUT}
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS ***********
  */
 /* clang-format on */
 
 /* FUNCTION ************************************************************************************************************
  *
- * Function Name : BOARD_H2GO_InitSPI_OLED_PINS
+ * Function Name : BOARD_H2GO_InitSPI_OLED
  * Description   : Configures pin routing and optionally pin electrical features.
  *
  * END ****************************************************************************************************************/
 /* Function assigned for the Cortex-M0P */
-void BOARD_H2GO_InitSPI_OLED_PINS(void)
+void BOARD_H2GO_InitSPI_OLED(void)
 {
     /* Enables clock for switch matrix.: enable */
     CLOCK_EnableClock(kCLOCK_Swm);
     /* Enables the clock for the GPIO0 module */
     CLOCK_EnableClock(kCLOCK_Gpio0);
-    /* Enables the clock for the GPIO1 module */
-    CLOCK_EnableClock(kCLOCK_Gpio1);
-
-    gpio_pin_config_t OLED_CD_config = {
-        .pinDirection = kGPIO_DigitalOutput,
-        .outputLogic = 0U,
-    };
-    /* Initialize GPIO functionality on pin PIO0_28 (pin 10)  */
-    GPIO_PinInit(BOARD_H2GO_INITSPI_OLED_PINS_OLED_CD_GPIO, BOARD_H2GO_INITSPI_OLED_PINS_OLED_CD_PORT, BOARD_H2GO_INITSPI_OLED_PINS_OLED_CD_PIN, &OLED_CD_config);
 
     gpio_pin_config_t OLED_RST_config = {
         .pinDirection = kGPIO_DigitalOutput,
         .outputLogic = 1U,
     };
-    /* Initialize GPIO functionality on pin PIO1_14 (pin 22)  */
-    GPIO_PinInit(BOARD_H2GO_INITSPI_OLED_PINS_OLED_RST_GPIO, BOARD_H2GO_INITSPI_OLED_PINS_OLED_RST_PORT, BOARD_H2GO_INITSPI_OLED_PINS_OLED_RST_PIN, &OLED_RST_config);
+    /* Initialize GPIO functionality on pin PIO0_15 (pin 15)  */
+    GPIO_PinInit(BOARD_H2GO_INITSPI_OLED_OLED_RST_GPIO, BOARD_H2GO_INITSPI_OLED_OLED_RST_PORT, BOARD_H2GO_INITSPI_OLED_OLED_RST_PIN, &OLED_RST_config);
 
-    /* SPI1_SCK connect to P0_6 */
-    SWM_SetMovablePinSelect(SWM0, kSWM_SPI1_SCK, kSWM_PortPin_P0_6);
+    gpio_pin_config_t OLED_DC_config = {
+        .pinDirection = kGPIO_DigitalOutput,
+        .outputLogic = 0U,
+    };
+    /* Initialize GPIO functionality on pin PIO0_24 (pin 14)  */
+    GPIO_PinInit(BOARD_H2GO_INITSPI_OLED_OLED_DC_GPIO, BOARD_H2GO_INITSPI_OLED_OLED_DC_PORT, BOARD_H2GO_INITSPI_OLED_OLED_DC_PIN, &OLED_DC_config);
 
-    /* SPI1_MOSI connect to P1_19 */
-    SWM_SetMovablePinSelect(SWM0, kSWM_SPI1_MOSI, kSWM_PortPin_P1_19);
+    /* SPI0_SCK connect to P0_25 */
+    SWM_SetMovablePinSelect(SWM0, kSWM_SPI0_SCK, kSWM_PortPin_P0_25);
 
-    /* SPI1_MISO connect to P0_7 */
-    SWM_SetMovablePinSelect(SWM0, kSWM_SPI1_MISO, kSWM_PortPin_P0_7);
+    /* SPI0_MOSI connect to P0_26 */
+    SWM_SetMovablePinSelect(SWM0, kSWM_SPI0_MOSI, kSWM_PortPin_P0_26);
 
-    /* SPI1_SSEL0 connect to P1_18 */
-    SWM_SetMovablePinSelect(SWM0, kSWM_SPI1_SSEL0, kSWM_PortPin_P1_18);
+    /* SPI0_MISO connect to P0_21 */
+    SWM_SetMovablePinSelect(SWM0, kSWM_SPI0_MISO, kSWM_PortPin_P0_21);
+
+    /* SPI0_SSEL0 connect to P0_1 */
+    SWM_SetMovablePinSelect(SWM0, kSWM_SPI0_SSEL0, kSWM_PortPin_P0_1);
 
     /* Disable clock for switch matrix. */
     CLOCK_DisableClock(kCLOCK_Swm);
@@ -605,23 +521,23 @@ void BOARD_H2GO_InitSPI_OLED_PINS(void)
 /* clang-format off */
 /*
  * TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
-BOARD_H2GO_InitRPM_PINS:
-- options: {callFromInitBoot: 'false', coreID: core0, enableClock: 'true'}
+BOARD_H2GO_InitRPM:
+- options: {callFromInitBoot: 'true', coreID: core0, enableClock: 'true'}
 - pin_list:
   - {peripheral: SCT0, signal: 'INPUTMUX, 0', pin_signal: SCT_PIN0}
-  - {pin_num: '19', peripheral: SCT0, signal: 'IN, 0', pin_signal: PIO0_16, mode: inactive, hysteresis: enabled, smode: bypass}
+  - {pin_num: '5', peripheral: SCT0, signal: 'IN, 0', pin_signal: PIO0_28/WKTCLKIN, mode: inactive, hysteresis: enabled, smode: bypass}
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS ***********
  */
 /* clang-format on */
 
 /* FUNCTION ************************************************************************************************************
  *
- * Function Name : BOARD_H2GO_InitRPM_PINS
+ * Function Name : BOARD_H2GO_InitRPM
  * Description   : Configures pin routing and optionally pin electrical features.
  *
  * END ****************************************************************************************************************/
 /* Function assigned for the Cortex-M0P */
-void BOARD_H2GO_InitRPM_PINS(void)
+void BOARD_H2GO_InitRPM(void)
 {
     /* Enables clock for IOCON.: enable */
     CLOCK_EnableClock(kCLOCK_Iocon);
@@ -630,22 +546,22 @@ void BOARD_H2GO_InitRPM_PINS(void)
     /* SCT_PIN0. Assign to pin using the switch matrix 0 */
     INPUTMUX_AttachSignal(INPUTMUX, 0U, kINPUTMUX_SctPin0ToSct0);
 
-    IOCON->PIO[9] = ((IOCON->PIO[9] &
-                      /* Mask bits to zero which are setting */
-                      (~(IOCON_PIO_MODE_MASK | IOCON_PIO_HYS_MASK | IOCON_PIO_S_MODE_MASK)))
+    IOCON->PIO[20] = ((IOCON->PIO[20] &
+                       /* Mask bits to zero which are setting */
+                       (~(IOCON_PIO_MODE_MASK | IOCON_PIO_HYS_MASK | IOCON_PIO_S_MODE_MASK)))
 
-                     /* Selects function mode (on-chip pull-up/pull-down resistor control).: Inactive. Inactive (no
-                      * pull-down/pull-up resistor enabled). */
-                     | IOCON_PIO_MODE(PIO0_16_MODE_INACTIVE)
+                      /* Selects function mode (on-chip pull-up/pull-down resistor control).: Inactive. Inactive (no
+                       * pull-down/pull-up resistor enabled). */
+                      | IOCON_PIO_MODE(PIO0_28_MODE_INACTIVE)
 
-                     /* Hysteresis.: Enable */
-                     | IOCON_PIO_HYS(PIO0_16_HYS_ENABLE)
+                      /* Hysteresis.: Enable */
+                      | IOCON_PIO_HYS(PIO0_28_HYS_ENABLE)
 
-                     /* Digital filter sample mode.: Bypass input filter. */
-                     | IOCON_PIO_S_MODE(PIO0_16_S_MODE_0b00));
+                      /* Digital filter sample mode.: Bypass input filter. */
+                      | IOCON_PIO_S_MODE(PIO0_28_S_MODE_0b00));
 
-    /* SCT_PIN0 connect to P0_16 */
-    SWM_SetMovablePinSelect(SWM0, kSWM_SCT_PIN0, kSWM_PortPin_P0_16);
+    /* SCT_PIN0 connect to P0_28 */
+    SWM_SetMovablePinSelect(SWM0, kSWM_SCT_PIN0, kSWM_PortPin_P0_28);
 
     /* Disable clock for switch matrix. */
     CLOCK_DisableClock(kCLOCK_Swm);
@@ -654,43 +570,84 @@ void BOARD_H2GO_InitRPM_PINS(void)
 /* clang-format off */
 /*
  * TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
-BOARD_H2GO_InitBATT_ALM_PINS:
+BOARD_H2GO_InitPWR_MGN:
 - options: {callFromInitBoot: 'true', coreID: core0, enableClock: 'true'}
 - pin_list:
-  - {pin_num: '56', peripheral: PINT, signal: 'PINT, 2', pin_signal: PIO1_20, mode: inactive}
-  - {pin_num: '56', peripheral: GPIO, signal: 'PIO1, 20', pin_signal: PIO1_20, identifier: BATT_ALM, direction: INPUT}
+  - {pin_num: '11', peripheral: GPIO, signal: 'PIO0, 27', pin_signal: PIO0_27, direction: INPUT}
+  - {pin_num: '11', peripheral: PINT, signal: 'PINT, 2', pin_signal: PIO0_27, identifier: '', mode: inactive}
+  - {pin_num: '25', peripheral: GPIO, signal: 'PIO0, 14', pin_signal: PIO0_14/ACMP_I3/ADC_2, direction: INPUT}
+  - {pin_num: '24', peripheral: GPIO, signal: 'PIO0, 0', pin_signal: PIO0_0/ACMP_I1, direction: INPUT, mode: inactive}
+  - {pin_num: '24', peripheral: PINT, signal: 'PINT, 3', pin_signal: PIO0_0/ACMP_I1, identifier: ''}
+  - {pin_num: '31', peripheral: GPIO, signal: 'PIO0, 18', pin_signal: PIO0_18/ADC_8, direction: OUTPUT, gpio_init_state: no_init, mode: inactive}
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS ***********
  */
 /* clang-format on */
 
 /* FUNCTION ************************************************************************************************************
  *
- * Function Name : BOARD_H2GO_InitBATT_ALM_PINS
+ * Function Name : BOARD_H2GO_InitPWR_MGN
  * Description   : Configures pin routing and optionally pin electrical features.
  *
  * END ****************************************************************************************************************/
 /* Function assigned for the Cortex-M0P */
-void BOARD_H2GO_InitBATT_ALM_PINS(void)
+void BOARD_H2GO_InitPWR_MGN(void)
 {
     /* Enables clock for IOCON.: enable */
     CLOCK_EnableClock(kCLOCK_Iocon);
-    /* Enables the clock for the GPIO1 module */
-    CLOCK_EnableClock(kCLOCK_Gpio1);
+    /* Enables the clock for the GPIO0 module */
+    CLOCK_EnableClock(kCLOCK_Gpio0);
 
-    gpio_pin_config_t BATT_ALM_config = {
+    gpio_pin_config_t VBUS_DET_config = {
         .pinDirection = kGPIO_DigitalInput,
         .outputLogic = 0U,
     };
-    /* Initialize GPIO functionality on pin PIO1_20 (pin 56)  */
-    GPIO_PinInit(BOARD_H2GO_INITBATT_ALM_PINS_BATT_ALM_GPIO, BOARD_H2GO_INITBATT_ALM_PINS_BATT_ALM_PORT, BOARD_H2GO_INITBATT_ALM_PINS_BATT_ALM_PIN, &BATT_ALM_config);
+    /* Initialize GPIO functionality on pin PIO0_0 (pin 24)  */
+    GPIO_PinInit(BOARD_H2GO_INITPWR_MGN_VBUS_DET_GPIO, BOARD_H2GO_INITPWR_MGN_VBUS_DET_PORT, BOARD_H2GO_INITPWR_MGN_VBUS_DET_PIN, &VBUS_DET_config);
 
-    IOCON->PIO[52] = ((IOCON->PIO[52] &
+    gpio_pin_config_t CHRG_STAT_config = {
+        .pinDirection = kGPIO_DigitalInput,
+        .outputLogic = 0U,
+    };
+    /* Initialize GPIO functionality on pin PIO0_14 (pin 25)  */
+    GPIO_PinInit(BOARD_H2GO_INITPWR_MGN_CHRG_STAT_GPIO, BOARD_H2GO_INITPWR_MGN_CHRG_STAT_PORT, BOARD_H2GO_INITPWR_MGN_CHRG_STAT_PIN, &CHRG_STAT_config);
+
+    gpio_pin_config_t MCU_HOLD_PWR_config = {
+        .pinDirection = kGPIO_DigitalOutput,
+        .outputLogic = 0U,
+    };
+    /* Initialize GPIO functionality on pin PIO0_18 (pin 31)  */
+    GPIO_PinInit(BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_GPIO, BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_PORT, BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_PIN, &MCU_HOLD_PWR_config);
+
+    gpio_pin_config_t STC3115_ALM_config = {
+        .pinDirection = kGPIO_DigitalInput,
+        .outputLogic = 0U,
+    };
+    /* Initialize GPIO functionality on pin PIO0_27 (pin 11)  */
+    GPIO_PinInit(BOARD_H2GO_INITPWR_MGN_STC3115_ALM_GPIO, BOARD_H2GO_INITPWR_MGN_STC3115_ALM_PORT, BOARD_H2GO_INITPWR_MGN_STC3115_ALM_PIN, &STC3115_ALM_config);
+
+    IOCON->PIO[17] = ((IOCON->PIO[17] &
                        /* Mask bits to zero which are setting */
                        (~(IOCON_PIO_MODE_MASK)))
 
                       /* Selects function mode (on-chip pull-up/pull-down resistor control).: Inactive. Inactive (no
                        * pull-down/pull-up resistor enabled). */
-                      | IOCON_PIO_MODE(PIO1_20_MODE_INACTIVE));
+                      | IOCON_PIO_MODE(PIO0_0_MODE_INACTIVE));
+
+    IOCON->PIO[30] = ((IOCON->PIO[30] &
+                       /* Mask bits to zero which are setting */
+                       (~(IOCON_PIO_MODE_MASK)))
+
+                      /* Selects function mode (on-chip pull-up/pull-down resistor control).: Inactive. Inactive (no
+                       * pull-down/pull-up resistor enabled). */
+                      | IOCON_PIO_MODE(PIO0_18_MODE_INACTIVE));
+
+    IOCON->PIO[21] = ((IOCON->PIO[21] &
+                       /* Mask bits to zero which are setting */
+                       (~(IOCON_PIO_MODE_MASK)))
+
+                      /* Selects function mode (on-chip pull-up/pull-down resistor control).: Inactive. Inactive (no
+                       * pull-down/pull-up resistor enabled). */
+                      | IOCON_PIO_MODE(PIO0_27_MODE_INACTIVE));
 
     SYSCON->PINTSEL[2] = ((SYSCON->PINTSEL[2] &
                            /* Mask bits to zero which are setting */
@@ -698,8 +655,17 @@ void BOARD_H2GO_InitBATT_ALM_PINS(void)
 
                           /* Pin number select for pin interrupt or pattern match engine input. (PIO0_0 to
                            * PIO0_31correspond to numbers 0 to 31 and PIO1_0 to PIO1_31 correspond to numbers 32 to
-                           * 63).: 0x34u */
-                          | SYSCON_PINTSEL_INTPIN(0x34u));
+                           * 63).: 0x1Bu */
+                          | SYSCON_PINTSEL_INTPIN(0x1Bu));
+
+    SYSCON->PINTSEL[3] = ((SYSCON->PINTSEL[3] &
+                           /* Mask bits to zero which are setting */
+                           (~(SYSCON_PINTSEL_INTPIN_MASK)))
+
+                          /* Pin number select for pin interrupt or pattern match engine input. (PIO0_0 to
+                           * PIO0_31correspond to numbers 0 to 31 and PIO1_0 to PIO1_31 correspond to numbers 32 to
+                           * 63).: 0x00u */
+                          | SYSCON_PINTSEL_INTPIN(0x00u));
 
     /* Disable clock for switch matrix. */
     CLOCK_DisableClock(kCLOCK_Swm);
@@ -711,13 +677,13 @@ void BOARD_H2GO_InitBATT_ALM_PINS(void)
 BOARD_H2GO_InitWAKE_UP:
 - options: {callFromInitBoot: 'true', coreID: core0, enableClock: 'true'}
 - pin_list:
-  - {pin_num: '6', peripheral: GPIO, signal: 'PIO0, 4', pin_signal: PIO0_4/ADC_11, identifier: H2GOWAKEUP, direction: INPUT}
-  - {pin_num: '6', peripheral: PINT, signal: 'PINT, 3', pin_signal: PIO0_4/ADC_11}
-  - {pin_num: '49', peripheral: SPI0, signal: MISO, pin_signal: PIO0_14/ACMP_I3/ADC_2, direction: INPUT}
-  - {pin_num: '51', peripheral: SPI0, signal: MOSI, pin_signal: PIO0_23/ADC_3/ACMP_I4, direction: OUTPUT}
-  - {pin_num: '60', peripheral: SPI0, signal: SCK, pin_signal: PIO0_19/ADC_7, direction: OUTPUT}
-  - {pin_num: '61', peripheral: SPI0, signal: SSEL0, pin_signal: PIO0_18/ADC_8, direction: OUTPUT}
-  - {pin_num: '63', peripheral: SPI0, signal: SSEL1, pin_signal: PIO0_17/ADC_9/DACOUT_0, direction: OUTPUT}
+  - {pin_num: '4', peripheral: GPIO, signal: 'PIO0, 4', pin_signal: PIO0_4/ADC_11, direction: INPUT}
+  - {pin_num: '4', peripheral: PINT, signal: 'PINT, 4', pin_signal: PIO0_4/ADC_11, identifier: ''}
+  - {pin_num: '27', peripheral: SPI0, signal: SSEL1, pin_signal: PIO0_22/ADC_4, direction: OUTPUT}
+  - {pin_num: '29', peripheral: GPIO, signal: 'PIO0, 20', pin_signal: PIO0_20/ADC_6, direction: INPUT}
+  - {pin_num: '29', peripheral: PINT, signal: 'PINT, 5', pin_signal: PIO0_20/ADC_6, identifier: ''}
+  - {pin_num: '30', peripheral: GPIO, signal: 'PIO0, 19', pin_signal: PIO0_19/ADC_7, direction: INPUT}
+  - {pin_num: '30', peripheral: PINT, signal: 'PINT, 6', pin_signal: PIO0_19/ADC_7, identifier: ''}
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS ***********
  */
 /* clang-format on */
@@ -736,29 +702,31 @@ void BOARD_H2GO_InitWAKE_UP(void)
     /* Enables the clock for the GPIO0 module */
     CLOCK_EnableClock(kCLOCK_Gpio0);
 
-    gpio_pin_config_t H2GOWAKEUP_config = {
+    gpio_pin_config_t H2GO_WAKEUP_PIN_config = {
         .pinDirection = kGPIO_DigitalInput,
         .outputLogic = 0U,
     };
-    /* Initialize GPIO functionality on pin PIO0_4 (pin 6)  */
-    GPIO_PinInit(BOARD_H2GO_INITWAKE_UP_H2GOWAKEUP_GPIO, BOARD_H2GO_INITWAKE_UP_H2GOWAKEUP_PORT, BOARD_H2GO_INITWAKE_UP_H2GOWAKEUP_PIN, &H2GOWAKEUP_config);
+    /* Initialize GPIO functionality on pin PIO0_4 (pin 4)  */
+    GPIO_PinInit(BOARD_H2GO_INITWAKE_UP_H2GO_WAKEUP_PIN_GPIO, BOARD_H2GO_INITWAKE_UP_H2GO_WAKEUP_PIN_PORT, BOARD_H2GO_INITWAKE_UP_H2GO_WAKEUP_PIN_PIN, &H2GO_WAKEUP_PIN_config);
 
-    /* SPI0_SCK connect to P0_19 */
-    SWM_SetMovablePinSelect(SWM0, kSWM_SPI0_SCK, kSWM_PortPin_P0_19);
+    gpio_pin_config_t ACCEL_INT2_config = {
+        .pinDirection = kGPIO_DigitalInput,
+        .outputLogic = 0U,
+    };
+    /* Initialize GPIO functionality on pin PIO0_19 (pin 30)  */
+    GPIO_PinInit(BOARD_H2GO_INITWAKE_UP_ACCEL_INT2_GPIO, BOARD_H2GO_INITWAKE_UP_ACCEL_INT2_PORT, BOARD_H2GO_INITWAKE_UP_ACCEL_INT2_PIN, &ACCEL_INT2_config);
 
-    /* SPI0_MOSI connect to P0_23 */
-    SWM_SetMovablePinSelect(SWM0, kSWM_SPI0_MOSI, kSWM_PortPin_P0_23);
+    gpio_pin_config_t ACCEL_INT1_config = {
+        .pinDirection = kGPIO_DigitalInput,
+        .outputLogic = 0U,
+    };
+    /* Initialize GPIO functionality on pin PIO0_20 (pin 29)  */
+    GPIO_PinInit(BOARD_H2GO_INITWAKE_UP_ACCEL_INT1_GPIO, BOARD_H2GO_INITWAKE_UP_ACCEL_INT1_PORT, BOARD_H2GO_INITWAKE_UP_ACCEL_INT1_PIN, &ACCEL_INT1_config);
 
-    /* SPI0_MISO connect to P0_14 */
-    SWM_SetMovablePinSelect(SWM0, kSWM_SPI0_MISO, kSWM_PortPin_P0_14);
+    /* SPI0_SSEL1 connect to P0_22 */
+    SWM_SetMovablePinSelect(SWM0, kSWM_SPI0_SSEL1, kSWM_PortPin_P0_22);
 
-    /* SPI0_SSEL0 connect to P0_18 */
-    SWM_SetMovablePinSelect(SWM0, kSWM_SPI0_SSEL0, kSWM_PortPin_P0_18);
-
-    /* SPI0_SSEL1 connect to P0_17 */
-    SWM_SetMovablePinSelect(SWM0, kSWM_SPI0_SSEL1, kSWM_PortPin_P0_17);
-
-    SYSCON->PINTSEL[3] = ((SYSCON->PINTSEL[3] &
+    SYSCON->PINTSEL[4] = ((SYSCON->PINTSEL[4] &
                            /* Mask bits to zero which are setting */
                            (~(SYSCON_PINTSEL_INTPIN_MASK)))
 
@@ -766,6 +734,24 @@ void BOARD_H2GO_InitWAKE_UP(void)
                            * PIO0_31correspond to numbers 0 to 31 and PIO1_0 to PIO1_31 correspond to numbers 32 to
                            * 63).: 0x04u */
                           | SYSCON_PINTSEL_INTPIN(0x04u));
+
+    SYSCON->PINTSEL[5] = ((SYSCON->PINTSEL[5] &
+                           /* Mask bits to zero which are setting */
+                           (~(SYSCON_PINTSEL_INTPIN_MASK)))
+
+                          /* Pin number select for pin interrupt or pattern match engine input. (PIO0_0 to
+                           * PIO0_31correspond to numbers 0 to 31 and PIO1_0 to PIO1_31 correspond to numbers 32 to
+                           * 63).: 0x14u */
+                          | SYSCON_PINTSEL_INTPIN(0x14u));
+
+    SYSCON->PINTSEL[6] = ((SYSCON->PINTSEL[6] &
+                           /* Mask bits to zero which are setting */
+                           (~(SYSCON_PINTSEL_INTPIN_MASK)))
+
+                          /* Pin number select for pin interrupt or pattern match engine input. (PIO0_0 to
+                           * PIO0_31correspond to numbers 0 to 31 and PIO1_0 to PIO1_31 correspond to numbers 32 to
+                           * 63).: 0x13u */
+                          | SYSCON_PINTSEL_INTPIN(0x13u));
 
     /* Disable clock for switch matrix. */
     CLOCK_DisableClock(kCLOCK_Swm);

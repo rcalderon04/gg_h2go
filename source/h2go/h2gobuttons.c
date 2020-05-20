@@ -33,19 +33,19 @@ typedef struct	{
 const h2go_button_constants_t button_constants[NBUTTONS] = {
 		// SWITCH 1 information
 		{
-				.gpiobase = BOARD_H2GO_INITBUTTONSPINS_H2GOSW1_GPIO,
-				.gpioport = BOARD_H2GO_INITBUTTONSPINS_H2GOSW1_PORT,
-				.gpiopin  = BOARD_H2GO_INITBUTTONSPINS_H2GOSW1_PIN,
-				.mrt_longpush_channel_number = MRT0_CH0_SW1,
+				.gpiobase = BOARD_H2GO_INITBUTTONSPINS_KEY1_GPIO,
+				.gpioport = BOARD_H2GO_INITBUTTONSPINS_KEY1_PORT,
+				.gpiopin  = BOARD_H2GO_INITBUTTONSPINS_KEY1_PIN,
+				.mrt_longpush_channel_number = MRT0_BTN_CH0_SW1,
 				.button_is_pushed_state = false	// this button will be an active-low input on the pin
 		},
 
 		// SWITCH 2 information
 		{
-				.gpiobase = BOARD_H2GO_INITBUTTONSPINS_H2GOSW2_GPIO,
-				.gpioport = BOARD_H2GO_INITBUTTONSPINS_H2GOSW2_PORT,
-				.gpiopin  = BOARD_H2GO_INITBUTTONSPINS_H2GOSW2_PIN,
-				.mrt_longpush_channel_number = MRT0_CH1_SW2,
+				.gpiobase = BOARD_H2GO_INITBUTTONSPINS_KEY2_GPIO,
+				.gpioport = BOARD_H2GO_INITBUTTONSPINS_KEY2_PORT,
+				.gpiopin  = BOARD_H2GO_INITBUTTONSPINS_KEY2_PIN,
+				.mrt_longpush_channel_number = MRT0_BTN_CH1_SW2,
 				.button_is_pushed_state = true	// this button will be an active-low input on the pin
 		},
 };
@@ -63,7 +63,7 @@ void h2go_buttons_init()	{
 
 	// Initialize the PINT peripheral (generated in the ConfigTools) which provides GPIO-based interrupts
 	// This will also initialize the MRT (multi-rate timer) peripheral
-	BOARD_H2GO_Init_Button_Peripherals();
+	BOARD_H2GO_Init_BTN_Peripherals();
 }
 
 
@@ -90,8 +90,8 @@ void execute_button_isr(const uint8_t button_index){
 
 			// start the long-hold timer
 			// will expire and call interrupt in 2 seconds
-			MRT_StartTimer(MRT0_PERIPHERAL, button_constants[button_index].mrt_longpush_channel_number, BUTTON_LONGPUSH_HOLD_TIME_MRT_COUNTS);
-			MRT_UpdateTimerPeriod(MRT0_PERIPHERAL, button_constants[button_index].mrt_longpush_channel_number, BUTTON_LONGPUSH_HOLD_TIME_MRT_COUNTS, true);
+			MRT_StartTimer(MRT0_BTN_PERIPHERAL, button_constants[button_index].mrt_longpush_channel_number, BUTTON_LONGPUSH_HOLD_TIME_MRT_COUNTS);
+			MRT_UpdateTimerPeriod(MRT0_BTN_PERIPHERAL, button_constants[button_index].mrt_longpush_channel_number, BUTTON_LONGPUSH_HOLD_TIME_MRT_COUNTS, true);
 		}
 
 	}	else{
@@ -110,11 +110,11 @@ void execute_button_isr(const uint8_t button_index){
 				h2go_button_states[button_index].currently_held = false;
 
 				// stop the MRT timer for this channel
-				MRT_StopTimer(MRT0_PERIPHERAL, button_constants[button_index].mrt_longpush_channel_number);
+				MRT_StopTimer(MRT0_BTN_PERIPHERAL, button_constants[button_index].mrt_longpush_channel_number);
 
 				// activate short push signaling to the application
 				if(button_index==0)
-					GPIO_PortToggle(GPIO, BOARD_INITLEDSPINS_LED_GREEN_PORT, 1u << BOARD_INITLEDSPINS_LED_GREEN_PIN);	//<-- toggle GREEN LED
+					GPIO_PortToggle(GPIO, BOARD_INITLEDSPINS_LED_GRN_PORT, 1u << BOARD_INITLEDSPINS_LED_GRN_PIN);	//<-- toggle GREEN LED
 				else if(button_index==1)
 					GPIO_PortToggle(GPIO, BOARD_INITLEDSPINS_LED_RED_PORT, 1u << BOARD_INITLEDSPINS_LED_RED_PIN);	//<-- toggle RED LED
 				h2go_button_states[button_index].got_short_push = true;

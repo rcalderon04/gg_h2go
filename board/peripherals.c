@@ -8,10 +8,9 @@
 !!GlobalInfo
 product: Peripherals v7.0
 processor: LPC845
-package_id: LPC845M301JBD64
+package_id: LPC845M301JHI33
 mcu_data: ksdk2_0
 processor_version: 7.0.1
-board: LPCXpresso845
 functionalGroups:
 - name: BOARD_InitPeripherals
   UUID: 819f9c48-c1d9-4840-b2d5-6e50216dc338
@@ -20,10 +19,10 @@ functionalGroups:
 - name: BOARD_H2GO_Init_RPM_Peripherals
   UUID: 357e3d6c-0c75-423e-aad4-e33f0e0d641f
   selectedCore: core0
-- name: BOARD_H2GO_Init_Button_Peripherals
+- name: BOARD_H2GO_Init_BTN_Peripherals
   UUID: 481baa24-bea8-4eb3-aa4f-fad39e6efc9f
   selectedCore: core0
-- name: BOARD_H2GO_Init_BAT_Peripherals
+- name: BOARD_H2GO_Init_PWR_Peripherals
   UUID: 63afbed3-deb4-4c4f-adbb-b6cf05eeac09
   selectedCore: core0
 - name: BOARD_H2GO_Init_WKE_Peripherals
@@ -71,7 +70,7 @@ instance:
   - fsl_i2c:
     - i2c_mode: 'kI2C_Master'
     - clockSource: 'FunctionClock'
-    - clockSourceFreq: 'BOARD_BootClockFRO18M'
+    - clockSourceFreq: 'H2GO_MAIN_4M_XTAL'
     - i2c_master_config:
       - enableMaster: 'true'
       - baudRate_Bps: '400000'
@@ -107,9 +106,9 @@ instance:
     - spiConfig:
       - spi_mode: 'kSPI_Master'
       - clockSource: 'FunctionClock'
-      - clockSourceFreq: 'BOARD_BootClockFRO18M'
+      - clockSourceFreq: 'H2GO_MAIN_4M_XTAL'
       - spi_master_config:
-        - baudRate_Bps: '10000000'
+        - baudRate_Bps: '4000000'
         - clockPolarity: 'kSPI_ClockPolarityActiveHigh'
         - clockPhase: 'kSPI_ClockPhaseFirstEdge'
         - direction: 'kSPI_MsbFirst'
@@ -126,7 +125,7 @@ instance:
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
 /* clang-format on */
 const spi_master_config_t SPI0_config = {
-  .baudRate_Bps = 10000000,
+  .baudRate_Bps = 4000000,
   .clockPolarity = kSPI_ClockPolarityActiveHigh,
   .clockPhase = kSPI_ClockPhaseFirstEdge,
   .direction = kSPI_MsbFirst,
@@ -149,92 +148,96 @@ void SPI0_init(void) {
 }
 
 /***********************************************************************************************************************
- * SPI1 initialization code
+ * PINT_WKE initialization code
  **********************************************************************************************************************/
 /* clang-format off */
 /* TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
 instance:
-- name: 'SPI1'
-- type: 'lpc_minispi'
-- mode: 'polling'
-- custom_name_enabled: 'false'
-- type_id: 'lpc_minispi_f45b6e04ed20bff9f52c4f4d863b265d'
+- name: 'PINT_WKE'
+- type: 'pint'
+- mode: 'interrupt_mode'
+- custom_name_enabled: 'true'
+- type_id: 'pint_cf4a806bb2a6c1ffced58ae2ed7b43af'
 - functional_group: 'BOARD_InitPeripherals'
-- peripheral: 'SPI1'
+- peripheral: 'PINT'
 - config_sets:
-  - fsl_spi:
-    - spiConfig:
-      - spi_mode: 'kSPI_Master'
-      - clockSource: 'FunctionClock'
-      - clockSourceFreq: 'BOARD_BootClockFRO18M'
-      - spi_master_config:
-        - baudRate_Bps: '10000000'
-        - clockPolarity: 'kSPI_ClockPolarityActiveHigh'
-        - clockPhase: 'kSPI_ClockPhaseFirstEdge'
-        - direction: 'kSPI_MsbFirst'
-        - dataWidth_enum: 'kSPI_Data8Bits'
-        - sselNumber: 'kSPI_Ssel0Assert'
-        - sselPol: 'false'
-        - enableLoopback: 'false'
-        - enableMaster: 'true'
-        - delayConfig:
-          - preDelay: '0'
-          - postDelay: '0'
-          - frameDelay: '0'
-          - transferDelay: '0'
+  - general:
+    - interrupt_array:
+      - 0:
+        - interrupt_id: 'INT_4'
+        - interrupt_selection: 'PINT.4'
+        - interrupt_type: 'kPINT_PinIntEnableFallEdge'
+        - callback_function: 'PINT_CALLBACK4_WAKEUP'
+        - enable_callback: 'true'
+        - interrupt:
+          - IRQn: 'PIN_INT4_IRQn'
+          - enable_priority: 'false'
+          - priority: '0'
+      - 1:
+        - interrupt_id: 'INT_5'
+        - interrupt_selection: 'PINT.5'
+        - interrupt_type: 'kPINT_PinIntEnableFallEdge'
+        - callback_function: 'PINT_CALLBACK5_ACCEL_INT1'
+        - enable_callback: 'true'
+        - interrupt:
+          - IRQn: 'PIN_INT5_DAC1_IRQn'
+          - enable_priority: 'false'
+          - priority: '0'
+      - 2:
+        - interrupt_id: 'INT_6'
+        - interrupt_selection: 'PINT.6'
+        - interrupt_type: 'kPINT_PinIntEnableFallEdge'
+        - callback_function: 'PINT_CALLBACK6_ACCEL_INT2'
+        - enable_callback: 'true'
+        - interrupt:
+          - IRQn: 'PIN_INT6_USART3_IRQn'
+          - enable_priority: 'false'
+          - priority: '0'
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
 /* clang-format on */
-const spi_master_config_t SPI1_config = {
-  .baudRate_Bps = 10000000,
-  .clockPolarity = kSPI_ClockPolarityActiveHigh,
-  .clockPhase = kSPI_ClockPhaseFirstEdge,
-  .direction = kSPI_MsbFirst,
-  .dataWidth = 7,
-  .sselNumber = kSPI_Ssel0Assert,
-  .sselPolarity = kSPI_SpolActiveAllLow,
-  .enableLoopback = false,
-  .enableMaster = true,
-  .delayConfig = {
-    .preDelay = 0,
-    .postDelay = 0,
-    .frameDelay = 0,
-    .transferDelay = 0
-  }
-};
 
-void SPI1_init(void) {
-  /* Initialization function */
-  SPI_MasterInit(SPI1_PERIPHERAL, &SPI1_config, SPI1_CLOCK_SOURCE);
+void PINT_WKE_init(void) {
+  /* PINT_WKE initiation  */
+  PINT_Init(PINT_WKE_PERIPHERAL);
+  /* PINT_WKE PINT.4 configuration */
+  PINT_PinInterruptConfig(PINT_WKE_PERIPHERAL, PINT_WKE_INT_4, kPINT_PinIntEnableFallEdge, PINT_CALLBACK4_WAKEUP);
+  /* PINT_WKE PINT.5 configuration */
+  PINT_PinInterruptConfig(PINT_WKE_PERIPHERAL, PINT_WKE_INT_5, kPINT_PinIntEnableFallEdge, PINT_CALLBACK5_ACCEL_INT1);
+  /* PINT_WKE PINT.6 configuration */
+  PINT_PinInterruptConfig(PINT_WKE_PERIPHERAL, PINT_WKE_INT_6, kPINT_PinIntEnableFallEdge, PINT_CALLBACK6_ACCEL_INT2);
+  /* Enable PINT_WKE PINT.4 callback */
+  PINT_EnableCallbackByIndex(PINT_WKE_PERIPHERAL, kPINT_PinInt4);
+  /* Enable PINT_WKE PINT.5 callback */
+  PINT_EnableCallbackByIndex(PINT_WKE_PERIPHERAL, kPINT_PinInt5);
+  /* Enable PINT_WKE PINT.6 callback */
+  PINT_EnableCallbackByIndex(PINT_WKE_PERIPHERAL, kPINT_PinInt6);
 }
 
 /***********************************************************************************************************************
- * BOARD_H2GO_Init_RPM_Peripherals functional group
- **********************************************************************************************************************/
-/***********************************************************************************************************************
- * SCT0 initialization code
+ * SCT0_RPM initialization code
  **********************************************************************************************************************/
 /* clang-format off */
 /* TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
 instance:
-- name: 'SCT0'
+- name: 'SCT0_RPM'
 - type: 'sctimer'
 - mode: 'basic'
-- custom_name_enabled: 'false'
+- custom_name_enabled: 'true'
 - type_id: 'sctimer_90afed1589e477b2ea2e4716f6f2b403'
-- functional_group: 'BOARD_H2GO_Init_RPM_Peripherals'
+- functional_group: 'BOARD_InitPeripherals'
 - peripheral: 'SCT0'
 - config_sets:
   - main:
     - config:
       - clockMode: 'kSCTIMER_System_ClockMode'
       - clockSource: 'SynchronousFunctionClock'
-      - clockSourceFreq: 'BOARD_BootClockFRO18M'
+      - clockSourceFreq: 'H2GO_MAIN_4M_XTAL'
       - SCTInputClockSourceFreq: 'custom:0'
       - clockSelect: 'kSCTIMER_Clock_On_Rise_Input_0'
       - enableCounterUnify: 'true'
       - enableBidirection_l: 'false'
       - enableBidirection_h: 'false'
-      - prescale_l: '181'
+      - prescale_l: '41'
       - prescale_h: '1'
       - outInitState: ''
       - inputsync: 'SCTIMER_INPUTSYNC_0_MASK SCTIMER_INPUTSYNC_1_MASK SCTIMER_INPUTSYNC_2_MASK SCTIMER_INPUTSYNC_3_MASK'
@@ -252,44 +255,41 @@ instance:
     - events: []
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
 /* clang-format on */
-const sctimer_config_t SCT0_initConfig = {
+const sctimer_config_t SCT0_RPM_initConfig = {
   .enableCounterUnify = true,
   .clockMode = kSCTIMER_System_ClockMode,
   .clockSelect = kSCTIMER_Clock_On_Rise_Input_0,
   .enableBidirection_l = false,
   .enableBidirection_h = false,
-  .prescale_l = 180U,
+  .prescale_l = 40U,
   .prescale_h = 0U,
   .outInitState = 0U,
-  .inputsync = (uint8_t)(SCT0_INPUTSYNC_0 | SCT0_INPUTSYNC_1 | SCT0_INPUTSYNC_2 | SCT0_INPUTSYNC_3)
+  .inputsync = (uint8_t)(SCT0_RPM_INPUTSYNC_0 | SCT0_RPM_INPUTSYNC_1 | SCT0_RPM_INPUTSYNC_2 | SCT0_RPM_INPUTSYNC_3)
 };
 
-void SCT0_init(void) {
-  SCTIMER_Init(SCT0_PERIPHERAL, &SCT0_initConfig);
+void SCT0_RPM_init(void) {
+  SCTIMER_Init(SCT0_RPM_PERIPHERAL, &SCT0_RPM_initConfig);
 }
 
 /***********************************************************************************************************************
- * BOARD_H2GO_Init_Button_Peripherals functional group
- **********************************************************************************************************************/
-/***********************************************************************************************************************
- * MRT0 initialization code
+ * MRT0_BTN initialization code
  **********************************************************************************************************************/
 /* clang-format off */
 /* TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
 instance:
-- name: 'MRT0'
+- name: 'MRT0_BTN'
 - type: 'mrt'
 - mode: 'general_config'
-- custom_name_enabled: 'false'
+- custom_name_enabled: 'true'
 - type_id: 'mrt_ec4ff9f008b2eee803e5f398b3b3325f'
-- functional_group: 'BOARD_H2GO_Init_Button_Peripherals'
+- functional_group: 'BOARD_InitPeripherals'
 - peripheral: 'MRT0'
 - config_sets:
   - fsl_mrt:
     - mrtOperationMode: 'HSM'
     - clockSettingMRT:
       - clockSource: 'BusInterfaceClock'
-      - clockSourceFreq: 'BOARD_BootClockFRO18M'
+      - clockSourceFreq: 'H2GO_MAIN_4M_XTAL'
     - mrtChannels:
       - 0:
         - mrtChannelPrefixID: 'ch0_sw1'
@@ -314,37 +314,37 @@ instance:
         - enable_custom_name: 'false'
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
 /* clang-format on */
-const mrt_config_t MRT0_config = {
+const mrt_config_t MRT0_BTN_config = {
   .enableMultiTask = false
 };
 
-void MRT0_init(void) {
+void MRT0_BTN_init(void) {
   /* MRT0 peripheral initialization */
-  MRT_Init(MRT0_PERIPHERAL, &MRT0_config);
+  MRT_Init(MRT0_BTN_PERIPHERAL, &MRT0_BTN_config);
   /* MRT channel 0 of MRT0 peripheral initialization */
-  MRT_SetupChannelMode(MRT0_PERIPHERAL, MRT0_CH0_SW1, MRT0_CH0_SW1_MODE);
+  MRT_SetupChannelMode(MRT0_BTN_PERIPHERAL, MRT0_BTN_CH0_SW1, MRT0_BTN_CH0_SW1_MODE);
   /* MRT channel 1 of MRT0 peripheral initialization */
-  MRT_SetupChannelMode(MRT0_PERIPHERAL, MRT0_CH1_SW2, MRT0_CH1_SW2_MODE);
+  MRT_SetupChannelMode(MRT0_BTN_PERIPHERAL, MRT0_BTN_CH1_SW2, MRT0_BTN_CH1_SW2_MODE);
   /* MRT channel 0 interrupt of MRT0 peripheral initialization */
-  MRT_EnableInterrupts(MRT0_PERIPHERAL, MRT0_CH0_SW1, kMRT_TimerInterruptEnable);
+  MRT_EnableInterrupts(MRT0_BTN_PERIPHERAL, MRT0_BTN_CH0_SW1, kMRT_TimerInterruptEnable);
   /* MRT channel 1 interrupt of MRT0 peripheral initialization */
-  MRT_EnableInterrupts(MRT0_PERIPHERAL, MRT0_CH1_SW2, kMRT_TimerInterruptEnable);
+  MRT_EnableInterrupts(MRT0_BTN_PERIPHERAL, MRT0_BTN_CH1_SW2, kMRT_TimerInterruptEnable);
   /* Enable interrupt MRT0_IRQn request in the NVIC */
-  EnableIRQ(MRT0_IRQN);
+  EnableIRQ(MRT0_BTN_IRQN);
 }
 
 /***********************************************************************************************************************
- * PINT initialization code
+ * PINT_BTN initialization code
  **********************************************************************************************************************/
 /* clang-format off */
 /* TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
 instance:
-- name: 'PINT'
+- name: 'PINT_BTN'
 - type: 'pint'
 - mode: 'interrupt_mode'
-- custom_name_enabled: 'false'
+- custom_name_enabled: 'true'
 - type_id: 'pint_cf4a806bb2a6c1ffced58ae2ed7b43af'
-- functional_group: 'BOARD_H2GO_Init_Button_Peripherals'
+- functional_group: 'BOARD_InitPeripherals'
 - peripheral: 'PINT'
 - config_sets:
   - general:
@@ -372,34 +372,31 @@ instance:
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
 /* clang-format on */
 
-void PINT_init(void) {
-  /* PINT initiation  */
-  PINT_Init(PINT);
-  /* PINT PINT.0 configuration */
-  PINT_PinInterruptConfig(PINT_PERIPHERAL, PINT_INT_0, kPINT_PinIntEnableBothEdges, PINT_CALLBACK0_SW1);
-  /* PINT PINT.1 configuration */
-  PINT_PinInterruptConfig(PINT_PERIPHERAL, PINT_INT_1, kPINT_PinIntEnableBothEdges, PINT_CALLBACK1_SW2);
-  /* Enable PINT PINT.0 callback */
-  PINT_EnableCallbackByIndex(PINT_PERIPHERAL, kPINT_PinInt0);
-  /* Enable PINT PINT.1 callback */
-  PINT_EnableCallbackByIndex(PINT_PERIPHERAL, kPINT_PinInt1);
+void PINT_BTN_init(void) {
+  /* PINT_BTN initiation  */
+  PINT_Init(PINT_BTN_PERIPHERAL);
+  /* PINT_BTN PINT.0 configuration */
+  PINT_PinInterruptConfig(PINT_BTN_PERIPHERAL, PINT_BTN_INT_0, kPINT_PinIntEnableBothEdges, PINT_CALLBACK0_SW1);
+  /* PINT_BTN PINT.1 configuration */
+  PINT_PinInterruptConfig(PINT_BTN_PERIPHERAL, PINT_BTN_INT_1, kPINT_PinIntEnableBothEdges, PINT_CALLBACK1_SW2);
+  /* Enable PINT_BTN PINT.0 callback */
+  PINT_EnableCallbackByIndex(PINT_BTN_PERIPHERAL, kPINT_PinInt0);
+  /* Enable PINT_BTN PINT.1 callback */
+  PINT_EnableCallbackByIndex(PINT_BTN_PERIPHERAL, kPINT_PinInt1);
 }
 
 /***********************************************************************************************************************
- * BOARD_H2GO_Init_BAT_Peripherals functional group
- **********************************************************************************************************************/
-/***********************************************************************************************************************
- * PINT_2 initialization code
+ * PINT_PWR initialization code
  **********************************************************************************************************************/
 /* clang-format off */
 /* TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
 instance:
-- name: 'PINT_2'
+- name: 'PINT_PWR'
 - type: 'pint'
 - mode: 'interrupt_mode'
-- custom_name_enabled: 'false'
+- custom_name_enabled: 'true'
 - type_id: 'pint_cf4a806bb2a6c1ffced58ae2ed7b43af'
-- functional_group: 'BOARD_H2GO_Init_BAT_Peripherals'
+- functional_group: 'BOARD_InitPeripherals'
 - peripheral: 'PINT'
 - config_sets:
   - general:
@@ -414,42 +411,11 @@ instance:
           - IRQn: 'PIN_INT2_IRQn'
           - enable_priority: 'false'
           - priority: '0'
- * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
-/* clang-format on */
-
-void PINT_2_init(void) {
-  /* PINT_2 initiation  */
-  PINT_Init(PINT);
-  /* PINT_2 PINT.2 configuration */
-  PINT_PinInterruptConfig(PINT_2_PERIPHERAL, PINT_2_INT_2, kPINT_PinIntEnableFallEdge, PINT_CALLBACK2_BATTALM);
-  /* Enable PINT_2 PINT.2 callback */
-  PINT_EnableCallbackByIndex(PINT_2_PERIPHERAL, kPINT_PinInt2);
-}
-
-/***********************************************************************************************************************
- * BOARD_H2GO_Init_WKE_Peripherals functional group
- **********************************************************************************************************************/
-/***********************************************************************************************************************
- * PINT_3 initialization code
- **********************************************************************************************************************/
-/* clang-format off */
-/* TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
-instance:
-- name: 'PINT_3'
-- type: 'pint'
-- mode: 'interrupt_mode'
-- custom_name_enabled: 'false'
-- type_id: 'pint_cf4a806bb2a6c1ffced58ae2ed7b43af'
-- functional_group: 'BOARD_H2GO_Init_WKE_Peripherals'
-- peripheral: 'PINT'
-- config_sets:
-  - general:
-    - interrupt_array:
-      - 0:
+      - 1:
         - interrupt_id: 'INT_3'
         - interrupt_selection: 'PINT.3'
         - interrupt_type: 'kPINT_PinIntEnableRiseEdge'
-        - callback_function: 'PINT_CALLBACK3_WAKEUP'
+        - callback_function: 'PINT_CALLBACK3_VBUSDET'
         - enable_callback: 'true'
         - interrupt:
           - IRQn: 'PIN_INT3_IRQn'
@@ -458,13 +424,17 @@ instance:
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
 /* clang-format on */
 
-void PINT_3_init(void) {
-  /* PINT_3 initiation  */
-  PINT_Init(PINT);
-  /* PINT_3 PINT.3 configuration */
-  PINT_PinInterruptConfig(PINT_3_PERIPHERAL, PINT_3_INT_3, kPINT_PinIntEnableRiseEdge, PINT_CALLBACK3_WAKEUP);
-  /* Enable PINT_3 PINT.3 callback */
-  PINT_EnableCallbackByIndex(PINT_3_PERIPHERAL, kPINT_PinInt3);
+void PINT_PWR_init(void) {
+  /* PINT_PWR initiation  */
+  PINT_Init(PINT_PWR_PERIPHERAL);
+  /* PINT_PWR PINT.2 configuration */
+  PINT_PinInterruptConfig(PINT_PWR_PERIPHERAL, PINT_PWR_INT_2, kPINT_PinIntEnableFallEdge, PINT_CALLBACK2_BATTALM);
+  /* PINT_PWR PINT.3 configuration */
+  PINT_PinInterruptConfig(PINT_PWR_PERIPHERAL, PINT_PWR_INT_3, kPINT_PinIntEnableRiseEdge, PINT_CALLBACK3_VBUSDET);
+  /* Enable PINT_PWR PINT.2 callback */
+  PINT_EnableCallbackByIndex(PINT_PWR_PERIPHERAL, kPINT_PinInt2);
+  /* Enable PINT_PWR PINT.3 callback */
+  PINT_EnableCallbackByIndex(PINT_PWR_PERIPHERAL, kPINT_PinInt3);
 }
 
 /***********************************************************************************************************************
@@ -475,32 +445,27 @@ void BOARD_InitPeripherals(void)
   /* Initialize components */
   I2C0_init();
   SPI0_init();
-  SPI1_init();
+  PINT_WKE_init();
+  SCT0_RPM_init();
+  MRT0_BTN_init();
+  PINT_BTN_init();
+  PINT_PWR_init();
 }
 
 void BOARD_H2GO_Init_RPM_Peripherals(void)
 {
-  /* Initialize components */
-  SCT0_init();
 }
 
-void BOARD_H2GO_Init_Button_Peripherals(void)
+void BOARD_H2GO_Init_BTN_Peripherals(void)
 {
-  /* Initialize components */
-  MRT0_init();
-  PINT_init();
 }
 
-void BOARD_H2GO_Init_BAT_Peripherals(void)
+void BOARD_H2GO_Init_PWR_Peripherals(void)
 {
-  /* Initialize components */
-  PINT_2_init();
 }
 
 void BOARD_H2GO_Init_WKE_Peripherals(void)
 {
-  /* Initialize components */
-  PINT_3_init();
 }
 
 /***********************************************************************************************************************

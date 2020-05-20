@@ -40,10 +40,27 @@ void PreEnterLowPower(void)
 /*
  * Callback function when wakeup pin is active.
  */
-void PINT_CALLBACK3_WAKEUP(pint_pin_int_t pintr, uint32_t pmatch_status)
+void PINT_CALLBACK4_WAKEUP(pint_pin_int_t pintr, uint32_t pmatch_status)
 {
     /* do nothing here */
 }
+
+/*
+ * Callback function when accelerometer int1 pin is active.
+ */
+void PINT_CALLBACK5_ACCEL_INT1(pint_pin_int_t pintr, uint32_t pmatch_status)
+{
+    /* do nothing here */
+}
+
+/*
+ * Callback function when accelerometer int2 pin is active.
+ */
+void PINT_CALLBACK6_ACCEL_INT2(pint_pin_int_t pintr, uint32_t pmatch_status)
+{
+    /* do nothing here */
+}
+
 
 /*!
  * @brief unit_test_motion_wakeup function

@@ -31,6 +31,15 @@ int test_case = 1;
 STC3115_ConfigData_TypeDef STC3115_ConfigData;
 STC3115_BatteryData_TypeDef STC3115_BatteryData;
 
+/*
+ * Callback function when vbus pin is detected.
+ */
+void PINT_CALLBACK3_VBUSDET(pint_pin_int_t pint_int, uint32_t pin_num)
+{
+    /* do nothing here */
+}
+
+
 void PINT_CALLBACK2_BATTALM(pint_pin_int_t pint_int, uint32_t pin_num)	{
 	uint8_t alarm_pin = 1;
 	int alarm_trigger_status=0;
@@ -52,9 +61,9 @@ void PINT_CALLBACK2_BATTALM(pint_pin_int_t pint_int, uint32_t pin_num)	{
 			STC3115_BatteryData.RemTime);
 	}
 	// THIS ISR WILL FIRE WHEN ALM PIN IS ACTIVE LOW.
-	alarm_pin = GPIO_PinRead(BOARD_H2GO_INITBATT_ALM_PINS_BATT_ALM_GPIO,
-			                    BOARD_H2GO_INITBATT_ALM_PINS_BATT_ALM_PORT,
-								BOARD_H2GO_INITBATT_ALM_PINS_BATT_ALM_PIN);
+	alarm_pin = GPIO_PinRead(BOARD_H2GO_INITPWR_MGN_STC3115_ALM_GPIO,
+							 BOARD_H2GO_INITPWR_MGN_STC3115_ALM_PORT,
+							 BOARD_H2GO_INITPWR_MGN_STC3115_ALM_PIN);
 	alarm_trigger_status = STC3115_AlarmGet();
 	if ((alarm_pin == 0) && (alarm_trigger_status >0)) {
 		switch (alarm_trigger_status){
@@ -76,9 +85,9 @@ void PINT_CALLBACK2_BATTALM(pint_pin_int_t pint_int, uint32_t pin_num)	{
 		}
 		if (STC3115_AlarmClear() == STC3115_OK) {
 			PRINTF("<PINT_CALLBACK2_BATTALM>Alarm Clear\r\n");
-			alarm_pin = GPIO_PinRead(BOARD_H2GO_INITBATT_ALM_PINS_BATT_ALM_GPIO,
-										BOARD_H2GO_INITBATT_ALM_PINS_BATT_ALM_PORT,
-										BOARD_H2GO_INITBATT_ALM_PINS_BATT_ALM_PIN);
+			alarm_pin = GPIO_PinRead(BOARD_H2GO_INITPWR_MGN_STC3115_ALM_GPIO,
+									 BOARD_H2GO_INITPWR_MGN_STC3115_ALM_PORT,
+									 BOARD_H2GO_INITPWR_MGN_STC3115_ALM_PIN);
 			PRINTF("<PINT_CALLBACK2_BATTALM>Alarm PIN = %i\r\n", alarm_pin);
 		} else {
 			PRINTF("<PINT_CALLBACK2_BATTALM>Alarm Clear ERROR!\r\n");
@@ -90,7 +99,7 @@ void unit_test_stc3115(void)
 {
 
 	PRINTF("<unit_test_stc3115>BEGINNING OF UNIT TEST: stc3115 driver\r\n");
-	BOARD_H2GO_Init_BAT_Peripherals();  //Activate Low Battery Alarm Interrupt
+	BOARD_H2GO_Init_PWR_Peripherals();  //Activate Low Battery Alarm Interrupt
 
 #ifdef OLED_ON
 	disp_init();
