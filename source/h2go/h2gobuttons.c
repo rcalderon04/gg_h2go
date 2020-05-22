@@ -37,7 +37,10 @@ const h2go_button_constants_t button_constants[NBUTTONS] = {
 				.gpioport = BOARD_H2GO_INITBUTTONSPINS_KEY1_PORT,
 				.gpiopin  = BOARD_H2GO_INITBUTTONSPINS_KEY1_PIN,
 				.mrt_longpush_channel_number = MRT0_BTN_CH0_SW1,
-				.button_is_pushed_state = false	// this button will be an active-low input on the pin
+/* TODO: HW verification neededNC(5/21/2020)*/
+//				.button_is_pushed_state = false	// this button will be an active-low input on the pin
+				.button_is_pushed_state = true	// this button will be an active-high input on the pin
+
 		},
 
 		// SWITCH 2 information
@@ -46,7 +49,7 @@ const h2go_button_constants_t button_constants[NBUTTONS] = {
 				.gpioport = BOARD_H2GO_INITBUTTONSPINS_KEY2_PORT,
 				.gpiopin  = BOARD_H2GO_INITBUTTONSPINS_KEY2_PIN,
 				.mrt_longpush_channel_number = MRT0_BTN_CH1_SW2,
-				.button_is_pushed_state = true	// this button will be an active-low input on the pin
+				.button_is_pushed_state = true	// this button will be an active-high input on the pin
 		},
 };
 

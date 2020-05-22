@@ -33,7 +33,8 @@
  * @brief   Application entry point.
  */
 #include <stdio.h>
-#include "board.h"
+//#include "board.h"
+#include "fsl_gpio.h"
 #include "peripherals.h"
 #include "pin_mux.h"
 #include "clock_config.h"
@@ -55,8 +56,10 @@ int main(void) {
     BOARD_InitBootPins();
     BOARD_InitBootClocks();
     BOARD_InitBootPeripherals();
-  	/* Init FSL debug console. */
-    BOARD_InitDebugConsole();
+
+/* TODO: Hardware verification before removing */
+//  	/* Init FSL debug console. */
+//    BOARD_InitDebugConsole();
 
     /* H2GO INITIALIZATION */
     H2GO_Init();
@@ -64,9 +67,9 @@ int main(void) {
 
     /* H2GO UNIT-TESTS? */
     PRINTF("Hello H2GOv3 World!\r\n");
-	#if H2GO_RUN_UNIT_TESTS == true
+#ifdef H2GO_RUN_UNIT_TESTS
     	H2GO_Unit_Tests_Run_All();
-	#endif
+#endif
 
 
     /* SOFTWARE-BLINK THE RED LED*/
