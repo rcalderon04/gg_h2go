@@ -26,7 +26,7 @@
 #define ALARM_SOC_THRESHOLD_HIGH 50U
 #define ALARM_SOC_THRESHOLD_LOW 10U
 
-
+int32_t SOC_value = 0;
 int test_case = 1;
 STC3115_ConfigData_TypeDef STC3115_ConfigData;
 STC3115_BatteryData_TypeDef STC3115_BatteryData;
@@ -103,6 +103,7 @@ void unit_test_stc3115(void)
 
 #ifdef OLED_ON
 	disp_init();
+	disp_screen_string("UTest: STC3115");
 #endif
 
 	PRINTF("<unit_test_stc3115>stc3115 reset\r\n");
@@ -139,7 +140,9 @@ void unit_test_stc3115(void)
 				STC3115_BatteryData.RemTime,
 				test_case);
 #ifdef OLED_ON
-			    disp_screen_battery((uint8_t) (STC3115_BatteryData.HRSOC >> 9U));	//Display Battery Status on OLED
+                SOC_value = STC3115_BatteryData.HRSOC >> 9U;
+			    disp_screen_battery((uint8_t) (SOC_value));	//Display Battery Status on OLED
+			    disp_screen_printf("SOC:", &SOC_value);
 #endif
 		}
         switch (test_case) {

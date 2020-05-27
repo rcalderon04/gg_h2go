@@ -76,6 +76,7 @@ int main(void) {
     PRINTF("Hello H2GOv3 World!\r\n");
 #ifdef H2GO_RUN_UNIT_TESTS
     	H2GO_Unit_Tests_Run_All();
+    	while (1);  //don't go pass this point to main program
 #endif
 
     /* Check KEY1 & KEY2 for turn on mode
@@ -107,12 +108,26 @@ int main(void) {
 	} else {
 		disp_screen_blank();
 		disp_screen_logo();
+	    SysTick_Delay_Milliseconds(SYSTICK_2SEC);
 		if ((button_is_received_SW2short() == true)
 			 && (button_is_SW1_held_now() == true)) {
 			h2go_unit_mode = H2GO_ENGINEERING_MODE;
 		}
 	}
 
+	switch (h2go_unit_mode) {
+		case H2GO_NORMAL_MODE:
+			disp_screen_string("H2GO_NORMAL_MODE");
+			break;
+		case H2GO_SERVICE_MODE:
+			disp_screen_string("H2GO_SERVICE_MODE");
+			break;
+		case H2GO_ENGINEERING_MODE:
+			disp_screen_string("H2GO_ENG_MODE");
+			break;
+		default:
+			break;
+	}
     /* SOFTWARE-BLINK THE RED LED*/
     /* Force the counter to be placed into memory. */
     volatile static int i = 0 ;
@@ -121,7 +136,7 @@ int main(void) {
         i++ ;
 
         // wait
-        SysTick_Delay_Milliseconds(1000U);
+        SysTick_Delay_Milliseconds(SYSTICK_1SEC);
 
         // toggle red led
         GPIO_PortToggle(GPIO, BOARD_LED_CHG1_PORT, 1u << BOARD_LED_CHG1_PIN);

@@ -31,7 +31,7 @@ void H2GO_Unit_Tests_Run_All()	{
 	//unit_test_stc3115();
 
 	// non-volatile storage, write information to flash of lpc845
-	//unit_test_nonvolatile_mcu_flash_readwrite();
+	// unit_test_nonvolatile_mcu_flash_readwrite();
 
 	// stmicroelectronics 3-axis accelerometer
 	//unit_test_stm3xa();

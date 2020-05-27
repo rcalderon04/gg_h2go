@@ -24,7 +24,7 @@ void disp_screen_rpmUTest(uint32_t, uint32_t);
 void disp_screen_nvstorageUTest(uint32_t, char * , uint8_t);
 void disp_screen_st3xaUTest(int32_t*, int32_t* );
 void disp_screen_buttonUTest(uint8_t*, bool);
-void disp_screen_string(const char *);
-
+void disp_screen_string(const char*);
+void disp_screen_printf(const char*, int32_t*);
 
 #endif /* H2GO_DISPLAY_H_ */

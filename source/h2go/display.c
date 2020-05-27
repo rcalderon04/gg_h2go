@@ -34,7 +34,7 @@ void disp_init()	{
 #endif
 
 #ifdef BOARD_OLED_SPI
-	u8g2_Setup_ssd1306_128x64_noname_2(&u8g2, U8G2_R0, u8x8_byte_LPC845_hw_spi, u8x8_gpio_and_delay_spi);
+	u8g2_Setup_ssd1306_128x64_noname_2(&u8g2, U8G2_R2, u8x8_byte_LPC845_hw_spi, u8x8_gpio_and_delay_spi);
 #endif
 	u8g2_InitDisplay(&u8g2);
 	u8g2_SetPowerSave(&u8g2, 0);
@@ -413,6 +413,33 @@ void disp_screen_string(const char *str)
 		u8g2_SetFontDirection(&u8g2, 0);
 		u8g2_SetFont(&u8g2, u8g2_font_7x14_mr);
 		u8g2_DrawStr(&u8g2, x1, y, str);
+
+	} while( u8g2_NextPage(&u8g2) );
+}
+
+void disp_screen_printf(const char *str, int32_t* number)
+{
+	// coordinates for drawing things to screen
+	uint8_t y;
+	const uint8_t x1 = 0;
+	const uint8_t x2 = 60;
+	char strout[64];
+
+	u8g2_ClearBuffer(&u8g2);
+	//picture loop
+	u8g2_FirstPage(&u8g2);
+
+	do
+	{
+		y = 14;
+
+		u8g2_SetFontMode(&u8g2, 1);	// Transparent
+		u8g2_SetFontDirection(&u8g2, 0);
+		u8g2_SetFont(&u8g2, u8g2_font_7x14_mr);
+		u8g2_DrawStr(&u8g2, x1, y, str);
+
+		itoa(*number, strout, 10);
+		u8g2_DrawStr(&u8g2, x2, y, strout);
 
 	} while( u8g2_NextPage(&u8g2) );
 }

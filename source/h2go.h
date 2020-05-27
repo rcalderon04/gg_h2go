@@ -12,7 +12,7 @@
 #include "systick_delay.h"
 #include "fsl_gpio.h"
 
-#define H2GO_RUN_UNIT_TESTS   // for unit test
+//#define H2GO_RUN_UNIT_TESTS   // for unit test
 
 // 1 second timeout at 100 kHz for flagging invalid / missing RPM input to SCTIMER
 #define H2GO_RPM_TIMEOUT_100KHZ_COUNTS	(100000U)
