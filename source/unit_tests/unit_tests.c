@@ -16,7 +16,7 @@ void H2GO_Unit_Tests_Run_All()	{
 	//unit_test_i2c_sht31();
 
 	// adafruit OLED SSD1306 1.3" I2C 0x3D address
-	//unit_test_oled();
+	unit_test_oled();
 
     // nxp ssd1306 driver
 	//unit_test_SPI_oled_NXP_SSD1306();
@@ -34,7 +34,7 @@ void H2GO_Unit_Tests_Run_All()	{
 	//unit_test_nonvolatile_mcu_flash_readwrite();
 
 	// stmicroelectronics 3-axis accelerometer
-	unit_test_stm3xa();
+	//unit_test_stm3xa();
 
 	// test motion wake up
 	//unit_test_motion_wakeup();

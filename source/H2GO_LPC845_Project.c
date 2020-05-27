@@ -43,9 +43,13 @@
 /* TODO: insert other include files here. */
 #include "h2go.h"
 #include "h2go\h2go_init.h"
+#include "systick_delay.h"
+#include "h2gobuttons.h"
+#include "h2go\display.h"
 #include "unit_tests\unit_tests.h"
 
 /* TODO: insert other definitions and declarations here. */
+h2go_unit_mode_t h2go_unit_mode = H2GO_DEFAULT_MODE;
 
 /*
  * @brief   Application entry point.
@@ -63,7 +67,10 @@ int main(void) {
 
     /* H2GO INITIALIZATION */
     H2GO_Init();
-    GPIO_PortToggle(GPIO, BOARD_LED_PORT, 1u << BOARD_LED_PIN);
+    GPIO_PortToggle(GPIO, BOARD_LED_CHG1_PORT, 1u << BOARD_LED_CHG1_PIN);
+	h2go_leds_blink(H2GO_LED_RED, 50, 2);
+	h2go_leds_blink(H2GO_LED_GREEN, 50, 2);
+	h2go_leds_blink(H2GO_LED_BLUE, 50, 2);
 
     /* H2GO UNIT-TESTS? */
     PRINTF("Hello H2GOv3 World!\r\n");
@@ -71,6 +78,40 @@ int main(void) {
     	H2GO_Unit_Tests_Run_All();
 #endif
 
+    /* Check KEY1 & KEY2 for turn on mode
+     * H2GO_OFF_MODE    : KEY1 released before 2 seconds
+     * H2GO_NORMAL_MODE : KEY1 held after 2 seconds with KEY2 released
+     * H2GO_SERVICE_MODE: KEY1 held after 2 seconds with KEY2 held
+     * H2GO_ENGINEERING_MODE: KEY1 held after logo screen with KEY2 short
+     *                        pressed during logo screen
+     */
+    SysTick_Delay_Milliseconds(H2GO_MCU_HOLD_PWR_TICK_COUNTS);
+	if (button_is_SW1_held_now() == true) {
+		GPIO_PortSet(BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_GPIO,
+				     BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_PORT,
+					 1 << BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_PIN);
+		if (button_is_SW2_held_now() ==  true) {
+			h2go_unit_mode = H2GO_SERVICE_MODE;
+		} else {
+			h2go_unit_mode = H2GO_NORMAL_MODE;
+		}
+	} else {
+		GPIO_PortClear(BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_GPIO,
+				       BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_PORT,
+					   1 << BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_PIN);
+		h2go_unit_mode = H2GO_OFF_MODE;
+	}
+
+	if (h2go_unit_mode == H2GO_OFF_MODE) {
+		while (1);
+	} else {
+		disp_screen_blank();
+		disp_screen_logo();
+		if ((button_is_received_SW2short() == true)
+			 && (button_is_SW1_held_now() == true)) {
+			h2go_unit_mode = H2GO_ENGINEERING_MODE;
+		}
+	}
 
     /* SOFTWARE-BLINK THE RED LED*/
     /* Force the counter to be placed into memory. */
@@ -83,7 +124,7 @@ int main(void) {
         SysTick_Delay_Milliseconds(1000U);
 
         // toggle red led
-        GPIO_PortToggle(GPIO, BOARD_LED_PORT, 1u << BOARD_LED_PIN);
+        GPIO_PortToggle(GPIO, BOARD_LED_CHG1_PORT, 1u << BOARD_LED_CHG1_PIN);
 
     }
     return 0 ;

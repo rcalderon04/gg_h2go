@@ -9,6 +9,7 @@
 #define H2GO_DISPLAY_H_
 
 #include <stdint.h>
+#include <stdbool.h>
 
 void disp_init(void);
 
@@ -22,6 +23,8 @@ void disp_screen_battery(uint8_t);
 void disp_screen_rpmUTest(uint32_t, uint32_t);
 void disp_screen_nvstorageUTest(uint32_t, char * , uint8_t);
 void disp_screen_st3xaUTest(int32_t*, int32_t* );
+void disp_screen_buttonUTest(uint8_t*, bool);
+void disp_screen_string(const char *);
 
 
 #endif /* H2GO_DISPLAY_H_ */

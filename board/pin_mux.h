@@ -231,6 +231,12 @@ void BOARD_H2GO_InitI2C(void); /* Function assigned for the Cortex-M0P */
 #define BOARD_H2GO_INITSPI_OLED_OLED_DC_PIN 24U   /*!<@brief PIO0 GPIO pin index: 24 */
                                                   /* @} */
 
+/*! @name PIO0_22 (number 27), PIO0_22/ADC_4
+  @{ */
+#define BOARD_H2GO_INITSPI_OLED_ACCEL_CS_PORT 0U /*!<@brief PORT device index: 0 */
+#define BOARD_H2GO_INITSPI_OLED_ACCEL_CS_PIN 22U /*!<@brief PIO0 GPIO pin index: 22 */
+                                                 /* @} */
+
 /*!
  * @brief Configures pin routing and optionally pin electrical features.
  *
@@ -326,12 +332,6 @@ void BOARD_H2GO_InitPWR_MGN(void); /* Function assigned for the Cortex-M0P */
 #define BOARD_H2GO_INITWAKE_UP_H2GO_WAKEUP_PIN_PIN 4U    /*!<@brief PIO0 GPIO pin index: 4 */
                                                          /* @} */
 
-/*! @name PIO0_22 (number 27), PIO0_22/ADC_4
-  @{ */
-#define BOARD_H2GO_INITWAKE_UP_ACCEL_CS_PORT 0U /*!<@brief PORT device index: 0 */
-#define BOARD_H2GO_INITWAKE_UP_ACCEL_CS_PIN 22U /*!<@brief PIO0 GPIO pin index: 22 */
-                                                /* @} */
-
 /*! @name PIO0_20 (number 29), PIO0_20/ADC_6
   @{ */
 #define BOARD_H2GO_INITWAKE_UP_ACCEL_INT1_GPIO GPIO /*!<@brief GPIO device name: GPIO */
@@ -351,6 +351,12 @@ void BOARD_H2GO_InitPWR_MGN(void); /* Function assigned for the Cortex-M0P */
  *
  */
 void BOARD_H2GO_InitWAKE_UP(void); /* Function assigned for the Cortex-M0P */
+
+/*!
+ * @brief Configures pin routing and optionally pin electrical features.
+ *
+ */
+void BOARD_H2GO_XTAL(void); /* Function assigned for the Cortex-M0P */
 
 #if defined(__cplusplus)
 }

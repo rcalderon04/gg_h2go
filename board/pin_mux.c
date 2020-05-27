@@ -66,12 +66,12 @@ void BOARD_InitBootPins(void)
     BOARD_InitPins();
     BOARD_InitLEDsPins();
     BOARD_InitSWD_DEBUGPins();
-    BOARD_H2GO_InitBUTTONsPins();
     BOARD_H2GO_InitI2C();
     BOARD_H2GO_InitSPI_OLED();
     BOARD_H2GO_InitRPM();
     BOARD_H2GO_InitPWR_MGN();
     BOARD_H2GO_InitWAKE_UP();
+    BOARD_H2GO_XTAL();
 }
 
 /* clang-format off */
@@ -300,7 +300,7 @@ void BOARD_InitSWD_DEBUGPins(void)
 /*
  * TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
 BOARD_H2GO_InitBUTTONsPins:
-- options: {callFromInitBoot: 'true', coreID: core0, enableClock: 'true'}
+- options: {callFromInitBoot: 'false', coreID: core0, enableClock: 'true'}
 - pin_list:
   - {pin_num: '32', peripheral: GPIO, signal: 'PIO0, 17', pin_signal: PIO0_17/ADC_9/DACOUT_0, direction: INPUT, mode: pullDown, invert: disabled, hysteresis: enabled,
     opendrain: disabled, smode: bypass, clkdiv: div0}
@@ -470,6 +470,7 @@ BOARD_H2GO_InitSPI_OLED:
   - {pin_num: '16', peripheral: SPI0, signal: SSEL0, pin_signal: PIO0_1/ACMP_I2/CLKIN, direction: OUTPUT}
   - {pin_num: '15', peripheral: GPIO, signal: 'PIO0, 15', pin_signal: PIO0_15, direction: OUTPUT, gpio_init_state: 'true'}
   - {pin_num: '14', peripheral: GPIO, signal: 'PIO0, 24', pin_signal: PIO0_24, direction: OUTPUT}
+  - {pin_num: '27', peripheral: SPI0, signal: SSEL1, pin_signal: PIO0_22/ADC_4, direction: OUTPUT}
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS ***********
  */
 /* clang-format on */
@@ -513,6 +514,9 @@ void BOARD_H2GO_InitSPI_OLED(void)
 
     /* SPI0_SSEL0 connect to P0_1 */
     SWM_SetMovablePinSelect(SWM0, kSWM_SPI0_SSEL0, kSWM_PortPin_P0_1);
+
+    /* SPI0_SSEL1 connect to P0_22 */
+    SWM_SetMovablePinSelect(SWM0, kSWM_SPI0_SSEL1, kSWM_PortPin_P0_22);
 
     /* Disable clock for switch matrix. */
     CLOCK_DisableClock(kCLOCK_Swm);
@@ -679,7 +683,6 @@ BOARD_H2GO_InitWAKE_UP:
 - pin_list:
   - {pin_num: '4', peripheral: GPIO, signal: 'PIO0, 4', pin_signal: PIO0_4/ADC_11, direction: INPUT}
   - {pin_num: '4', peripheral: PINT, signal: 'PINT, 4', pin_signal: PIO0_4/ADC_11, identifier: ''}
-  - {pin_num: '27', peripheral: SPI0, signal: SSEL1, pin_signal: PIO0_22/ADC_4, direction: OUTPUT}
   - {pin_num: '29', peripheral: GPIO, signal: 'PIO0, 20', pin_signal: PIO0_20/ADC_6, direction: INPUT}
   - {pin_num: '29', peripheral: PINT, signal: 'PINT, 5', pin_signal: PIO0_20/ADC_6, identifier: ''}
   - {pin_num: '30', peripheral: GPIO, signal: 'PIO0, 19', pin_signal: PIO0_19/ADC_7, direction: INPUT}
@@ -697,8 +700,6 @@ BOARD_H2GO_InitWAKE_UP:
 /* Function assigned for the Cortex-M0P */
 void BOARD_H2GO_InitWAKE_UP(void)
 {
-    /* Enables clock for switch matrix.: enable */
-    CLOCK_EnableClock(kCLOCK_Swm);
     /* Enables the clock for the GPIO0 module */
     CLOCK_EnableClock(kCLOCK_Gpio0);
 
@@ -722,9 +723,6 @@ void BOARD_H2GO_InitWAKE_UP(void)
     };
     /* Initialize GPIO functionality on pin PIO0_20 (pin 29)  */
     GPIO_PinInit(BOARD_H2GO_INITWAKE_UP_ACCEL_INT1_GPIO, BOARD_H2GO_INITWAKE_UP_ACCEL_INT1_PORT, BOARD_H2GO_INITWAKE_UP_ACCEL_INT1_PIN, &ACCEL_INT1_config);
-
-    /* SPI0_SSEL1 connect to P0_22 */
-    SWM_SetMovablePinSelect(SWM0, kSWM_SPI0_SSEL1, kSWM_PortPin_P0_22);
 
     SYSCON->PINTSEL[4] = ((SYSCON->PINTSEL[4] &
                            /* Mask bits to zero which are setting */
@@ -752,6 +750,40 @@ void BOARD_H2GO_InitWAKE_UP(void)
                            * PIO0_31correspond to numbers 0 to 31 and PIO1_0 to PIO1_31 correspond to numbers 32 to
                            * 63).: 0x13u */
                           | SYSCON_PINTSEL_INTPIN(0x13u));
+
+    /* Disable clock for switch matrix. */
+    CLOCK_DisableClock(kCLOCK_Swm);
+}
+
+/* clang-format off */
+/*
+ * TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
+BOARD_H2GO_XTAL:
+- options: {callFromInitBoot: 'true', coreID: core0, enableClock: 'true'}
+- pin_list:
+  - {pin_num: '17', peripheral: SYSCON, signal: XTALOUT, pin_signal: PIO0_9/XTALOUT}
+  - {pin_num: '18', peripheral: SYSCON, signal: XTALIN, pin_signal: PIO0_8/XTALIN}
+ * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS ***********
+ */
+/* clang-format on */
+
+/* FUNCTION ************************************************************************************************************
+ *
+ * Function Name : BOARD_H2GO_XTAL
+ * Description   : Configures pin routing and optionally pin electrical features.
+ *
+ * END ****************************************************************************************************************/
+/* Function assigned for the Cortex-M0P */
+void BOARD_H2GO_XTAL(void)
+{
+    /* Enables clock for switch matrix.: enable */
+    CLOCK_EnableClock(kCLOCK_Swm);
+
+    /* XTALIN connect to P0_8 */
+    SWM_SetFixedPinSelect(SWM0, kSWM_XTALIN, true);
+
+    /* XTALOUT connect to P0_9 */
+    SWM_SetFixedPinSelect(SWM0, kSWM_XTALOUT, true);
 
     /* Disable clock for switch matrix. */
     CLOCK_DisableClock(kCLOCK_Swm);

@@ -67,6 +67,9 @@ void h2go_buttons_init()	{
 	// Initialize the PINT peripheral (generated in the ConfigTools) which provides GPIO-based interrupts
 	// This will also initialize the MRT (multi-rate timer) peripheral
 	BOARD_H2GO_Init_BTN_Peripherals();
+	GPIO_PortClear(GPIO, BOARD_LED_CHG1_PORT, 1u << BOARD_LED_CHG1_PIN);	//<-- clear RED LED
+	GPIO_PortClear(GPIO, BOARD_LED_CHG2_PORT, 1u << BOARD_LED_CHG2_PIN);	//<-- clear GREEN LED
+
 }
 
 
@@ -117,9 +120,9 @@ void execute_button_isr(const uint8_t button_index){
 
 				// activate short push signaling to the application
 				if(button_index==0)
-					GPIO_PortToggle(GPIO, BOARD_INITLEDSPINS_LED_GRN_PORT, 1u << BOARD_INITLEDSPINS_LED_GRN_PIN);	//<-- toggle GREEN LED
+					GPIO_PortToggle(GPIO, BOARD_LED_CHG1_PORT, 1u << BOARD_LED_CHG1_PIN);	//<-- toggle RED LED
 				else if(button_index==1)
-					GPIO_PortToggle(GPIO, BOARD_INITLEDSPINS_LED_RED_PORT, 1u << BOARD_INITLEDSPINS_LED_RED_PIN);	//<-- toggle RED LED
+					GPIO_PortToggle(GPIO, BOARD_LED_CHG2_PORT, 1u << BOARD_LED_CHG2_PIN);	//<-- toggle GREEN LED
 				h2go_button_states[button_index].got_short_push = true;
 
 			}	else{
@@ -207,7 +210,7 @@ void MRT0_IRQHandler(void)
 			if(read_button_state(mrt_ch_num) == button_constants[mrt_ch_num].button_is_pushed_state){
 
 				// take action (raise long-push event to main program?)
-				GPIO_PortToggle(GPIO, BOARD_INITLEDSPINS_LED_BLUE_PORT, 1u << BOARD_INITLEDSPINS_LED_BLUE_PIN);	//<-- toggle BLUE LED
+//				GPIO_PortToggle(GPIO, BOARD_INITLEDSPINS_LED_BLUE_PORT, 1u << BOARD_INITLEDSPINS_LED_BLUE_PIN);	//<-- toggle BLUE LED
 				h2go_button_states[mrt_ch_num].got_long_push = true;
 
 			}
