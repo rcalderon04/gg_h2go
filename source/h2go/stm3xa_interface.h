@@ -5,8 +5,8 @@
  *      Author: nchaimanonart
  */
 
-#ifndef STM_3XACCELEROMETER_STM3XA_INTERFACE_H_
-#define STM_3XACCELEROMETER_STM3XA_INTERFACE_H_
+#ifndef H2GO_STM3XA_INTERFACE_H_
+#define H2GO_STM3XA_INTERFACE_H_
 
 /*select accelerometer parts */
 #define LIS2DE12
@@ -40,4 +40,4 @@ typedef union{
 int32_t platform_write_spi(void*, uint8_t, uint8_t*, uint16_t);
 int32_t platform_read_spi(void*, uint8_t, uint8_t*, uint16_t);
 
-#endif /* STM_3XACCELEROMETER_STM3XA_INTERFACE_H_ */
+#endif /* H2GO_STM3XA_INTERFACE_H_ */

@@ -10,6 +10,7 @@
 
 #include <stdint.h>
 #include <stdbool.h>
+#include "stc3115_Driver.h"
 
 void disp_init(void);
 
@@ -26,5 +27,7 @@ void disp_screen_st3xaUTest(int32_t*, int32_t* );
 void disp_screen_buttonUTest(uint8_t*, bool);
 void disp_screen_string(const char*);
 void disp_screen_printf(const char*, int32_t*);
+void disp_screen_stc3115UTest(STC3115_BatteryData_TypeDef*);
+
 
 #endif /* H2GO_DISPLAY_H_ */

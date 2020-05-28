@@ -92,58 +92,6 @@ void I2C0_init(void) {
 }
 
 /***********************************************************************************************************************
- * PINT_PWR initialization code
- **********************************************************************************************************************/
-/* clang-format off */
-/* TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
-instance:
-- name: 'PINT_PWR'
-- type: 'pint'
-- mode: 'interrupt_mode'
-- custom_name_enabled: 'true'
-- type_id: 'pint_cf4a806bb2a6c1ffced58ae2ed7b43af'
-- functional_group: 'BOARD_InitPeripherals'
-- peripheral: 'PINT'
-- config_sets:
-  - general:
-    - interrupt_array:
-      - 0:
-        - interrupt_id: 'INT_2'
-        - interrupt_selection: 'PINT.2'
-        - interrupt_type: 'kPINT_PinIntEnableFallEdge'
-        - callback_function: 'PINT_CALLBACK2_BATTALM'
-        - enable_callback: 'true'
-        - interrupt:
-          - IRQn: 'PIN_INT2_IRQn'
-          - enable_priority: 'false'
-          - priority: '0'
-      - 1:
-        - interrupt_id: 'INT_3'
-        - interrupt_selection: 'PINT.3'
-        - interrupt_type: 'kPINT_PinIntEnableRiseEdge'
-        - callback_function: 'PINT_CALLBACK3_VBUSDET'
-        - enable_callback: 'true'
-        - interrupt:
-          - IRQn: 'PIN_INT3_IRQn'
-          - enable_priority: 'false'
-          - priority: '0'
- * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
-/* clang-format on */
-
-void PINT_PWR_init(void) {
-  /* PINT_PWR initiation  */
-  PINT_Init(PINT_PWR_PERIPHERAL);
-  /* PINT_PWR PINT.2 configuration */
-  PINT_PinInterruptConfig(PINT_PWR_PERIPHERAL, PINT_PWR_INT_2, kPINT_PinIntEnableFallEdge, PINT_CALLBACK2_BATTALM);
-  /* PINT_PWR PINT.3 configuration */
-  PINT_PinInterruptConfig(PINT_PWR_PERIPHERAL, PINT_PWR_INT_3, kPINT_PinIntEnableRiseEdge, PINT_CALLBACK3_VBUSDET);
-  /* Enable PINT_PWR PINT.2 callback */
-  PINT_EnableCallbackByIndex(PINT_PWR_PERIPHERAL, kPINT_PinInt2);
-  /* Enable PINT_PWR PINT.3 callback */
-  PINT_EnableCallbackByIndex(PINT_PWR_PERIPHERAL, kPINT_PinInt3);
-}
-
-/***********************************************************************************************************************
  * PINT_WKE initialization code
  **********************************************************************************************************************/
 /* clang-format off */
@@ -330,58 +278,6 @@ void SPI0_init(void) {
  * BOARD_H2GO_Init_BTN_Peripherals functional group
  **********************************************************************************************************************/
 /***********************************************************************************************************************
- * PINT_BTN initialization code
- **********************************************************************************************************************/
-/* clang-format off */
-/* TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
-instance:
-- name: 'PINT_BTN'
-- type: 'pint'
-- mode: 'interrupt_mode'
-- custom_name_enabled: 'true'
-- type_id: 'pint_cf4a806bb2a6c1ffced58ae2ed7b43af'
-- functional_group: 'BOARD_H2GO_Init_BTN_Peripherals'
-- peripheral: 'PINT'
-- config_sets:
-  - general:
-    - interrupt_array:
-      - 0:
-        - interrupt_id: 'INT_0'
-        - interrupt_selection: 'PINT.0'
-        - interrupt_type: 'kPINT_PinIntEnableBothEdges'
-        - callback_function: 'PINT_CALLBACK0_SW1'
-        - enable_callback: 'true'
-        - interrupt:
-          - IRQn: 'PIN_INT0_IRQn'
-          - enable_priority: 'false'
-          - priority: '0'
-      - 1:
-        - interrupt_id: 'INT_1'
-        - interrupt_selection: 'PINT.1'
-        - interrupt_type: 'kPINT_PinIntEnableBothEdges'
-        - callback_function: 'PINT_CALLBACK1_SW2'
-        - enable_callback: 'true'
-        - interrupt:
-          - IRQn: 'PIN_INT1_IRQn'
-          - enable_priority: 'false'
-          - priority: '0'
- * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
-/* clang-format on */
-
-void PINT_BTN_init(void) {
-  /* PINT_BTN initiation  */
-  PINT_Init(PINT_BTN_PERIPHERAL);
-  /* PINT_BTN PINT.0 configuration */
-  PINT_PinInterruptConfig(PINT_BTN_PERIPHERAL, PINT_BTN_INT_0, kPINT_PinIntEnableBothEdges, PINT_CALLBACK0_SW1);
-  /* PINT_BTN PINT.1 configuration */
-  PINT_PinInterruptConfig(PINT_BTN_PERIPHERAL, PINT_BTN_INT_1, kPINT_PinIntEnableBothEdges, PINT_CALLBACK1_SW2);
-  /* Enable PINT_BTN PINT.0 callback */
-  PINT_EnableCallbackByIndex(PINT_BTN_PERIPHERAL, kPINT_PinInt0);
-  /* Enable PINT_BTN PINT.1 callback */
-  PINT_EnableCallbackByIndex(PINT_BTN_PERIPHERAL, kPINT_PinInt1);
-}
-
-/***********************************************************************************************************************
  * MRT0_BTN initialization code
  **********************************************************************************************************************/
 /* clang-format off */
@@ -441,6 +337,113 @@ void MRT0_BTN_init(void) {
   MRT_EnableInterrupts(MRT0_BTN_PERIPHERAL, MRT0_BTN_CH1_SW2, kMRT_TimerInterruptEnable);
   /* Enable interrupt MRT0_IRQn request in the NVIC */
   EnableIRQ(MRT0_BTN_IRQN);
+}
+
+/***********************************************************************************************************************
+ * PINT_BTN initialization code
+ **********************************************************************************************************************/
+/* clang-format off */
+/* TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
+instance:
+- name: 'PINT_BTN'
+- type: 'pint'
+- mode: 'interrupt_mode'
+- custom_name_enabled: 'true'
+- type_id: 'pint_cf4a806bb2a6c1ffced58ae2ed7b43af'
+- functional_group: 'BOARD_H2GO_Init_BTN_Peripherals'
+- peripheral: 'PINT'
+- config_sets:
+  - general:
+    - interrupt_array:
+      - 0:
+        - interrupt_id: 'INT_0'
+        - interrupt_selection: 'PINT.0'
+        - interrupt_type: 'kPINT_PinIntEnableBothEdges'
+        - callback_function: 'PINT_CALLBACK0_SW1'
+        - enable_callback: 'true'
+        - interrupt:
+          - IRQn: 'PIN_INT0_IRQn'
+          - enable_priority: 'false'
+          - priority: '0'
+      - 1:
+        - interrupt_id: 'INT_1'
+        - interrupt_selection: 'PINT.1'
+        - interrupt_type: 'kPINT_PinIntEnableBothEdges'
+        - callback_function: 'PINT_CALLBACK1_SW2'
+        - enable_callback: 'true'
+        - interrupt:
+          - IRQn: 'PIN_INT1_IRQn'
+          - enable_priority: 'false'
+          - priority: '0'
+ * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
+/* clang-format on */
+
+void PINT_BTN_init(void) {
+  /* PINT_BTN initiation  */
+  PINT_Init(PINT_BTN_PERIPHERAL);
+  /* PINT_BTN PINT.0 configuration */
+  PINT_PinInterruptConfig(PINT_BTN_PERIPHERAL, PINT_BTN_INT_0, kPINT_PinIntEnableBothEdges, PINT_CALLBACK0_SW1);
+  /* PINT_BTN PINT.1 configuration */
+  PINT_PinInterruptConfig(PINT_BTN_PERIPHERAL, PINT_BTN_INT_1, kPINT_PinIntEnableBothEdges, PINT_CALLBACK1_SW2);
+  /* Enable PINT_BTN PINT.0 callback */
+  PINT_EnableCallbackByIndex(PINT_BTN_PERIPHERAL, kPINT_PinInt0);
+  /* Enable PINT_BTN PINT.1 callback */
+  PINT_EnableCallbackByIndex(PINT_BTN_PERIPHERAL, kPINT_PinInt1);
+}
+
+/***********************************************************************************************************************
+ * BOARD_H2GO_Init_PWR_Peripherals functional group
+ **********************************************************************************************************************/
+/***********************************************************************************************************************
+ * PINT_PWR initialization code
+ **********************************************************************************************************************/
+/* clang-format off */
+/* TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
+instance:
+- name: 'PINT_PWR'
+- type: 'pint'
+- mode: 'interrupt_mode'
+- custom_name_enabled: 'true'
+- type_id: 'pint_cf4a806bb2a6c1ffced58ae2ed7b43af'
+- functional_group: 'BOARD_H2GO_Init_PWR_Peripherals'
+- peripheral: 'PINT'
+- config_sets:
+  - general:
+    - interrupt_array:
+      - 0:
+        - interrupt_id: 'INT_2'
+        - interrupt_selection: 'PINT.2'
+        - interrupt_type: 'kPINT_PinIntEnableFallEdge'
+        - callback_function: 'PINT_CALLBACK2_BATTALM'
+        - enable_callback: 'true'
+        - interrupt:
+          - IRQn: 'PIN_INT2_IRQn'
+          - enable_priority: 'false'
+          - priority: '0'
+      - 1:
+        - interrupt_id: 'INT_3'
+        - interrupt_selection: 'PINT.3'
+        - interrupt_type: 'kPINT_PinIntEnableRiseEdge'
+        - callback_function: 'PINT_CALLBACK3_VBUSDET'
+        - enable_callback: 'true'
+        - interrupt:
+          - IRQn: 'PIN_INT3_IRQn'
+          - enable_priority: 'false'
+          - priority: '0'
+ * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
+/* clang-format on */
+
+void PINT_PWR_init(void) {
+  /* PINT_PWR initiation  */
+  PINT_Init(PINT_PWR_PERIPHERAL);
+  /* PINT_PWR PINT.2 configuration */
+  PINT_PinInterruptConfig(PINT_PWR_PERIPHERAL, PINT_PWR_INT_2, kPINT_PinIntEnableFallEdge, PINT_CALLBACK2_BATTALM);
+  /* PINT_PWR PINT.3 configuration */
+  PINT_PinInterruptConfig(PINT_PWR_PERIPHERAL, PINT_PWR_INT_3, kPINT_PinIntEnableRiseEdge, PINT_CALLBACK3_VBUSDET);
+  /* Enable PINT_PWR PINT.2 callback */
+  PINT_EnableCallbackByIndex(PINT_PWR_PERIPHERAL, kPINT_PinInt2);
+  /* Enable PINT_PWR PINT.3 callback */
+  PINT_EnableCallbackByIndex(PINT_PWR_PERIPHERAL, kPINT_PinInt3);
 }
 
 /***********************************************************************************************************************
@@ -517,7 +520,6 @@ void BOARD_InitPeripherals(void)
 {
   /* Initialize components */
   I2C0_init();
-  PINT_PWR_init();
   PINT_WKE_init();
   SCT0_RPM_init();
   SPI0_init();
@@ -530,12 +532,14 @@ void BOARD_H2GO_Init_RPM_Peripherals(void)
 void BOARD_H2GO_Init_BTN_Peripherals(void)
 {
   /* Initialize components */
-  PINT_BTN_init();
   MRT0_BTN_init();
+  PINT_BTN_init();
 }
 
 void BOARD_H2GO_Init_PWR_Peripherals(void)
 {
+  /* Initialize components */
+  PINT_PWR_init();
 }
 
 void BOARD_H2GO_Init_WKE_Peripherals(void)

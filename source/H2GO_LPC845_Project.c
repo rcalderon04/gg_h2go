@@ -111,8 +111,11 @@ int main(void) {
     /* H2GO UNIT-TESTS? */
     PRINTF("Hello H2GOv3 World!\r\n");
 #ifdef H2GO_RUN_UNIT_TESTS
-    	H2GO_Unit_Tests_Run_All();
-    	while (1);  //don't go pass this point to main program
+	GPIO_PortSet(BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_GPIO,
+			     BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_PORT,
+				 1 << BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_PIN);
+	H2GO_Unit_Tests_Run_All();
+	while (1);  //don't go pass this point to main program
 #endif
 
     /* Check KEY1 & KEY2 for turn on mode

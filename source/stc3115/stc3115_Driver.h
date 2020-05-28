@@ -19,8 +19,8 @@
 
 
 /* Define to prevent recursive inclusion ---------------------------------------------- */
-#ifndef __STC3115_H
-#define __STC3115_H
+#ifndef STC3115_DRIVER_H
+#define STC3115_DRIVER_H
 
 /* Private define --------------------------------------------------------------------- */
 #define STC3115_SLAVE_ADDRESS            0xE0    /* STC31xx 8-bit address byte			*/
@@ -134,7 +134,7 @@ static union InternalRAM {
 	char unused3;         /* 12  -Bytes upto ..STC3115_RAM_SIZE-2 are free				*/
 	char unused4;         /* 13  -Bytes upto ..STC3115_RAM_SIZE-2 are free				*/
 	char unused5;         /* 14  -Bytes upto ..STC3115_RAM_SIZE-2 are free				*/
-	char CRC;             /* 15  last byte STC3115_RAM_SIZE-1 is the CRC				*/
+	char CRC_STC3115;             /* 15  last byte STC3115_RAM_SIZE-1 is the CRC				*/
   } reg;
 } RAMData;
 
@@ -169,7 +169,7 @@ int STC3115_GetRunningCounter(void);
 }					//c++
 #endif				//c++
 
-#endif /* __Gasgauge_H */
+#endif /* __STC3115_DRIVER_H */
 
 
  

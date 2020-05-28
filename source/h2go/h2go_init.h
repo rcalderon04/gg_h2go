@@ -5,8 +5,8 @@
  *      Author: sghionea
  */
 
-#ifndef H2GO_INIT_H_
-#define H2GO_INIT_H_
+#ifndef H2GO_H2GO_INIT_H_
+#define H2GO_H2GO_INIT_H_
 
 #include "fsl_common.h"
 #include "fsl_iocon.h"
@@ -20,4 +20,4 @@
 void H2GO_Init(void);
 
 
-#endif /* H2GO_INIT_H_ */
+#endif /* H2GO_H2GO_INIT_H_ */

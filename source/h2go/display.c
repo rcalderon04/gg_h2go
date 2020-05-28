@@ -443,3 +443,47 @@ void disp_screen_printf(const char *str, int32_t* number)
 
 	} while( u8g2_NextPage(&u8g2) );
 }
+
+void disp_screen_stc3115UTest(STC3115_BatteryData_TypeDef* p_data)
+{
+	// coordinates for drawing things to screen
+	uint8_t y;
+	const uint8_t yi = 14;
+	const uint8_t x1 = 0;
+	const uint8_t x2 = 60;
+	char strout[64];
+
+	u8g2_ClearBuffer(&u8g2);
+	//picture loop
+	u8g2_FirstPage(&u8g2);
+
+	do
+	{
+		y = 14;
+
+		// draw H2GO
+		u8g2_SetFontMode(&u8g2, 1);	// Transparent
+		u8g2_SetFontDirection(&u8g2, 0);
+		u8g2_SetFont(&u8g2, u8g2_font_7x14_mr);
+
+		u8g2_DrawStr(&u8g2, x1, y, "V(mV):");
+		itoa(p_data->Voltage, strout, 10);
+		u8g2_DrawStr(&u8g2, x2, y, strout);
+		y+=yi;
+
+		u8g2_DrawStr(&u8g2, x1, y, "I(mA):");
+		itoa(p_data->Current, strout, 10);
+		u8g2_DrawStr(&u8g2, x2, y, strout);
+		y+=yi;
+
+		u8g2_DrawStr(&u8g2, x1, y, "SoC(%):");
+		itoa(p_data->HRSOC >> 9U, strout, 10);
+		u8g2_DrawStr(&u8g2, x2, y, strout);
+		y+=yi;
+
+		u8g2_DrawStr(&u8g2, x1, y, "T(Celsius):");
+		itoa(p_data->Temperature, strout, 10);
+		u8g2_DrawStr(&u8g2, x2+25, y, strout);
+
+	} while( u8g2_NextPage(&u8g2) );
+}

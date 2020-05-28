@@ -843,16 +843,6 @@
                   <data type="Version">2.0.2</data>
                </feature>
             </dependency>
-            <dependency resourceType="SWComponent" resourceId="platform.drivers.mrt" description="MRT Driver not found in the toolchain/IDE project. Project will not compile!" problem_level="2" source="Peripherals">
-               <feature name="enabled" evaluation="equal">
-                  <data type="Boolean">true</data>
-               </feature>
-            </dependency>
-            <dependency resourceType="SWComponent" resourceId="platform.drivers.mrt" description="Unsupported version of the MRT Driver in the toolchain/IDE project. Required: ${required_value}, actual: ${actual_value}. Project might not compile correctly." problem_level="1" source="Peripherals">
-               <feature name="version" evaluation="equivalent">
-                  <data type="Version">2.0.0</data>
-               </feature>
-            </dependency>
             <dependency resourceType="SWComponent" resourceId="platform.drivers.pint" description="PINT Driver not found in the toolchain/IDE project. Project will not compile!" problem_level="2" source="Peripherals">
                <feature name="enabled" evaluation="equal">
                   <data type="Boolean">true</data>
@@ -881,6 +871,16 @@
             <dependency resourceType="SWComponent" resourceId="platform.drivers.lpc_minispi" description="Unsupported version of the SPI Driver in the toolchain/IDE project. Required: ${required_value}, actual: ${actual_value}. Project might not compile correctly." problem_level="1" source="Peripherals">
                <feature name="version" evaluation="equivalent">
                   <data type="Version">2.0.1</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.drivers.mrt" description="MRT Driver not found in the toolchain/IDE project. Project will not compile!" problem_level="2" source="Peripherals">
+               <feature name="enabled" evaluation="equal">
+                  <data type="Boolean">true</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.drivers.mrt" description="Unsupported version of the MRT Driver in the toolchain/IDE project. Required: ${required_value}, actual: ${actual_value}. Project might not compile correctly." problem_level="1" source="Peripherals">
+               <feature name="version" evaluation="equivalent">
+                  <data type="Version">2.0.0</data>
                </feature>
             </dependency>
             <dependency resourceType="SWComponent" resourceId="platform.drivers.ctimer" description="CTimer Driver not found in the toolchain/IDE project. Project will not compile!" problem_level="2" source="Peripherals">
@@ -919,16 +919,6 @@
                   <dependency resourceType="ClockOutput" resourceId="I2C0_clock" description="I2C0 clock is inactive. Problem must be resolved in another tool." problem_level="2" source="Peripherals:BOARD_InitPeripherals">
                      <feature name="frequency" evaluation="greaterThan">
                         <data type="Frequency" unit="Hz">0</data>
-                     </feature>
-                  </dependency>
-                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="PINT.pint.2" description="Signal PINT, 2 of the peripheral PINT is not routed. Problem must be resolved in another tool." problem_level="1" source="Peripherals:BOARD_InitPeripherals">
-                     <feature name="routed" evaluation="">
-                        <data type="Boolean">true</data>
-                     </feature>
-                  </dependency>
-                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="PINT.pint.3" description="Signal PINT, 3 of the peripheral PINT is not routed. Problem must be resolved in another tool." problem_level="1" source="Peripherals:BOARD_InitPeripherals">
-                     <feature name="routed" evaluation="">
-                        <data type="Boolean">true</data>
                      </feature>
                   </dependency>
                   <dependency resourceType="PeripheralUnifiedSignal" resourceId="PINT.pint.4" description="Signal PINT, 4 of the peripheral PINT is not routed. Problem must be resolved in another tool." problem_level="1" source="Peripherals:BOARD_InitPeripherals">
@@ -988,36 +978,6 @@
                            <setting name="baudRate_Bps" value="400000"/>
                            <setting name="enableTimeout" value="false"/>
                         </struct>
-                     </config_set>
-                  </instance>
-                  <instance name="PINT_PWR" uuid="74e88545-7de4-4528-953e-352e8bac064f" type="pint" type_id="pint_cf4a806bb2a6c1ffced58ae2ed7b43af" mode="interrupt_mode" peripheral="PINT" enabled="true" comment="" custom_name_enabled="true">
-                     <config_set name="general">
-                        <array name="interrupt_array">
-                           <struct name="0">
-                              <setting name="interrupt_id" value="INT_2"/>
-                              <setting name="interrupt_selection" value="PINT.2"/>
-                              <setting name="interrupt_type" value="kPINT_PinIntEnableFallEdge"/>
-                              <setting name="callback_function" value="PINT_CALLBACK2_BATTALM"/>
-                              <setting name="enable_callback" value="true"/>
-                              <struct name="interrupt">
-                                 <setting name="IRQn" value="PIN_INT2_IRQn"/>
-                                 <setting name="enable_priority" value="false"/>
-                                 <setting name="priority" value="0"/>
-                              </struct>
-                           </struct>
-                           <struct name="1">
-                              <setting name="interrupt_id" value="INT_3"/>
-                              <setting name="interrupt_selection" value="PINT.3"/>
-                              <setting name="interrupt_type" value="kPINT_PinIntEnableRiseEdge"/>
-                              <setting name="callback_function" value="PINT_CALLBACK3_VBUSDET"/>
-                              <setting name="enable_callback" value="true"/>
-                              <struct name="interrupt">
-                                 <setting name="IRQn" value="PIN_INT3_IRQn"/>
-                                 <setting name="enable_priority" value="false"/>
-                                 <setting name="priority" value="0"/>
-                              </struct>
-                           </struct>
-                        </array>
                      </config_set>
                   </instance>
                   <instance name="PINT_WKE" uuid="da8b48a3-e04c-4b05-bce3-b9419d06e6fc" type="pint" type_id="pint_cf4a806bb2a6c1ffced58ae2ed7b43af" mode="interrupt_mode" peripheral="PINT" enabled="true" comment="" custom_name_enabled="true">
@@ -1140,6 +1100,11 @@
                <description></description>
                <options/>
                <dependencies>
+                  <dependency resourceType="ClockOutput" resourceId="System_clock" description="System_clock is inactive. Problem must be resolved in another tool." problem_level="2" source="Peripherals:BOARD_H2GO_Init_BTN_Peripherals">
+                     <feature name="frequency" evaluation="greaterThan">
+                        <data type="Frequency" unit="Hz">0</data>
+                     </feature>
+                  </dependency>
                   <dependency resourceType="PeripheralUnifiedSignal" resourceId="PINT.pint.0" description="Signal PINT, 0 of the peripheral PINT is not routed. Problem must be resolved in another tool." problem_level="1" source="Peripherals:BOARD_H2GO_Init_BTN_Peripherals">
                      <feature name="routed" evaluation="">
                         <data type="Boolean">true</data>
@@ -1150,43 +1115,8 @@
                         <data type="Boolean">true</data>
                      </feature>
                   </dependency>
-                  <dependency resourceType="ClockOutput" resourceId="System_clock" description="System_clock is inactive. Problem must be resolved in another tool." problem_level="2" source="Peripherals:BOARD_H2GO_Init_BTN_Peripherals">
-                     <feature name="frequency" evaluation="greaterThan">
-                        <data type="Frequency" unit="Hz">0</data>
-                     </feature>
-                  </dependency>
                </dependencies>
                <instances>
-                  <instance name="PINT_BTN" uuid="0caa9e99-988c-4aac-9c2e-67616eac2db0" type="pint" type_id="pint_cf4a806bb2a6c1ffced58ae2ed7b43af" mode="interrupt_mode" peripheral="PINT" enabled="true" comment="" custom_name_enabled="true">
-                     <config_set name="general">
-                        <array name="interrupt_array">
-                           <struct name="0">
-                              <setting name="interrupt_id" value="INT_0"/>
-                              <setting name="interrupt_selection" value="PINT.0"/>
-                              <setting name="interrupt_type" value="kPINT_PinIntEnableBothEdges"/>
-                              <setting name="callback_function" value="PINT_CALLBACK0_SW1"/>
-                              <setting name="enable_callback" value="true"/>
-                              <struct name="interrupt">
-                                 <setting name="IRQn" value="PIN_INT0_IRQn"/>
-                                 <setting name="enable_priority" value="false"/>
-                                 <setting name="priority" value="0"/>
-                              </struct>
-                           </struct>
-                           <struct name="1">
-                              <setting name="interrupt_id" value="INT_1"/>
-                              <setting name="interrupt_selection" value="PINT.1"/>
-                              <setting name="interrupt_type" value="kPINT_PinIntEnableBothEdges"/>
-                              <setting name="callback_function" value="PINT_CALLBACK1_SW2"/>
-                              <setting name="enable_callback" value="true"/>
-                              <struct name="interrupt">
-                                 <setting name="IRQn" value="PIN_INT1_IRQn"/>
-                                 <setting name="enable_priority" value="false"/>
-                                 <setting name="priority" value="0"/>
-                              </struct>
-                           </struct>
-                        </array>
-                     </config_set>
-                  </instance>
                   <instance name="MRT0_BTN" uuid="3cd74b42-d2a0-4f83-b56a-100ca5d5e940" type="mrt" type_id="mrt_ec4ff9f008b2eee803e5f398b3b3325f" mode="general_config" peripheral="MRT0" enabled="true" comment="" custom_name_enabled="true">
                      <config_set name="fsl_mrt">
                         <setting name="mrtOperationMode" value="HSM"/>
@@ -1223,13 +1153,85 @@
                         </struct>
                      </config_set>
                   </instance>
+                  <instance name="PINT_BTN" uuid="0caa9e99-988c-4aac-9c2e-67616eac2db0" type="pint" type_id="pint_cf4a806bb2a6c1ffced58ae2ed7b43af" mode="interrupt_mode" peripheral="PINT" enabled="true" comment="" custom_name_enabled="true">
+                     <config_set name="general">
+                        <array name="interrupt_array">
+                           <struct name="0">
+                              <setting name="interrupt_id" value="INT_0"/>
+                              <setting name="interrupt_selection" value="PINT.0"/>
+                              <setting name="interrupt_type" value="kPINT_PinIntEnableBothEdges"/>
+                              <setting name="callback_function" value="PINT_CALLBACK0_SW1"/>
+                              <setting name="enable_callback" value="true"/>
+                              <struct name="interrupt">
+                                 <setting name="IRQn" value="PIN_INT0_IRQn"/>
+                                 <setting name="enable_priority" value="false"/>
+                                 <setting name="priority" value="0"/>
+                              </struct>
+                           </struct>
+                           <struct name="1">
+                              <setting name="interrupt_id" value="INT_1"/>
+                              <setting name="interrupt_selection" value="PINT.1"/>
+                              <setting name="interrupt_type" value="kPINT_PinIntEnableBothEdges"/>
+                              <setting name="callback_function" value="PINT_CALLBACK1_SW2"/>
+                              <setting name="enable_callback" value="true"/>
+                              <struct name="interrupt">
+                                 <setting name="IRQn" value="PIN_INT1_IRQn"/>
+                                 <setting name="enable_priority" value="false"/>
+                                 <setting name="priority" value="0"/>
+                              </struct>
+                           </struct>
+                        </array>
+                     </config_set>
+                  </instance>
                </instances>
             </functional_group>
             <functional_group name="BOARD_H2GO_Init_PWR_Peripherals" uuid="63afbed3-deb4-4c4f-adbb-b6cf05eeac09" called_from_default_init="false" id_prefix="" core="core0">
                <description></description>
                <options/>
-               <dependencies/>
-               <instances/>
+               <dependencies>
+                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="PINT.pint.2" description="Signal PINT, 2 of the peripheral PINT is not routed. Problem must be resolved in another tool." problem_level="1" source="Peripherals:BOARD_H2GO_Init_PWR_Peripherals">
+                     <feature name="routed" evaluation="">
+                        <data type="Boolean">true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="PINT.pint.3" description="Signal PINT, 3 of the peripheral PINT is not routed. Problem must be resolved in another tool." problem_level="1" source="Peripherals:BOARD_H2GO_Init_PWR_Peripherals">
+                     <feature name="routed" evaluation="">
+                        <data type="Boolean">true</data>
+                     </feature>
+                  </dependency>
+               </dependencies>
+               <instances>
+                  <instance name="PINT_PWR" uuid="74e88545-7de4-4528-953e-352e8bac064f" type="pint" type_id="pint_cf4a806bb2a6c1ffced58ae2ed7b43af" mode="interrupt_mode" peripheral="PINT" enabled="true" comment="" custom_name_enabled="true">
+                     <config_set name="general">
+                        <array name="interrupt_array">
+                           <struct name="0">
+                              <setting name="interrupt_id" value="INT_2"/>
+                              <setting name="interrupt_selection" value="PINT.2"/>
+                              <setting name="interrupt_type" value="kPINT_PinIntEnableFallEdge"/>
+                              <setting name="callback_function" value="PINT_CALLBACK2_BATTALM"/>
+                              <setting name="enable_callback" value="true"/>
+                              <struct name="interrupt">
+                                 <setting name="IRQn" value="PIN_INT2_IRQn"/>
+                                 <setting name="enable_priority" value="false"/>
+                                 <setting name="priority" value="0"/>
+                              </struct>
+                           </struct>
+                           <struct name="1">
+                              <setting name="interrupt_id" value="INT_3"/>
+                              <setting name="interrupt_selection" value="PINT.3"/>
+                              <setting name="interrupt_type" value="kPINT_PinIntEnableRiseEdge"/>
+                              <setting name="callback_function" value="PINT_CALLBACK3_VBUSDET"/>
+                              <setting name="enable_callback" value="true"/>
+                              <struct name="interrupt">
+                                 <setting name="IRQn" value="PIN_INT3_IRQn"/>
+                                 <setting name="enable_priority" value="false"/>
+                                 <setting name="priority" value="0"/>
+                              </struct>
+                           </struct>
+                        </array>
+                     </config_set>
+                  </instance>
+               </instances>
             </functional_group>
             <functional_group name="BOARD_H2GO_Init_WKE_Peripherals" uuid="996c196d-1605-4624-8ce7-6e6c770674a5" called_from_default_init="false" id_prefix="" core="core0">
                <description></description>
@@ -1292,7 +1294,7 @@
             <component name="system" uuid="468b7664-08bd-41da-80b9-665ee44e0095" type_id="system_54b53072540eeeb8f8e9343e71f28176">
                <config_set_global name="global_system_definitions"/>
             </component>
-            <component name="msg" uuid="c67ded94-159b-4f24-8c0d-38d707c01022" type_id="msg_6e2baaf3b97dbeef01c0043275f9a0e7">
+            <component name="msg" uuid="96975229-dc01-4fd5-9ce7-97669094fc6c" type_id="msg_6e2baaf3b97dbeef01c0043275f9a0e7">
                <config_set_global name="global_messages"/>
             </component>
          </components>

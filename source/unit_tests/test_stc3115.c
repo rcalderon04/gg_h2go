@@ -36,7 +36,7 @@ STC3115_BatteryData_TypeDef STC3115_BatteryData;
  */
 void PINT_CALLBACK3_VBUSDET(pint_pin_int_t pint_int, uint32_t pin_num)
 {
-    /* do nothing here */
+	disp_screen_string("Battery Charging");
 }
 
 
@@ -68,15 +68,24 @@ void PINT_CALLBACK2_BATTALM(pint_pin_int_t pint_int, uint32_t pin_num)	{
 	if ((alarm_pin == 0) && (alarm_trigger_status >0)) {
 		switch (alarm_trigger_status){
 			case 1:
-				PRINTF("<PINT_CALLBACK2_BATTALM>Trigger by : SOC\r\n");
+				PRINTF("<PINT_CALLBACK2_BATTALM>Triggered by : SOC\r\n");
+#ifdef OLED_ON
+				disp_screen_string("SOC INT");
+#endif
 				STC3115_AlarmSetSOCThreshold(&STC3115_ConfigData,ALARM_SOC_THRESHOLD_LOW);
 				break;
 			case 2:
-				PRINTF("<PINT_CALLBACK2_BATTALM>Trigger by : Voltage\r\n");
+				PRINTF("<PINT_CALLBACK2_BATTALM>Triggered by : Voltage\r\n");
+#ifdef OLED_ON
+				disp_screen_string("Volt INT");
+#endif
 				STC3115_AlarmSetVoltageThreshold(&STC3115_ConfigData,ALARM_VOLTAGE_THRESHOLD_LOW);
 				break;
 			case 3:
 				PRINTF("<PINT_CALLBACK2_BATTALM>Trigger by : Both SOC and Voltage\r\n");
+#ifdef OLED_ON
+				disp_screen_string("SOC&Vol INT");
+#endif
 				STC3115_AlarmSetVoltageThreshold(&STC3115_ConfigData,ALARM_VOLTAGE_THRESHOLD_LOW);
 				STC3115_AlarmSetSOCThreshold(&STC3115_ConfigData,10);
 				break;
@@ -120,6 +129,7 @@ void unit_test_stc3115(void)
 		PRINTF("<unit_test_stc3115>Check STC3115 ID --> ERROR!\r\n");
 	}
 
+    SysTick_Delay_Milliseconds(GASGAUGE_PERIOD);
 
 	while( test_case <= 3 )
 	{
@@ -142,7 +152,7 @@ void unit_test_stc3115(void)
 #ifdef OLED_ON
                 SOC_value = STC3115_BatteryData.HRSOC >> 9U;
 			    disp_screen_battery((uint8_t) (SOC_value));	//Display Battery Status on OLED
-			    disp_screen_printf("SOC:", &SOC_value);
+			    disp_screen_stc3115UTest(&STC3115_BatteryData);
 #endif
 		}
         switch (test_case) {
