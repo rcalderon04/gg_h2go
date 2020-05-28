@@ -16,6 +16,7 @@
 #include "fsl_sctimer.h"
 #include "fsl_spi.h"
 #include "fsl_mrt.h"
+#include "fsl_ctimer.h"
 
 #if defined(__cplusplus)
 extern "C" {
@@ -112,6 +113,18 @@ extern "C" {
 /* MRT0_BTN interrupt handler identifier. */
 #define MRT0_BTN_IRQHANDLER MRT0_IRQHandler
 
+/* Definitions for BOARD_H2GO_Init_CTM_Peripherals functional group */
+/* Definition of peripheral ID */
+#define CTIMER0_PERIPHERAL CTIMER0
+/* Timer tick frequency in Hz (input frequency of the timer) */
+#define CTIMER0_TICK_FREQ 1UL
+/* Timer tick period in ns (input period of the timer) */
+#define CTIMER0_TICK_PERIOD 1000000000UL
+/* Definition of channel 0 ID */
+#define CTIMER0_MATCH_0_CHANNEL kCTIMER_Match_0
+/* CTIMER0 interrupt vector ID (number). */
+#define CTIMER0_TIMER_IRQN CTIMER0_IRQn
+
 /***********************************************************************************************************************
  * Global variables
  **********************************************************************************************************************/
@@ -119,6 +132,8 @@ extern const i2c_master_config_t I2C0_config;
 extern const sctimer_config_t SCT0_RPM_initConfig;
 extern const spi_master_config_t SPI0_config;
 extern const mrt_config_t MRT0_BTN_config;
+extern const ctimer_config_t CTIMER0_config;
+extern const ctimer_match_config_t CTIMER0_Match_0_config;
 
 /***********************************************************************************************************************
  * Callback functions
@@ -137,6 +152,9 @@ extern void PINT_CALLBACK6_ACCEL_INT2(pint_pin_int_t pintr ,uint32_t pmatch_stat
 extern void PINT_CALLBACK0_SW1(pint_pin_int_t pintr ,uint32_t pmatch_status);
 /* INT_1 callback function for the PINT_BTN component */
 extern void PINT_CALLBACK1_SW2(pint_pin_int_t pintr ,uint32_t pmatch_status);
+  /* Single callback function declaration */
+extern void ctimer_match0_callback(uint32_t flags);
+extern ctimer_callback_t CTIMER0_callback[];
 
 /***********************************************************************************************************************
  * Initialization functions
@@ -146,6 +164,7 @@ void BOARD_H2GO_Init_RPM_Peripherals(void);
 void BOARD_H2GO_Init_BTN_Peripherals(void);
 void BOARD_H2GO_Init_PWR_Peripherals(void);
 void BOARD_H2GO_Init_WKE_Peripherals(void);
+void BOARD_H2GO_Init_CTM_Peripherals(void);
 
 /***********************************************************************************************************************
  * BOARD_InitBootPeripherals function

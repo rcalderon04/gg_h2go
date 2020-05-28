@@ -47,9 +47,45 @@
 #include "h2gobuttons.h"
 #include "h2go\display.h"
 #include "unit_tests\unit_tests.h"
+#include "h2go\rpm_counter.h"
 
 /* TODO: insert other definitions and declarations here. */
 h2go_unit_mode_t h2go_unit_mode = H2GO_DEFAULT_MODE;
+
+uint8_t ctimer_count = 0;
+static h2go_rpm_pulse_info_t h2go_rpm_data;
+
+
+void ctimer_match0_callback(uint32_t flags){
+
+    uint32_t rpm = 0;
+
+    /* check if there is a shut down request */
+    if (button_is_received_SW1long() == true)	{
+/* TODO: gracefully shut down */
+		h2go_unit_mode = H2GO_OFF_MODE;
+		GPIO_PortClear(BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_GPIO,
+				       BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_PORT,
+					   1 << BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_PIN);
+    }
+
+    SCT_readRPM(&h2go_rpm_data);
+	disp_screen_rpmUTest(h2go_rpm_data.counts_repetitionRate, h2go_rpm_data.counts_pulseWidth);
+	rpm = (60.0 * (H2GO_RPM_TIMEOUT_100KHZ_COUNTS/h2go_rpm_data.counts_repetitionRate));
+	h2go_leds_rpm(&rpm);
+
+    // toggle red led
+    GPIO_PortToggle(GPIO, BOARD_LED_CHG1_PORT, 1u << BOARD_LED_CHG1_PIN);
+    if (ctimer_count == 60) {
+    	disp_screen_string("H2GO Match1");
+        // toggle green led
+        GPIO_PortToggle(GPIO, BOARD_LED_CHG2_PORT, 1u << BOARD_LED_CHG2_PIN);
+        ctimer_count = 0;
+    }
+
+    ctimer_count++;
+
+}
 
 /*
  * @brief   Application entry point.
@@ -85,6 +121,13 @@ int main(void) {
      * H2GO_SERVICE_MODE: KEY1 held after 2 seconds with KEY2 held
      * H2GO_ENGINEERING_MODE: KEY1 held after logo screen with KEY2 short
      *                        pressed during logo screen
+     */
+
+    /* MVP Hardware configuration:
+     *   (1) Short SW1 --> H2GO_NORMAL_MODE
+     *   (2) Short SW1 & Short pass transistor  --> H2GO_NORMAL_MODE
+     *   (3) Short pass transistor --> H2GO_OFF_MODE
+     * Configuration (1) and (2) should only be used.
      */
     SysTick_Delay_Milliseconds(H2GO_MCU_HOLD_PWR_TICK_COUNTS);
 	if (button_is_SW1_held_now() == true) {
@@ -128,6 +171,17 @@ int main(void) {
 		default:
 			break;
 	}
+
+	/* Initialize AND START THE RPM-COUNTER SYSTEM */
+	h2go_rpm_counter_init();
+
+	/* Initialize CTIMER0 */
+	BOARD_H2GO_Init_CTM_Peripherals();
+    CTIMER_StartTimer(CTIMER0_PERIPHERAL);
+
+
+
+
     /* SOFTWARE-BLINK THE RED LED*/
     /* Force the counter to be placed into memory. */
     volatile static int i = 0 ;
@@ -138,8 +192,8 @@ int main(void) {
         // wait
         SysTick_Delay_Milliseconds(SYSTICK_1SEC);
 
-        // toggle red led
-        GPIO_PortToggle(GPIO, BOARD_LED_CHG1_PORT, 1u << BOARD_LED_CHG1_PIN);
+//        // toggle red led
+//        GPIO_PortToggle(GPIO, BOARD_LED_CHG1_PORT, 1u << BOARD_LED_CHG1_PIN);
 
     }
     return 0 ;

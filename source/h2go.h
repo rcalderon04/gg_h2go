@@ -11,6 +11,7 @@
 #include <pin_mux.h>
 #include "systick_delay.h"
 #include "fsl_gpio.h"
+#include "display.h"
 
 //#define H2GO_RUN_UNIT_TESTS   // for unit test
 
@@ -30,6 +31,10 @@
 
 /*! @brief Hold time for power on key press */
 #define H2GO_MCU_HOLD_PWR_TICK_COUNTS   (2000U)  //unit of 1m Second
+
+/*! @brief rpm leds range */
+#define H2GO_RPM_MINIMUM   (2400U)
+#define H2GO_RPM_MAXIMUM   (3200U)
 
 /*! @brief The unit mode */
 typedef enum {
@@ -52,9 +57,11 @@ typedef enum {
 
 #define H2GO_DEFAULT_MODE         H2GO_OFF_MODE;
 
+
 /*! @brief function specific to H2GO */
 void h2go_leds_blink(h2go_led_t, uint32_t, uint8_t);
 void h2go_leds_firework(void);
+void h2go_leds_rpm(uint32_t*);
 
 
 #endif /* H2GO_H_ */

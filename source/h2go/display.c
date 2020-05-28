@@ -252,13 +252,13 @@ void disp_screen_rpmUTest(uint32_t rpm, uint32_t pulse){
 			y+=yi;
 
 			u8g2_DrawStr(&u8g2, x1, y, "Hz  :");
-			itoa((uint8_t) (100000.0/rpm), strout, 10);
+			itoa((uint8_t) (H2GO_RPM_TIMEOUT_100KHZ_COUNTS/rpm), strout, 10);
 			//sprintf(strout,"%.2f Hz",100000.0/rpminfo.counts_repetitionRate);
 			u8g2_DrawStr(&u8g2, x2, y, strout);
 			y+=yi;
 
 			u8g2_DrawStr(&u8g2, x1, y, "RPM :");
-			itoa((uint32_t) (60.0 * (100000.0/pulse)), strout, 10);
+			itoa((uint32_t) (60.0 * (H2GO_RPM_TIMEOUT_100KHZ_COUNTS/rpm)), strout, 10);
 			u8g2_DrawStr(&u8g2, x2, y, strout);
 
 		} while( u8g2_NextPage(&u8g2) );
