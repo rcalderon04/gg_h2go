@@ -48,41 +48,79 @@
 #include "h2go\display.h"
 #include "unit_tests\unit_tests.h"
 #include "h2go\rpm_counter.h"
+#include "stc3115_Driver.h"
 
 /* TODO: insert other definitions and declarations here. */
 h2go_unit_mode_t h2go_unit_mode = H2GO_DEFAULT_MODE;
 
-uint8_t ctimer_count = 0;
+static int32_t SOC_value = 0;
+static STC3115_ConfigData_TypeDef STC3115_ConfigData;
+static STC3115_BatteryData_TypeDef STC3115_BatteryData;
+
+static uint8_t ctimer_count = 0;
+static uint8_t ctimer_idle_count = 0;
 static h2go_rpm_pulse_info_t h2go_rpm_data;
 
 
 void ctimer_match0_callback(uint32_t flags){
 
-    uint32_t rpm = 0;
+	/* NOTE: SysTick_Delay_Milliseconds() cannot be implemented in this call back */
+
+	uint32_t rpm = 0;
 
     /* check if there is a shut down request */
-    if (button_is_received_SW1long() == true)	{
+    if ((button_is_received_SW1long() == true)|(ctimer_idle_count == H2GO_IDLE_TIME)) {
+
 /* TODO: gracefully shut down */
+
+    	/* For Advanced HW, the unit is completely shut off. */
 		h2go_unit_mode = H2GO_OFF_MODE;
 		GPIO_PortClear(BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_GPIO,
 				       BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_PORT,
 					   1 << BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_PIN);
+
+		/* For MVP HW, the unit will be put to deep power down*/
+		disp_screen_string("GOOD BYE");
+        h2go_enter_lpw();
     }
 
+    /* Read RPM and decode to LED */
     SCT_readRPM(&h2go_rpm_data);
 	disp_screen_rpmUTest(h2go_rpm_data.counts_repetitionRate, h2go_rpm_data.counts_pulseWidth);
 	rpm = (60.0 * (H2GO_RPM_TIMEOUT_100KHZ_COUNTS/h2go_rpm_data.counts_repetitionRate));
 	h2go_leds_rpm(&rpm);
 
-    // toggle red led
+	/* Check if the unit is idle? */
+	if (rpm == 0) {
+		ctimer_idle_count++;  // Add idle timer
+	} else {
+		ctimer_idle_count=0;  // Reset idle timer
+	}
+
+
+    /* toggle red led */
     GPIO_PortToggle(GPIO, BOARD_LED_CHG1_PORT, 1u << BOARD_LED_CHG1_PIN);
-    if (ctimer_count == 60) {
-    	disp_screen_string("H2GO Match1");
-        // toggle green led
+
+    /* Every 1 Minute do the following*/
+    if (ctimer_count == H2GO_BATTERY_STATUS_INTERVAL) {
+
+    	/* Read status of battery */
+    	SOC_value = h2go_pwr_read(&STC3115_ConfigData, &STC3115_BatteryData);
+    	/* toggle green led */
         GPIO_PortToggle(GPIO, BOARD_LED_CHG2_PORT, 1u << BOARD_LED_CHG2_PIN);
         ctimer_count = 0;
     }
 
+	/* WARNING Low Battery */
+	if ((SOC_value < SOC_THRESHOLD) && (SOC_value > 0)) {
+		GPIO_PortToggle(BOARD_INITLEDSPINS_LED_BLUE_GPIO,
+				       BOARD_INITLEDSPINS_LED_BLUE_PORT,
+					   1 << BOARD_INITLEDSPINS_LED_BLUE_PIN);
+	} else {
+		GPIO_PortClear(BOARD_INITLEDSPINS_LED_BLUE_GPIO,
+				       BOARD_INITLEDSPINS_LED_BLUE_PORT,
+					   1 << BOARD_INITLEDSPINS_LED_BLUE_PIN);
+	}
     ctimer_count++;
 
 }
@@ -95,7 +133,7 @@ int main(void) {
   	/* Init board hardware. */
     BOARD_InitBootPins();
     BOARD_InitBootClocks();
-    BOARD_InitBootPeripherals();
+    BOARD_InitBootPeripherals(); //All PINTs needs to be updated together one time.
 
 /* TODO: Hardware verification before removing */
 //  	/* Init FSL debug console. */
@@ -104,9 +142,8 @@ int main(void) {
     /* H2GO INITIALIZATION */
     H2GO_Init();
     GPIO_PortToggle(GPIO, BOARD_LED_CHG1_PORT, 1u << BOARD_LED_CHG1_PIN);
-	h2go_leds_blink(H2GO_LED_RED, 50, 2);
-	h2go_leds_blink(H2GO_LED_GREEN, 50, 2);
-	h2go_leds_blink(H2GO_LED_BLUE, 50, 2);
+    h2go_leds_firework();
+
 
     /* H2GO UNIT-TESTS? */
     PRINTF("Hello H2GOv3 World!\r\n");
@@ -177,6 +214,12 @@ int main(void) {
 
 	/* Initialize AND START THE RPM-COUNTER SYSTEM */
 	h2go_rpm_counter_init();
+
+	/* Initialize Low Battery Alarm Interrupt and VBUS_DET */
+	h2go_pwr_init(&STC3115_ConfigData, &STC3115_BatteryData);
+
+	/* Initialize LIS2DE for motion wakeup */
+    h2go_motion_wakeup_init();
 
 	/* Initialize CTIMER0 */
 	BOARD_H2GO_Init_CTM_Peripherals();

@@ -12,8 +12,13 @@
 #include "systick_delay.h"
 #include "fsl_gpio.h"
 #include "display.h"
+#include "stc3115_Driver.h"
+#include "stc3115_Battery.h"
+#include <peripherals.h>
+#include <fsl_power.h>
+#include "stm3xa_interface.h"
 
-#define H2GO_RUN_UNIT_TESTS   // for unit test
+//#define H2GO_RUN_UNIT_TESTS   // for unit test
 
 // 1 second timeout at 100 kHz for flagging invalid / missing RPM input to SCTIMER
 #define H2GO_RPM_TIMEOUT_100KHZ_COUNTS	(100000U)
@@ -35,6 +40,17 @@
 /*! @brief rpm leds range */
 #define H2GO_RPM_MINIMUM   (2400U)
 #define H2GO_RPM_MAXIMUM   (3200U)
+
+/*! @brief battery checking interval */
+//#define H2GO_BATTERY_STATUS_INTERVAL   (60U)    // unit in second
+#define H2GO_BATTERY_STATUS_INTERVAL   (10U)    // unit in second
+
+/*! @brief idle time before putting unit to sleep */
+//#define H2GO_IDLE_TIME   (1800U)    // unit in second
+#define H2GO_IDLE_TIME   (12U)    // unit in second
+
+/*! @brief Low battery threshold is set to be equal for STC3115 INT */
+#define SOC_THRESHOLD     ALM_SOC
 
 /*! @brief The unit mode */
 typedef enum {
@@ -63,5 +79,11 @@ void h2go_leds_blink(h2go_led_t, uint32_t, uint8_t);
 void h2go_leds_firework(void);
 void h2go_leds_rpm(uint32_t*);
 
+void h2go_pwr_init(STC3115_ConfigData_TypeDef*, STC3115_BatteryData_TypeDef*);
+int32_t h2go_pwr_read(STC3115_ConfigData_TypeDef*, STC3115_BatteryData_TypeDef*);
+
+
+void h2go_enter_lpw(void);
+void h2go_motion_wakeup_init(void);
 
 #endif /* H2GO_H_ */

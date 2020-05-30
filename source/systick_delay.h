@@ -10,10 +10,17 @@
 
 #include "fsl_common.h"
 
+#define SYSTICK_200MSEC      (200U)
+#define SYSTICK_500MSEC      (500U)
+
 #define SYSTICK_1SEC         (1000U)
 #define SYSTICK_2SEC         (2000U)
-#define SYSTICK_500MSEC      (500U)
-#define SYSTICK_200MSEC      (200U)
+#define SYSTICK_3SEC         (3000U)
+#define SYSTICK_4SEC         (4000U)
+#define SYSTICK_5SEC         (5000U)
+
+#define SYSTICK_16SEC        (16000U)
+
 
 void SysTick_Setup();
 //void SysTick_DelayTicks(uint32_t n);
