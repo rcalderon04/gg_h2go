@@ -11,10 +11,10 @@
  **********************************************************************************************************************/
 #include "fsl_common.h"
 #include "fsl_i2c.h"
+#include "fsl_pint.h"
 #include "fsl_clock.h"
 #include "fsl_sctimer.h"
 #include "fsl_spi.h"
-#include "fsl_pint.h"
 #include "fsl_mrt.h"
 #include "fsl_ctimer.h"
 
@@ -31,30 +31,6 @@ extern "C" {
 #define I2C0_PERIPHERAL ((I2C_Type *)I2C0)
 /* Definition of the clock source frequency */
 #define I2C0_CLOCK_SOURCE 4000000UL
-/* BOARD_InitPeripherals defines for SCT0 */
-/* Definition of peripheral ID */
-#define SCT0_RPM_PERIPHERAL SCT0
-/* Definition of clock source frequency */
-#define SCT0_RPM_CLOCK_FREQ 4000000UL
-/* SCT0_RPM interrupt vector ID (number). */
-#define SCT0_RPM_IRQN SCT0_IRQn
-/* SCT0_RPM interrupt vector priority. */
-#define SCT0_RPM_IRQ_PRIORITY 0
-/* SCT0_RPM interrupt handler identifier. */
-#define SCT0_RPM_IRQHANDLER SCT0_IRQHandler
-/* Sync input 0 mask */
-#define SCT0_RPM_INPUTSYNC_0 (1U << 0U)
-/* Sync input 1 mask */
-#define SCT0_RPM_INPUTSYNC_1 (1U << 1U)
-/* Sync input 2 mask */
-#define SCT0_RPM_INPUTSYNC_2 (1U << 2U)
-/* Sync input 3 mask */
-#define SCT0_RPM_INPUTSYNC_3 (1U << 3U)
-/* BOARD_InitPeripherals defines for SPI0 */
-/* Definition of peripheral ID */
-#define SPI0_PERIPHERAL ((SPI_Type *)SPI0)
-/* Definition of the clock source frequency */
-#define SPI0_CLOCK_SOURCE 4000000UL
 /* BOARD_InitPeripherals defines for PINT */
 /* Definition of peripheral ID */
 #define PINT_PERIPHERAL ((PINT_Type *) PINT_BASE)
@@ -86,6 +62,30 @@ extern "C" {
 #define PINT_INT_5 kPINT_PinInt5
 /* Definition of PINT interrupt ID for interrupt 6  */
 #define PINT_INT_6 kPINT_PinInt6
+/* BOARD_InitPeripherals defines for SCT0 */
+/* Definition of peripheral ID */
+#define SCT0_RPM_PERIPHERAL SCT0
+/* Definition of clock source frequency */
+#define SCT0_RPM_CLOCK_FREQ 4000000UL
+/* SCT0_RPM interrupt vector ID (number). */
+#define SCT0_RPM_IRQN SCT0_IRQn
+/* SCT0_RPM interrupt vector priority. */
+#define SCT0_RPM_IRQ_PRIORITY 0
+/* SCT0_RPM interrupt handler identifier. */
+#define SCT0_RPM_IRQHANDLER SCT0_IRQHandler
+/* Sync input 0 mask */
+#define SCT0_RPM_INPUTSYNC_0 (1U << 0U)
+/* Sync input 1 mask */
+#define SCT0_RPM_INPUTSYNC_1 (1U << 1U)
+/* Sync input 2 mask */
+#define SCT0_RPM_INPUTSYNC_2 (1U << 2U)
+/* Sync input 3 mask */
+#define SCT0_RPM_INPUTSYNC_3 (1U << 3U)
+/* BOARD_InitPeripherals defines for SPI0 */
+/* Definition of peripheral ID */
+#define SPI0_PERIPHERAL ((SPI_Type *)SPI0)
+/* Definition of the clock source frequency */
+#define SPI0_CLOCK_SOURCE 4000000UL
 
 /* Definitions for BOARD_H2GO_Init_BTN_Peripherals functional group */
 /* Definition of peripheral ID */
@@ -111,9 +111,9 @@ extern "C" {
 /* Definition of peripheral ID */
 #define CTIMER0_PERIPHERAL CTIMER0
 /* Timer tick frequency in Hz (input frequency of the timer) */
-#define CTIMER0_TICK_FREQ 1UL
+#define CTIMER0_TICK_FREQ 4UL
 /* Timer tick period in ns (input period of the timer) */
-#define CTIMER0_TICK_PERIOD 1000000000UL
+#define CTIMER0_TICK_PERIOD 250000000UL
 /* Definition of channel 0 ID */
 #define CTIMER0_MATCH_0_CHANNEL kCTIMER_Match_0
 /* CTIMER0 interrupt vector ID (number). */

@@ -92,6 +92,128 @@ void I2C0_init(void) {
 }
 
 /***********************************************************************************************************************
+ * PINT initialization code
+ **********************************************************************************************************************/
+/* clang-format off */
+/* TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
+instance:
+- name: 'PINT'
+- type: 'pint'
+- mode: 'interrupt_mode'
+- custom_name_enabled: 'false'
+- type_id: 'pint_cf4a806bb2a6c1ffced58ae2ed7b43af'
+- functional_group: 'BOARD_InitPeripherals'
+- peripheral: 'PINT'
+- config_sets:
+  - general:
+    - interrupt_array:
+      - 0:
+        - interrupt_id: 'INT_0'
+        - interrupt_selection: 'PINT.0'
+        - interrupt_type: 'kPINT_PinIntEnableBothEdges'
+        - callback_function: 'PINT_CALLBACK0_SW1'
+        - enable_callback: 'true'
+        - interrupt:
+          - IRQn: 'PIN_INT0_IRQn'
+          - enable_priority: 'false'
+          - priority: '0'
+      - 1:
+        - interrupt_id: 'INT_1'
+        - interrupt_selection: 'PINT.1'
+        - interrupt_type: 'kPINT_PinIntEnableBothEdges'
+        - callback_function: 'PINT_CALLBACK1_SW2'
+        - enable_callback: 'true'
+        - interrupt:
+          - IRQn: 'PIN_INT1_IRQn'
+          - enable_priority: 'false'
+          - priority: '0'
+      - 2:
+        - interrupt_id: 'INT_2'
+        - interrupt_selection: 'PINT.2'
+        - interrupt_type: 'kPINT_PinIntEnableFallEdge'
+        - callback_function: 'PINT_CALLBACK2_BATTALM'
+        - enable_callback: 'true'
+        - interrupt:
+          - IRQn: 'PIN_INT2_IRQn'
+          - enable_priority: 'false'
+          - priority: '0'
+      - 3:
+        - interrupt_id: 'INT_3'
+        - interrupt_selection: 'PINT.3'
+        - interrupt_type: 'kPINT_PinIntEnableBothEdges'
+        - callback_function: 'PINT_CALLBACK3_VBUSDET'
+        - enable_callback: 'true'
+        - interrupt:
+          - IRQn: 'PIN_INT3_IRQn'
+          - enable_priority: 'false'
+          - priority: '0'
+      - 4:
+        - interrupt_id: 'INT_4'
+        - interrupt_selection: 'PINT.4'
+        - interrupt_type: 'kPINT_PinIntEnableFallEdge'
+        - callback_function: 'PINT_CALLBACK4_WAKEUP'
+        - enable_callback: 'true'
+        - interrupt:
+          - IRQn: 'PIN_INT4_IRQn'
+          - enable_priority: 'false'
+          - priority: '0'
+      - 5:
+        - interrupt_id: 'INT_5'
+        - interrupt_selection: 'PINT.5'
+        - interrupt_type: 'kPINT_PinIntEnableFallEdge'
+        - callback_function: 'PINT_CALLBACK5_ACCEL_INT1'
+        - enable_callback: 'true'
+        - interrupt:
+          - IRQn: 'PIN_INT5_DAC1_IRQn'
+          - enable_priority: 'false'
+          - priority: '0'
+      - 6:
+        - interrupt_id: 'INT_6'
+        - interrupt_selection: 'PINT.6'
+        - interrupt_type: 'kPINT_PinIntEnableFallEdge'
+        - callback_function: 'PINT_CALLBACK6_ACCEL_INT2'
+        - enable_callback: 'true'
+        - interrupt:
+          - IRQn: 'PIN_INT6_USART3_IRQn'
+          - enable_priority: 'false'
+          - priority: '0'
+ * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
+/* clang-format on */
+
+void PINT_init(void) {
+  /* PINT initiation  */
+  PINT_Init(PINT_PERIPHERAL);
+  /* PINT PINT.0 configuration */
+  PINT_PinInterruptConfig(PINT_PERIPHERAL, PINT_INT_0, kPINT_PinIntEnableBothEdges, PINT_CALLBACK0_SW1);
+  /* PINT PINT.1 configuration */
+  PINT_PinInterruptConfig(PINT_PERIPHERAL, PINT_INT_1, kPINT_PinIntEnableBothEdges, PINT_CALLBACK1_SW2);
+  /* PINT PINT.2 configuration */
+  PINT_PinInterruptConfig(PINT_PERIPHERAL, PINT_INT_2, kPINT_PinIntEnableFallEdge, PINT_CALLBACK2_BATTALM);
+  /* PINT PINT.3 configuration */
+  PINT_PinInterruptConfig(PINT_PERIPHERAL, PINT_INT_3, kPINT_PinIntEnableBothEdges, PINT_CALLBACK3_VBUSDET);
+  /* PINT PINT.4 configuration */
+  PINT_PinInterruptConfig(PINT_PERIPHERAL, PINT_INT_4, kPINT_PinIntEnableFallEdge, PINT_CALLBACK4_WAKEUP);
+  /* PINT PINT.5 configuration */
+  PINT_PinInterruptConfig(PINT_PERIPHERAL, PINT_INT_5, kPINT_PinIntEnableFallEdge, PINT_CALLBACK5_ACCEL_INT1);
+  /* PINT PINT.6 configuration */
+  PINT_PinInterruptConfig(PINT_PERIPHERAL, PINT_INT_6, kPINT_PinIntEnableFallEdge, PINT_CALLBACK6_ACCEL_INT2);
+  /* Enable PINT PINT.0 callback */
+  PINT_EnableCallbackByIndex(PINT_PERIPHERAL, kPINT_PinInt0);
+  /* Enable PINT PINT.1 callback */
+  PINT_EnableCallbackByIndex(PINT_PERIPHERAL, kPINT_PinInt1);
+  /* Enable PINT PINT.2 callback */
+  PINT_EnableCallbackByIndex(PINT_PERIPHERAL, kPINT_PinInt2);
+  /* Enable PINT PINT.3 callback */
+  PINT_EnableCallbackByIndex(PINT_PERIPHERAL, kPINT_PinInt3);
+  /* Enable PINT PINT.4 callback */
+  PINT_EnableCallbackByIndex(PINT_PERIPHERAL, kPINT_PinInt4);
+  /* Enable PINT PINT.5 callback */
+  PINT_EnableCallbackByIndex(PINT_PERIPHERAL, kPINT_PinInt5);
+  /* Enable PINT PINT.6 callback */
+  PINT_EnableCallbackByIndex(PINT_PERIPHERAL, kPINT_PinInt6);
+}
+
+/***********************************************************************************************************************
  * SCT0_RPM initialization code
  **********************************************************************************************************************/
 /* clang-format off */
@@ -209,128 +331,6 @@ void SPI0_init(void) {
 }
 
 /***********************************************************************************************************************
- * PINT initialization code
- **********************************************************************************************************************/
-/* clang-format off */
-/* TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
-instance:
-- name: 'PINT'
-- type: 'pint'
-- mode: 'interrupt_mode'
-- custom_name_enabled: 'false'
-- type_id: 'pint_cf4a806bb2a6c1ffced58ae2ed7b43af'
-- functional_group: 'BOARD_InitPeripherals'
-- peripheral: 'PINT'
-- config_sets:
-  - general:
-    - interrupt_array:
-      - 0:
-        - interrupt_id: 'INT_0'
-        - interrupt_selection: 'PINT.0'
-        - interrupt_type: 'kPINT_PinIntEnableBothEdges'
-        - callback_function: 'PINT_CALLBACK0_SW1'
-        - enable_callback: 'true'
-        - interrupt:
-          - IRQn: 'PIN_INT0_IRQn'
-          - enable_priority: 'false'
-          - priority: '0'
-      - 1:
-        - interrupt_id: 'INT_1'
-        - interrupt_selection: 'PINT.1'
-        - interrupt_type: 'kPINT_PinIntEnableBothEdges'
-        - callback_function: 'PINT_CALLBACK1_SW2'
-        - enable_callback: 'true'
-        - interrupt:
-          - IRQn: 'PIN_INT1_IRQn'
-          - enable_priority: 'false'
-          - priority: '0'
-      - 2:
-        - interrupt_id: 'INT_2'
-        - interrupt_selection: 'PINT.2'
-        - interrupt_type: 'kPINT_PinIntEnableFallEdge'
-        - callback_function: 'PINT_CALLBACK2_BATTALM'
-        - enable_callback: 'true'
-        - interrupt:
-          - IRQn: 'PIN_INT2_IRQn'
-          - enable_priority: 'false'
-          - priority: '0'
-      - 3:
-        - interrupt_id: 'INT_3'
-        - interrupt_selection: 'PINT.3'
-        - interrupt_type: 'kPINT_PinIntEnableRiseEdge'
-        - callback_function: 'PINT_CALLBACK3_VBUSDET'
-        - enable_callback: 'true'
-        - interrupt:
-          - IRQn: 'PIN_INT3_IRQn'
-          - enable_priority: 'false'
-          - priority: '0'
-      - 4:
-        - interrupt_id: 'INT_4'
-        - interrupt_selection: 'PINT.4'
-        - interrupt_type: 'kPINT_PinIntEnableFallEdge'
-        - callback_function: 'PINT_CALLBACK4_WAKEUP'
-        - enable_callback: 'true'
-        - interrupt:
-          - IRQn: 'PIN_INT4_IRQn'
-          - enable_priority: 'false'
-          - priority: '0'
-      - 5:
-        - interrupt_id: 'INT_5'
-        - interrupt_selection: 'PINT.5'
-        - interrupt_type: 'kPINT_PinIntEnableFallEdge'
-        - callback_function: 'PINT_CALLBACK5_ACCEL_INT1'
-        - enable_callback: 'true'
-        - interrupt:
-          - IRQn: 'PIN_INT5_DAC1_IRQn'
-          - enable_priority: 'false'
-          - priority: '0'
-      - 6:
-        - interrupt_id: 'INT_6'
-        - interrupt_selection: 'PINT.6'
-        - interrupt_type: 'kPINT_PinIntEnableFallEdge'
-        - callback_function: 'PINT_CALLBACK6_ACCEL_INT2'
-        - enable_callback: 'true'
-        - interrupt:
-          - IRQn: 'PIN_INT6_USART3_IRQn'
-          - enable_priority: 'false'
-          - priority: '0'
- * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
-/* clang-format on */
-
-void PINT_init(void) {
-  /* PINT initiation  */
-  PINT_Init(PINT_PERIPHERAL);
-  /* PINT PINT.0 configuration */
-  PINT_PinInterruptConfig(PINT_PERIPHERAL, PINT_INT_0, kPINT_PinIntEnableBothEdges, PINT_CALLBACK0_SW1);
-  /* PINT PINT.1 configuration */
-  PINT_PinInterruptConfig(PINT_PERIPHERAL, PINT_INT_1, kPINT_PinIntEnableBothEdges, PINT_CALLBACK1_SW2);
-  /* PINT PINT.2 configuration */
-  PINT_PinInterruptConfig(PINT_PERIPHERAL, PINT_INT_2, kPINT_PinIntEnableFallEdge, PINT_CALLBACK2_BATTALM);
-  /* PINT PINT.3 configuration */
-  PINT_PinInterruptConfig(PINT_PERIPHERAL, PINT_INT_3, kPINT_PinIntEnableRiseEdge, PINT_CALLBACK3_VBUSDET);
-  /* PINT PINT.4 configuration */
-  PINT_PinInterruptConfig(PINT_PERIPHERAL, PINT_INT_4, kPINT_PinIntEnableFallEdge, PINT_CALLBACK4_WAKEUP);
-  /* PINT PINT.5 configuration */
-  PINT_PinInterruptConfig(PINT_PERIPHERAL, PINT_INT_5, kPINT_PinIntEnableFallEdge, PINT_CALLBACK5_ACCEL_INT1);
-  /* PINT PINT.6 configuration */
-  PINT_PinInterruptConfig(PINT_PERIPHERAL, PINT_INT_6, kPINT_PinIntEnableFallEdge, PINT_CALLBACK6_ACCEL_INT2);
-  /* Enable PINT PINT.0 callback */
-  PINT_EnableCallbackByIndex(PINT_PERIPHERAL, kPINT_PinInt0);
-  /* Enable PINT PINT.1 callback */
-  PINT_EnableCallbackByIndex(PINT_PERIPHERAL, kPINT_PinInt1);
-  /* Enable PINT PINT.2 callback */
-  PINT_EnableCallbackByIndex(PINT_PERIPHERAL, kPINT_PinInt2);
-  /* Enable PINT PINT.3 callback */
-  PINT_EnableCallbackByIndex(PINT_PERIPHERAL, kPINT_PinInt3);
-  /* Enable PINT PINT.4 callback */
-  PINT_EnableCallbackByIndex(PINT_PERIPHERAL, kPINT_PinInt4);
-  /* Enable PINT PINT.5 callback */
-  PINT_EnableCallbackByIndex(PINT_PERIPHERAL, kPINT_PinInt5);
-  /* Enable PINT PINT.6 callback */
-  PINT_EnableCallbackByIndex(PINT_PERIPHERAL, kPINT_PinInt6);
-}
-
-/***********************************************************************************************************************
  * BOARD_H2GO_Init_BTN_Peripherals functional group
  **********************************************************************************************************************/
 /***********************************************************************************************************************
@@ -417,13 +417,13 @@ instance:
       - mode: 'kCTIMER_TimerMode'
       - clockSource: 'FunctionClock'
       - clockSourceFreq: 'H2GO_MAIN_4M_XTAL'
-      - timerPrescaler: '1 Hz'
+      - timerPrescaler: '4 Hz'
     - EnableTimerInInit: 'false'
     - matchChannels:
       - 0:
         - matchChannelPrefixId: 'Match_0'
         - matchChannel: 'kCTIMER_Match_0'
-        - matchValueStr: '1 S'
+        - matchValueStr: '0.5 s'
         - enableCounterReset: 'true'
         - enableCounterStop: 'false'
         - outControl: 'kCTIMER_Output_NoAction'
@@ -441,10 +441,10 @@ instance:
 const ctimer_config_t CTIMER0_config = {
   .mode = kCTIMER_TimerMode,
   .input = kCTIMER_Capture_0,
-  .prescale = 3999999
+  .prescale = 999999
 };
 const ctimer_match_config_t CTIMER0_Match_0_config = {
-  .matchValue = 1,
+  .matchValue = 2,
   .enableCounterReset = true,
   .enableCounterStop = false,
   .outControl = kCTIMER_Output_NoAction,
@@ -469,9 +469,9 @@ void BOARD_InitPeripherals(void)
 {
   /* Initialize components */
   I2C0_init();
+  PINT_init();
   SCT0_RPM_init();
   SPI0_init();
-  PINT_init();
 }
 
 void BOARD_H2GO_Init_RPM_Peripherals(void)

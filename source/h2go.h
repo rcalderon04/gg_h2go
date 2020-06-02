@@ -42,15 +42,18 @@
 #define H2GO_RPM_MAXIMUM   (3200U)
 
 /*! @brief battery checking interval */
-//#define H2GO_BATTERY_STATUS_INTERVAL   (60U)    // unit in second
-#define H2GO_BATTERY_STATUS_INTERVAL   (10U)    // unit in second
+//#define H2GO_BATTERY_STATUS_INTERVAL   (60U)    // unit in 0.25second
+#define H2GO_BATTERY_STATUS_INTERVAL   4*(10U)    // unit in 0.25second
 
 /*! @brief idle time before putting unit to sleep */
-//#define H2GO_IDLE_TIME   (1800U)    // unit in second
-#define H2GO_IDLE_TIME   (12U)    // unit in second
+//#define H2GO_IDLE_TIME   (1800U)    // unit in 0.25second
+#define H2GO_IDLE_TIME   4*(60U)    // unit in 0.25second
 
 /*! @brief Low battery threshold is set to be equal for STC3115 INT */
+#define ALARM_SOC_TEST_THRESHOLD  99U
 #define SOC_THRESHOLD     ALM_SOC
+//#define SOC_THRESHOLD     ALARM_SOC_TEST_THRESHOLD  //This is for testing.
+#define SOC_FULL_CHARGE   95U
 
 /*! @brief The unit mode */
 typedef enum {

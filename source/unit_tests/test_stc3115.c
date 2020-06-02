@@ -31,6 +31,7 @@ int test_case = 1;
 STC3115_ConfigData_TypeDef STC3115_ConfigData;
 STC3115_BatteryData_TypeDef STC3115_BatteryData;
 
+#ifdef H2GO_RUN_UNIT_TESTS
 /*
  * Callback function when vbus pin is detected.
  */
@@ -38,7 +39,7 @@ void PINT_CALLBACK3_VBUSDET(pint_pin_int_t pint_int, uint32_t pin_num)
 {
 	disp_screen_string("Battery Charging");
 }
-
+#endif
 
 void PINT_CALLBACK2_BATTALM(pint_pin_int_t pint_int, uint32_t pin_num)	{
 	uint8_t alarm_pin = 1;

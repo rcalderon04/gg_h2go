@@ -60,6 +60,7 @@ static STC3115_BatteryData_TypeDef STC3115_BatteryData;
 static uint8_t ctimer_count = 0;
 static uint8_t ctimer_idle_count = 0;
 static h2go_rpm_pulse_info_t h2go_rpm_data;
+static uint8_t vbus_status = 0;
 
 
 void ctimer_match0_callback(uint32_t flags){
@@ -67,6 +68,11 @@ void ctimer_match0_callback(uint32_t flags){
 	/* NOTE: SysTick_Delay_Milliseconds() cannot be implemented in this call back */
 
 	uint32_t rpm = 0;
+
+	/* check if USB plugged in */
+	vbus_status =	GPIO_PinRead(BOARD_H2GO_INITPWR_MGN_VBUS_DET_GPIO,
+			                     BOARD_H2GO_INITPWR_MGN_VBUS_DET_PORT,
+			                     BOARD_H2GO_INITPWR_MGN_VBUS_DET_PIN);
 
     /* check if there is a shut down request */
     if ((button_is_received_SW1long() == true)|(ctimer_idle_count == H2GO_IDLE_TIME)) {
@@ -90,8 +96,9 @@ void ctimer_match0_callback(uint32_t flags){
 	rpm = (60.0 * (H2GO_RPM_TIMEOUT_100KHZ_COUNTS/h2go_rpm_data.counts_repetitionRate));
 	h2go_leds_rpm(&rpm);
 
-	/* Check if the unit is idle? */
-	if (rpm == 0) {
+	/* Check if the unit is idle?
+	 * If the hall-effect is running or charger plugged-in, it will never go to sleep*/
+	if ((rpm == 0) && (vbus_status == false)) {
 		ctimer_idle_count++;  // Add idle timer
 	} else {
 		ctimer_idle_count=0;  // Reset idle timer
@@ -108,22 +115,59 @@ void ctimer_match0_callback(uint32_t flags){
     	SOC_value = h2go_pwr_read(&STC3115_ConfigData, &STC3115_BatteryData);
     	/* toggle green led */
         GPIO_PortToggle(GPIO, BOARD_LED_CHG2_PORT, 1u << BOARD_LED_CHG2_PIN);
+        /* reset timer */
         ctimer_count = 0;
     }
 
 	/* WARNING Low Battery */
-	if ((SOC_value < SOC_THRESHOLD) && (SOC_value > 0)) {
-		GPIO_PortToggle(BOARD_INITLEDSPINS_LED_BLUE_GPIO,
-				       BOARD_INITLEDSPINS_LED_BLUE_PORT,
-					   1 << BOARD_INITLEDSPINS_LED_BLUE_PIN);
+	if (vbus_status == false) {
+		// Blinking BLUE LED when the battery is low and not charging
+		if ((SOC_value < SOC_THRESHOLD) && (SOC_value > 0)) {
+			GPIO_PortToggle(BOARD_INITLEDSPINS_LED_BLUE_GPIO,
+						   BOARD_INITLEDSPINS_LED_BLUE_PORT,
+						   1 << BOARD_INITLEDSPINS_LED_BLUE_PIN);
+		} else {
+			GPIO_PortClear(BOARD_INITLEDSPINS_LED_BLUE_GPIO,
+						   BOARD_INITLEDSPINS_LED_BLUE_PORT,
+						   1 << BOARD_INITLEDSPINS_LED_BLUE_PIN);
+		}
 	} else {
-		GPIO_PortClear(BOARD_INITLEDSPINS_LED_BLUE_GPIO,
-				       BOARD_INITLEDSPINS_LED_BLUE_PORT,
-					   1 << BOARD_INITLEDSPINS_LED_BLUE_PIN);
+		// Turn BLUE LED off when charging is done
+		if (SOC_value > SOC_FULL_CHARGE) {
+			GPIO_PortClear(BOARD_INITLEDSPINS_LED_BLUE_GPIO,
+						 BOARD_INITLEDSPINS_LED_BLUE_PORT,
+						 1 << BOARD_INITLEDSPINS_LED_BLUE_PIN);
+		} else {
+			GPIO_PortSet(BOARD_INITLEDSPINS_LED_BLUE_GPIO,
+						 BOARD_INITLEDSPINS_LED_BLUE_PORT,
+						 1 << BOARD_INITLEDSPINS_LED_BLUE_PIN);
+		}
+
 	}
     ctimer_count++;
 
 }
+
+#ifndef H2GO_RUN_UNIT_TESTS   // guarding the same function when doing a unit test.
+/*
+ * Callback function when vbus pin is detected.
+ */
+void PINT_CALLBACK3_VBUSDET(pint_pin_int_t pint_int, uint32_t pin_num)
+{
+	vbus_status =	GPIO_PinRead(BOARD_H2GO_INITPWR_MGN_VBUS_DET_GPIO,
+			                     BOARD_H2GO_INITPWR_MGN_VBUS_DET_PORT,
+			                     BOARD_H2GO_INITPWR_MGN_VBUS_DET_PIN);
+	if (vbus_status == true) {
+		GPIO_PortSet(BOARD_INITLEDSPINS_LED_BLUE_GPIO,
+			         BOARD_INITLEDSPINS_LED_BLUE_PORT,
+				     1 << BOARD_INITLEDSPINS_LED_BLUE_PIN);
+	} else {
+		GPIO_PortClear(BOARD_INITLEDSPINS_LED_BLUE_GPIO,
+			           BOARD_INITLEDSPINS_LED_BLUE_PORT,
+				       1 << BOARD_INITLEDSPINS_LED_BLUE_PIN);
+	}
+}
+#endif
 
 /*
  * @brief   Application entry point.
@@ -224,8 +268,6 @@ int main(void) {
 	/* Initialize CTIMER0 */
 	BOARD_H2GO_Init_CTM_Peripherals();
     CTIMER_StartTimer(CTIMER0_PERIPHERAL);
-
-
 
 
     /* SOFTWARE-BLINK THE RED LED*/
