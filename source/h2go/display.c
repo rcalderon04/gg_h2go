@@ -34,7 +34,14 @@ void disp_init()	{
 #endif
 
 #ifdef BOARD_OLED_SPI
-	u8g2_Setup_ssd1306_128x64_noname_2(&u8g2, U8G2_R2, u8x8_byte_LPC845_hw_spi, u8x8_gpio_and_delay_spi);
+	// 1/4 frame buffer (least ram)
+	//u8g2_Setup_ssd1306_128x64_noname_2(&u8g2, U8G2_R2, u8x8_byte_LPC845_hw_spi, u8x8_gpio_and_delay_spi);
+
+	// 1/2 frame buffer ()
+	//u8g2_Setup_ssd1306_128x64_noname_2(&u8g2, U8G2_R2, u8x8_byte_LPC845_hw_spi, u8x8_gpio_and_delay_spi);
+
+	// full frame buffer (most ram)
+	u8g2_Setup_ssd1306_128x64_noname_f(&u8g2, U8G2_R2, u8x8_byte_LPC845_hw_spi, u8x8_gpio_and_delay_spi);
 #endif
 	u8g2_InitDisplay(&u8g2);
 	u8g2_SetPowerSave(&u8g2, 0);
@@ -486,4 +493,12 @@ void disp_screen_stc3115UTest(STC3115_BatteryData_TypeDef* p_data)
 		u8g2_DrawStr(&u8g2, x2+25, y, strout);
 
 	} while( u8g2_NextPage(&u8g2) );
+}
+
+void disp_sleep()	{
+	u8g2_SetPowerSave(&u8g2,1);
+}
+
+void disp_unsleep()	{
+	u8g2_SetPowerSave(&u8g2,0);
 }

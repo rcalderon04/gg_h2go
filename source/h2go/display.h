@@ -29,5 +29,8 @@ void disp_screen_string(const char*);
 void disp_screen_printf(const char*, int32_t*);
 void disp_screen_stc3115UTest(STC3115_BatteryData_TypeDef*);
 
+void disp_sleep();
+void disp_unsleep();
+
 
 #endif /* H2GO_DISPLAY_H_ */
