@@ -18,8 +18,8 @@
 *******************************************************************************/
 
 /* Define to prevent recursive inclusion ------------------------------------ */
-#ifndef __STC3115_I2C_H
-#define __STC3115_I2C_H
+#ifndef STC3115_I2C_H
+#define STC3115_I2C_H
 
 #define STC3115_SLAVE_ADDRESS_7BIT 0x70
 #define STC3115_SLAVE_ADDRESS_8BIT_WRITE 0xE0

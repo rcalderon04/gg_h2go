@@ -26,10 +26,20 @@
 #define ALARM_SOC_THRESHOLD_HIGH 50U
 #define ALARM_SOC_THRESHOLD_LOW 10U
 
-
+int32_t SOC_value = 0;
 int test_case = 1;
 STC3115_ConfigData_TypeDef STC3115_ConfigData;
 STC3115_BatteryData_TypeDef STC3115_BatteryData;
+
+#ifdef H2GO_RUN_UNIT_TESTS
+/*
+ * Callback function when vbus pin is detected.
+ */
+void PINT_CALLBACK3_VBUSDET(pint_pin_int_t pint_int, uint32_t pin_num)
+{
+	disp_screen_string("Battery Charging");
+}
+#endif
 
 void PINT_CALLBACK2_BATTALM(pint_pin_int_t pint_int, uint32_t pin_num)	{
 	uint8_t alarm_pin = 1;
@@ -52,22 +62,31 @@ void PINT_CALLBACK2_BATTALM(pint_pin_int_t pint_int, uint32_t pin_num)	{
 			STC3115_BatteryData.RemTime);
 	}
 	// THIS ISR WILL FIRE WHEN ALM PIN IS ACTIVE LOW.
-	alarm_pin = GPIO_PinRead(BOARD_H2GO_INITBATT_ALM_PINS_BATT_ALM_GPIO,
-			                    BOARD_H2GO_INITBATT_ALM_PINS_BATT_ALM_PORT,
-								BOARD_H2GO_INITBATT_ALM_PINS_BATT_ALM_PIN);
+	alarm_pin = GPIO_PinRead(BOARD_H2GO_INITPWR_MGN_STC3115_ALM_GPIO,
+							 BOARD_H2GO_INITPWR_MGN_STC3115_ALM_PORT,
+							 BOARD_H2GO_INITPWR_MGN_STC3115_ALM_PIN);
 	alarm_trigger_status = STC3115_AlarmGet();
 	if ((alarm_pin == 0) && (alarm_trigger_status >0)) {
 		switch (alarm_trigger_status){
 			case 1:
-				PRINTF("<PINT_CALLBACK2_BATTALM>Trigger by : SOC\r\n");
+				PRINTF("<PINT_CALLBACK2_BATTALM>Triggered by : SOC\r\n");
+#ifdef OLED_ON
+				disp_screen_string("SOC INT");
+#endif
 				STC3115_AlarmSetSOCThreshold(&STC3115_ConfigData,ALARM_SOC_THRESHOLD_LOW);
 				break;
 			case 2:
-				PRINTF("<PINT_CALLBACK2_BATTALM>Trigger by : Voltage\r\n");
+				PRINTF("<PINT_CALLBACK2_BATTALM>Triggered by : Voltage\r\n");
+#ifdef OLED_ON
+				disp_screen_string("Volt INT");
+#endif
 				STC3115_AlarmSetVoltageThreshold(&STC3115_ConfigData,ALARM_VOLTAGE_THRESHOLD_LOW);
 				break;
 			case 3:
 				PRINTF("<PINT_CALLBACK2_BATTALM>Trigger by : Both SOC and Voltage\r\n");
+#ifdef OLED_ON
+				disp_screen_string("SOC&Vol INT");
+#endif
 				STC3115_AlarmSetVoltageThreshold(&STC3115_ConfigData,ALARM_VOLTAGE_THRESHOLD_LOW);
 				STC3115_AlarmSetSOCThreshold(&STC3115_ConfigData,10);
 				break;
@@ -76,9 +95,9 @@ void PINT_CALLBACK2_BATTALM(pint_pin_int_t pint_int, uint32_t pin_num)	{
 		}
 		if (STC3115_AlarmClear() == STC3115_OK) {
 			PRINTF("<PINT_CALLBACK2_BATTALM>Alarm Clear\r\n");
-			alarm_pin = GPIO_PinRead(BOARD_H2GO_INITBATT_ALM_PINS_BATT_ALM_GPIO,
-										BOARD_H2GO_INITBATT_ALM_PINS_BATT_ALM_PORT,
-										BOARD_H2GO_INITBATT_ALM_PINS_BATT_ALM_PIN);
+			alarm_pin = GPIO_PinRead(BOARD_H2GO_INITPWR_MGN_STC3115_ALM_GPIO,
+									 BOARD_H2GO_INITPWR_MGN_STC3115_ALM_PORT,
+									 BOARD_H2GO_INITPWR_MGN_STC3115_ALM_PIN);
 			PRINTF("<PINT_CALLBACK2_BATTALM>Alarm PIN = %i\r\n", alarm_pin);
 		} else {
 			PRINTF("<PINT_CALLBACK2_BATTALM>Alarm Clear ERROR!\r\n");
@@ -90,10 +109,11 @@ void unit_test_stc3115(void)
 {
 
 	PRINTF("<unit_test_stc3115>BEGINNING OF UNIT TEST: stc3115 driver\r\n");
-	BOARD_H2GO_Init_BAT_Peripherals();  //Activate Low Battery Alarm Interrupt
+	BOARD_H2GO_Init_PWR_Peripherals();  //Activate Low Battery Alarm Interrupt
 
 #ifdef OLED_ON
 	disp_init();
+	disp_screen_string("UTest: STC3115");
 #endif
 
 	PRINTF("<unit_test_stc3115>stc3115 reset\r\n");
@@ -110,6 +130,7 @@ void unit_test_stc3115(void)
 		PRINTF("<unit_test_stc3115>Check STC3115 ID --> ERROR!\r\n");
 	}
 
+    SysTick_Delay_Milliseconds(GASGAUGE_PERIOD);
 
 	while( test_case <= 3 )
 	{
@@ -130,7 +151,9 @@ void unit_test_stc3115(void)
 				STC3115_BatteryData.RemTime,
 				test_case);
 #ifdef OLED_ON
-			    disp_screen_battery((uint8_t) (STC3115_BatteryData.HRSOC >> 9U));	//Display Battery Status on OLED
+                SOC_value = STC3115_BatteryData.HRSOC >> 9U;
+			    disp_screen_battery((uint8_t) (SOC_value));	//Display Battery Status on OLED
+			    disp_screen_stc3115UTest(&STC3115_BatteryData);
 #endif
 		}
         switch (test_case) {

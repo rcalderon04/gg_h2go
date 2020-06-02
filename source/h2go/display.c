@@ -34,7 +34,7 @@ void disp_init()	{
 #endif
 
 #ifdef BOARD_OLED_SPI
-	u8g2_Setup_ssd1306_128x64_noname_2(&u8g2, U8G2_R0, u8x8_byte_LPC845_hw_spi, u8x8_gpio_and_delay_spi);
+	u8g2_Setup_ssd1306_128x64_noname_2(&u8g2, U8G2_R2, u8x8_byte_LPC845_hw_spi, u8x8_gpio_and_delay_spi);
 #endif
 	u8g2_InitDisplay(&u8g2);
 	u8g2_SetPowerSave(&u8g2, 0);
@@ -252,13 +252,13 @@ void disp_screen_rpmUTest(uint32_t rpm, uint32_t pulse){
 			y+=yi;
 
 			u8g2_DrawStr(&u8g2, x1, y, "Hz  :");
-			itoa((uint8_t) (100000.0/rpm), strout, 10);
+			itoa((uint8_t) (H2GO_RPM_TIMEOUT_100KHZ_COUNTS/rpm), strout, 10);
 			//sprintf(strout,"%.2f Hz",100000.0/rpminfo.counts_repetitionRate);
 			u8g2_DrawStr(&u8g2, x2, y, strout);
 			y+=yi;
 
 			u8g2_DrawStr(&u8g2, x1, y, "RPM :");
-			itoa((uint32_t) (60.0 * (100000.0/pulse)), strout, 10);
+			itoa((uint32_t) (60.0 * (H2GO_RPM_TIMEOUT_100KHZ_COUNTS/rpm)), strout, 10);
 			u8g2_DrawStr(&u8g2, x2, y, strout);
 
 		} while( u8g2_NextPage(&u8g2) );
@@ -334,50 +334,156 @@ void disp_screen_st3xaUTest(int32_t* p_acceleration_mg, int32_t* p_temperature_d
 	//picture loop
 	u8g2_FirstPage(&u8g2);
 
-//	if ((rpm != 0) && (pulse != 0)) {
-		do
-		{
-			y = 14;
+	do
+	{
+		y = 14;
 
-			// draw H2GO
-			u8g2_SetFontMode(&u8g2, 1);	// Transparent
-			u8g2_SetFontDirection(&u8g2, 0);
-			u8g2_SetFont(&u8g2, u8g2_font_7x14_mr);
+		// draw H2GO
+		u8g2_SetFontMode(&u8g2, 1);	// Transparent
+		u8g2_SetFontDirection(&u8g2, 0);
+		u8g2_SetFont(&u8g2, u8g2_font_7x14_mr);
 
-			u8g2_DrawStr(&u8g2, x1, y, "x(mg):");
-			itoa(*p_acceleration_mg, strout, 10);
-			u8g2_DrawStr(&u8g2, x2, y, strout);
-			y+=yi;
+		u8g2_DrawStr(&u8g2, x1, y, "x(mg):");
+		itoa(*p_acceleration_mg, strout, 10);
+		u8g2_DrawStr(&u8g2, x2, y, strout);
+		y+=yi;
 
-			u8g2_DrawStr(&u8g2, x1, y, "y(mg):");
-			itoa(*(p_acceleration_mg+1), strout, 10);
-			u8g2_DrawStr(&u8g2, x2, y, strout);
-			y+=yi;
+		u8g2_DrawStr(&u8g2, x1, y, "y(mg):");
+		itoa(*(p_acceleration_mg+1), strout, 10);
+		u8g2_DrawStr(&u8g2, x2, y, strout);
+		y+=yi;
 
-			u8g2_DrawStr(&u8g2, x1, y, "z(mg):");
-			itoa(*(p_acceleration_mg+2), strout, 10);
-			u8g2_DrawStr(&u8g2, x2, y, strout);
-			y+=yi;
+		u8g2_DrawStr(&u8g2, x1, y, "z(mg):");
+		itoa(*(p_acceleration_mg+2), strout, 10);
+		u8g2_DrawStr(&u8g2, x2, y, strout);
+		y+=yi;
 
-			u8g2_DrawStr(&u8g2, x1, y, "T(Celsius):");
-			itoa(*p_temperature_degC, strout, 10);
-			u8g2_DrawStr(&u8g2, x2+25, y, strout);
+		u8g2_DrawStr(&u8g2, x1, y, "T(Celsius):");
+		itoa(*p_temperature_degC, strout, 10);
+		u8g2_DrawStr(&u8g2, x2+25, y, strout);
 
-		} while( u8g2_NextPage(&u8g2) );
-//	} else {
-//		do
-//		{
-//			y = 14;
-//
-//			// draw H2GO
-//			u8g2_SetFontMode(&u8g2, 1);	// Transparent
-//			u8g2_SetFontDirection(&u8g2, 0);
-//			u8g2_SetFont(&u8g2, u8g2_font_7x14_mr);
-//
-//			u8g2_DrawStr(&u8g2, x1, y, "No RPM Input");
-//			y+=yi;
-//			u8g2_DrawStr(&u8g2, x1, y, "Motorcycle Off?");
-//		} while( u8g2_NextPage(&u8g2) );
-//	}
+	} while( u8g2_NextPage(&u8g2) );
+}
 
+void disp_screen_buttonUTest(uint8_t* sw_number, bool short_press)
+{
+	// coordinates for drawing things to screen
+	uint8_t y;
+	const uint8_t x1 = 0;
+	const uint8_t x2 = 60;
+	char strout[64];
+
+	u8g2_ClearBuffer(&u8g2);
+	//picture loop
+	u8g2_FirstPage(&u8g2);
+
+	do
+	{
+		y = 14;
+
+		u8g2_SetFontMode(&u8g2, 1);	// Transparent
+		u8g2_SetFontDirection(&u8g2, 0);
+		u8g2_SetFont(&u8g2, u8g2_font_7x14_mr);
+		if (short_press) {
+			u8g2_DrawStr(&u8g2, x1, y, "short:");
+		} else {
+			u8g2_DrawStr(&u8g2, x1, y, "long :");
+		}
+		itoa(*sw_number, strout, 10);
+		u8g2_DrawStr(&u8g2, x2, y, strout);
+
+	} while( u8g2_NextPage(&u8g2) );
+}
+
+void disp_screen_string(const char *str)
+{
+	// coordinates for drawing things to screen
+	uint8_t y;
+	const uint8_t x1 = 0;
+
+	u8g2_ClearBuffer(&u8g2);
+	//picture loop
+	u8g2_FirstPage(&u8g2);
+
+	do
+	{
+		y = 14;
+
+		u8g2_SetFontMode(&u8g2, 1);	// Transparent
+		u8g2_SetFontDirection(&u8g2, 0);
+		u8g2_SetFont(&u8g2, u8g2_font_7x14_mr);
+		u8g2_DrawStr(&u8g2, x1, y, str);
+
+	} while( u8g2_NextPage(&u8g2) );
+}
+
+void disp_screen_printf(const char *str, int32_t* number)
+{
+	// coordinates for drawing things to screen
+	uint8_t y;
+	const uint8_t x1 = 0;
+	const uint8_t x2 = 60;
+	char strout[64];
+
+	u8g2_ClearBuffer(&u8g2);
+	//picture loop
+	u8g2_FirstPage(&u8g2);
+
+	do
+	{
+		y = 14;
+
+		u8g2_SetFontMode(&u8g2, 1);	// Transparent
+		u8g2_SetFontDirection(&u8g2, 0);
+		u8g2_SetFont(&u8g2, u8g2_font_7x14_mr);
+		u8g2_DrawStr(&u8g2, x1, y, str);
+
+		itoa(*number, strout, 10);
+		u8g2_DrawStr(&u8g2, x2, y, strout);
+
+	} while( u8g2_NextPage(&u8g2) );
+}
+
+void disp_screen_stc3115UTest(STC3115_BatteryData_TypeDef* p_data)
+{
+	// coordinates for drawing things to screen
+	uint8_t y;
+	const uint8_t yi = 14;
+	const uint8_t x1 = 0;
+	const uint8_t x2 = 60;
+	char strout[64];
+
+	u8g2_ClearBuffer(&u8g2);
+	//picture loop
+	u8g2_FirstPage(&u8g2);
+
+	do
+	{
+		y = 14;
+
+		// draw H2GO
+		u8g2_SetFontMode(&u8g2, 1);	// Transparent
+		u8g2_SetFontDirection(&u8g2, 0);
+		u8g2_SetFont(&u8g2, u8g2_font_7x14_mr);
+
+		u8g2_DrawStr(&u8g2, x1, y, "V(mV):");
+		itoa(p_data->Voltage, strout, 10);
+		u8g2_DrawStr(&u8g2, x2, y, strout);
+		y+=yi;
+
+		u8g2_DrawStr(&u8g2, x1, y, "I(mA):");
+		itoa(p_data->Current, strout, 10);
+		u8g2_DrawStr(&u8g2, x2, y, strout);
+		y+=yi;
+
+		u8g2_DrawStr(&u8g2, x1, y, "SoC(%):");
+		itoa(p_data->HRSOC >> 9U, strout, 10);
+		u8g2_DrawStr(&u8g2, x2, y, strout);
+		y+=yi;
+
+		u8g2_DrawStr(&u8g2, x1, y, "T(Celsius):");
+		itoa(p_data->Temperature, strout, 10);
+		u8g2_DrawStr(&u8g2, x2+25, y, strout);
+
+	} while( u8g2_NextPage(&u8g2) );
 }

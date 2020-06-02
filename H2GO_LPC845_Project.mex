@@ -2,8 +2,7 @@
 <configuration name="LPC845" version="1.7" xsi:schemaLocation="http://mcuxpresso.nxp.com/XSD/mex_configuration_1.7 http://mcuxpresso.nxp.com/XSD/mex_configuration_1.7.xsd" uuid="34d49df4-b877-4b43-a605-9b41bace9016" xmlns="http://mcuxpresso.nxp.com/XSD/mex_configuration_1.7" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
    <common>
       <processor>LPC845</processor>
-      <package>LPC845M301JBD64</package>
-      <board>LPCXpresso845</board>
+      <package>LPC845M301JHI33</package>
       <mcu_data>ksdk2_0</mcu_data>
       <cores selected="core0">
          <core name="Cortex-M0P" id="core0" description="M0P core"/>
@@ -24,70 +23,37 @@
          <pins_profile>
             <processor_version>7.0.1</processor_version>
             <pin_labels>
-               <pin_label pin_num="48" pin_signal="PIO0_0/ACMP_I1" label="D1/P0_0-GREEN" identifier="LED_GREEN"/>
-               <pin_label pin_num="24" pin_signal="PIO1_15" label="D2/P3[44]/P1_15-BLUE" identifier="LED_BLUE"/>
-               <pin_label pin_num="4" pin_signal="PIO0_12" label="D3/P3[45]/SW1/P0_12-RED-ISP" identifier="LED_RED;SW1"/>
-               <pin_label pin_num="37" pin_signal="PIO1_17" label="P3[13]/P6[1]/U4[31]/TARGET_TX_DEBUG_P1_17" identifier="DEBUG_UART_TX"/>
-               <pin_label pin_num="36" pin_signal="PIO1_16" label="P7[1]/U4[32]/TARGET_RX_DEBUG_P1_16" identifier="DEBUG_UART_RX"/>
-               <pin_label pin_num="14" pin_signal="SWDIO/PIO0_2" label="U4[17]/P4[2]/TARGET_SWDIO" identifier="DEBUG_SWD_SWDIO"/>
-               <pin_label pin_num="12" pin_signal="SWCLK/PIO0_3" label="U4[16]/P4[4]/TARGET_SWCLK" identifier="DEBUG_SWD_SWCLK"/>
-               <pin_label pin_num="5" pin_signal="RESETN/PIO0_5" label="P3[4]/J5[3]/U4[8]/P4[10]/SW3[1]/TARGET_nRESET-P0_5" identifier="DEBUG_SWD_RESETN"/>
-               <pin_label pin_num="6" pin_signal="PIO0_4/ADC_11" label="P3[50]/SW2/P0_4-WAKEUP" identifier="H2GOSW1;H2GOWAKEUP" comment="eval board SW2, it is active-low on the board with a 100kohm pullup"/>
-               <pin_label pin_num="1" pin_signal="PIO1_8/CAPT_YL" label="SJ13/P3[24]/P1_8-CAPT_Y_LOW"/>
-               <pin_label pin_num="2" pin_signal="PIO0_13/ADC_10" label="J3[8]/P0_13"/>
-               <pin_label pin_num="3" pin_signal="PIO1_9/CAPT_YH" label="U3[54]/C19/P3[27]/CAPT_Y_HIGH"/>
-               <pin_label pin_num="9" pin_signal="PIO1_12" label="J3[9]/P1_12-I2C_SCL1"/>
-               <pin_label pin_num="10" pin_signal="PIO0_28/WKTCLKIN" label="J2[2]/P0_28" identifier="OLED_CD"/>
-               <pin_label pin_num="11" pin_signal="PIO1_13" label="J3[10]/P1_13-I2C_SDA1"/>
-               <pin_label pin_num="13" pin_signal="PIO0_31/CAPT_X0" label="P3[53]/P0_31-CAPT_X0"/>
-               <pin_label pin_num="15" pin_signal="PIO1_0/CAPT_X1" label="P3[52]/P1_0-CAPT_X1"/>
-               <pin_label pin_num="16" pin_signal="PIO0_11/I2C0_SDA" label="P3[40]/J1[2]/P0_11-I2C0_SDA" identifier="I2C_SDA"/>
-               <pin_label pin_num="17" pin_signal="PIO0_10/I2C0_SCL" label="P3[41]/J1[1]/P0_10-I2C0_SCL" identifier="I2C_SCL"/>
-               <pin_label pin_num="18" pin_signal="PIO1_1/CAPT_X2" label="P3[51]/P1_1-CAPT_X2"/>
-               <pin_label pin_num="19" pin_signal="PIO0_16" label="J1[10]/P0_16"/>
-               <pin_label pin_num="20" pin_signal="PIO1_2/CAPT_X3" label="P3[46]/P1_2"/>
-               <pin_label pin_num="21" pin_signal="PIO0_27" label="J3[2]/P0_27-SPI_MOSI"/>
-               <pin_label pin_num="22" pin_signal="PIO1_14" label="J1[9]/P1_14" identifier="OLED_RST"/>
-               <pin_label pin_num="23" pin_signal="PIO0_26" label="J3[3]/P0_26-SPI_MISO"/>
-               <pin_label pin_num="27" pin_signal="PIO0_25" label="J2[7]/P3[48]/P0_25-ISP_U_TXD"/>
-               <pin_label pin_num="28" pin_signal="PIO0_24" label="J2[8]/P3[49]/P0_24-ISP_U_RXD"/>
-               <pin_label pin_num="29" pin_signal="PIO1_3/CAPT_X4" label="P3[39]/P1_3"/>
-               <pin_label pin_num="30" pin_signal="PIO0_15" label="J3[4]/P0_15-SPI_SCK"/>
-               <pin_label pin_num="31" pin_signal="PIO1_4/CAPT_X5" label="P3[38]/P1_4"/>
-               <pin_label pin_num="32" pin_signal="PIO0_1/ACMP_I2/CLKIN" label="P3[43]/J2[1]/P0_1-CLKIN" identifier="H2GOSW2" comment="eval board J2 pin 1, active-high switch connected externally on breadboard"/>
-               <pin_label pin_num="33" pin_signal="PIO0_9/XTALOUT" label="P3[11]/U4[26]/P0_9-LINK_nWAKE"/>
-               <pin_label pin_num="34" pin_signal="PIO0_8/XTALIN" label="P3[12]/U4[27]/P0_8-LINK_nSLEEP"/>
-               <pin_label pin_num="35" pin_signal="PIO1_5/CAPT_X6" label="P3[8]/P1_5"/>
-               <pin_label pin_num="38" pin_signal="PIO1_6/CAPT_X7" label="P3[9]/P1_6"/>
-               <pin_label pin_num="43" pin_signal="PIO1_18" label="P3[42]/J1[8]/P1_18-SPI1_SSEL0" identifier="SPI1_SSEL0"/>
-               <pin_label pin_num="44" pin_signal="PIO1_19" label="P3[5]/J1[7]/P1_19-SPI1_MOSI" identifier="SPI1_MOSI"/>
-               <pin_label pin_num="45" pin_signal="PIO0_7/ADC_0" label="P3[6]/J1[6]/P0_7-SPI1_MISO" identifier="SPI1_MISO"/>
-               <pin_label pin_num="46" pin_signal="PIO0_6/ADC_1/ACMPVREF" label="P3[7]/J1[5]/P0_6-SPI1_SCK" identifier="SPI1_CLK"/>
-               <pin_label pin_num="47" pin_signal="PIO1_7/CAPT_X8" label="P3[10]/P1_7"/>
-               <pin_label pin_num="49" pin_signal="PIO0_14/ACMP_I3/ADC_2" label="P3[15]/J6[1]/P0_14-ADC2-ACMP3" identifier="SPI0_MISO"/>
-               <pin_label pin_num="50" pin_signal="PIO0_29/DACOUT_1" label="U1[3]/P0_29-DACOUT1"/>
-               <pin_label pin_num="51" pin_signal="PIO0_23/ADC_3/ACMP_I4" label="P3[16]/J6[2]/P0_23-ADC3-ACMP4" identifier="SPI0_MOSI"/>
-               <pin_label pin_num="54" pin_signal="PIO0_30/ACMP_I5" label="SJ14/P3[27]/U3[3]/CAPT_Y_HIGH"/>
-               <pin_label pin_num="55" pin_signal="PIO0_22/ADC_4" label="J3[1]/P0_22-SPI_SSEL"/>
-               <pin_label pin_num="56" pin_signal="PIO1_20" label="J2[3]/P1_20" identifier="BATT_ARM;BATT_ALM"/>
-               <pin_label pin_num="57" pin_signal="PIO0_21/ADC_5" label="J2[6]/P0_21"/>
-               <pin_label pin_num="58" pin_signal="PIO0_20/ADC_6" label="J2[5]/P0_20"/>
-               <pin_label pin_num="59" pin_signal="PIO1_21" label="J2[4]/P1_21" identifier="H2GOSW1"/>
-               <pin_label pin_num="60" pin_signal="PIO0_19/ADC_7" label="P3[17]/J6[3]/P0_19-ADC7" identifier="SPI0_SCK"/>
-               <pin_label pin_num="61" pin_signal="PIO0_18/ADC_8" label="P3[19]/J6[4]/P0_18-ADC8" identifier="SPI0_SSEL0"/>
-               <pin_label pin_num="62" pin_signal="PIO1_11" label="U1[7]/P3[21]/P1_11"/>
-               <pin_label pin_num="63" pin_signal="PIO0_17/ADC_9/DACOUT_0" label="P3[20]/J6[5]/P0_17-ADC9-DACOUT0" identifier="SPI0_SSEL1"/>
-               <pin_label pin_num="64" pin_signal="PIO1_10" label="J3[7]/P1_10"/>
-               <pin_label pin_num="7" pin_signal="VDD7" label="JP2[1]/VDD"/>
-               <pin_label pin_num="26" pin_signal="VDD26" label="JP2[1]/C10/C11/C2/VDD"/>
-               <pin_label pin_num="39" pin_signal="VDD39" label="JP2[1]/C10/C11/C2/VDD"/>
-               <pin_label pin_num="52" pin_signal="VDDA" label="C17/FB6/VDDA"/>
-               <pin_label pin_num="53" pin_signal="VSSA" label="GND"/>
-               <pin_label pin_num="40" pin_signal="VSS40" label="GND"/>
-               <pin_label pin_num="25" pin_signal="VSS25" label="GND"/>
-               <pin_label pin_num="8" pin_signal="VSS8" label="GND"/>
-               <pin_label pin_num="41" pin_signal="VREFN" label="C14/C25/VREFN"/>
-               <pin_label pin_num="42" pin_signal="VREFP" label="C14/C25/FB3/VREFP"/>
+               <pin_label pin_num="24" pin_signal="PIO0_0/ACMP_I1" label="PIO0_0/ACMP_I1/TDO" identifier="VBUS_DET"/>
+               <pin_label pin_num="2" pin_signal="PIO0_12" label="PIO0_12" identifier="LED_RED"/>
+               <pin_label pin_num="7" pin_signal="SWDIO/PIO0_2" label="SWDIO/PIO0_2/TMS" identifier="SWDIO"/>
+               <pin_label pin_num="6" pin_signal="SWCLK/PIO0_3" label="SWCLK/PIO0_3/TCK" identifier="SWCLK"/>
+               <pin_label pin_num="3" pin_signal="RESETN/PIO0_5" label="RESET/PIO0_5" identifier="RESET"/>
+               <pin_label pin_num="4" pin_signal="PIO0_4/ADC_11" label="PIO0_4/ADC_11/TRSTN/WAKEUP" identifier="H2GO_WAKEUP_PIN" comment=""/>
+               <pin_label pin_num="1" pin_signal="PIO0_13/ADC_10" label="PIO0_13/ADC_10" identifier="LED_BLUE"/>
+               <pin_label pin_num="9" pin_signal="PIO0_10/I2C0_SCL" label="PIO0_10/I2C0_SCL" identifier="I2C0_SCL"/>
+               <pin_label pin_num="5" pin_signal="PIO0_28/WKTCLKIN" label="PIO0_28/WKTCLKIN" identifier="HALL_EFFECT"/>
+               <pin_label pin_num="11" pin_signal="PIO0_27" label="PIO0_27" identifier="STC3115_ALM"/>
+               <pin_label pin_num="13" pin_signal="PIO0_25" label="PIO_25" identifier="SPI0_SCK"/>
+               <pin_label pin_num="15" pin_signal="PIO0_15" label="PIO0_15" identifier="OLED_RST"/>
+               <pin_label pin_num="8" pin_signal="PIO0_11/I2C0_SDA" label="PIO0_11/I2C0_SDA" identifier="I2C0_SDA"/>
+               <pin_label pin_num="18" pin_signal="PIO0_8/XTALIN" label="PIO0_9/XTALOUT"/>
+               <pin_label pin_num="10" pin_signal="PIO0_16" label="PIO0_16" identifier="LED_GRN"/>
+               <pin_label pin_num="20" pin_signal="VREFN" label="C14/C25/VREFN"/>
+               <pin_label pin_num="22" pin_signal="PIO0_7/ADC_0" label="PIO0_7/ADC_0" identifier="LED_CHG2"/>
+               <pin_label pin_num="12" pin_signal="PIO0_26" label="PIO0_26" identifier="SPI0_MOSI"/>
+               <pin_label pin_num="14" pin_signal="PIO0_24" label="PIO0_24" identifier="OLED_DC"/>
+               <pin_label pin_num="29" pin_signal="PIO0_20/ADC_6" label="PIO0_20/ADC_6" identifier="ACCEL_INT1"/>
+               <pin_label pin_num="31" pin_signal="PIO0_18/ADC_8" label="PIO0_18/ADC_8" identifier="MCU_HOLD_PWR"/>
+               <pin_label pin_num="16" pin_signal="PIO0_1/ACMP_I2/CLKIN" label="PIO0_1/ACMP_I2/CLKIN/TDI" identifier="OLED_CS" comment=""/>
+               <pin_label pin_num="17" pin_signal="PIO0_9/XTALOUT" label="PIO0_8/XTALIN"/>
+               <pin_label pin_num="23" pin_signal="PIO0_6/ADC_1/ACMPVREF" label="PIO0_6/ADC_1/ACMPVREF" identifier="LED_CHG1"/>
+               <pin_label pin_num="25" pin_signal="PIO0_14/ACMP_I3/ADC_2" label="PIO0_14/ACMP_I3/ADC_2" identifier="CHRG_STAT"/>
+               <pin_label pin_num="26" pin_signal="PIO0_23/ADC_3/ACMP_I4" label="PIO0_23/ADC_3/ACMP_I4" identifier="KEY2"/>
+               <pin_label pin_num="27" pin_signal="PIO0_22/ADC_4" label="PIO0_22/ADC_4" identifier="ACCEL_CS"/>
+               <pin_label pin_num="28" pin_signal="PIO0_21/ADC_5" label="PIO0_21/ADC_5" identifier="SPI0_MISO"/>
+               <pin_label pin_num="30" pin_signal="PIO0_19/ADC_7" label="PIO0_19/ADC_7" identifier="ACCEL_INT2"/>
+               <pin_label pin_num="32" pin_signal="PIO0_17/ADC_9/DACOUT_0" label="PIO0_17/ADC_9/DACOUT_0" identifier="KEY1"/>
+               <pin_label pin_num="21" pin_signal="VREFP" label="C14/C25/FB3/VREFP"/>
             </pin_labels>
          </pins_profile>
          <functions_list>
@@ -132,10 +98,10 @@
                   </dependency>
                </dependencies>
                <pins>
-                  <pin peripheral="GPIO" signal="PIO0, 0" pin_num="48" pin_signal="PIO0_0/ACMP_I1">
+                  <pin peripheral="GPIO" signal="PIO0, 13" pin_num="1" pin_signal="PIO0_13/ADC_10">
                      <pin_features>
                         <pin_feature name="direction" value="OUTPUT"/>
-                        <pin_feature name="gpio_init_state" value="true"/>
+                        <pin_feature name="gpio_init_state" value="false"/>
                         <pin_feature name="mode" value="pullUp"/>
                         <pin_feature name="invert" value="disabled"/>
                         <pin_feature name="hysteresis" value="enabled"/>
@@ -144,10 +110,10 @@
                         <pin_feature name="clkdiv" value="div0"/>
                      </pin_features>
                   </pin>
-                  <pin peripheral="GPIO" signal="PIO1, 15" pin_num="24" pin_signal="PIO1_15">
+                  <pin peripheral="GPIO" signal="PIO0, 16" pin_num="10" pin_signal="PIO0_16">
                      <pin_features>
                         <pin_feature name="direction" value="OUTPUT"/>
-                        <pin_feature name="gpio_init_state" value="true"/>
+                        <pin_feature name="gpio_init_state" value="false"/>
                         <pin_feature name="mode" value="pullUp"/>
                         <pin_feature name="invert" value="disabled"/>
                         <pin_feature name="hysteresis" value="enabled"/>
@@ -156,11 +122,10 @@
                         <pin_feature name="clkdiv" value="div0"/>
                      </pin_features>
                   </pin>
-                  <pin peripheral="GPIO" signal="PIO0, 12" pin_num="4" pin_signal="PIO0_12">
+                  <pin peripheral="GPIO" signal="PIO0, 12" pin_num="2" pin_signal="PIO0_12">
                      <pin_features>
-                        <pin_feature name="identifier" value="LED_RED"/>
                         <pin_feature name="direction" value="OUTPUT"/>
-                        <pin_feature name="gpio_init_state" value="true"/>
+                        <pin_feature name="gpio_init_state" value="false"/>
                         <pin_feature name="mode" value="pullUp"/>
                         <pin_feature name="invert" value="disabled"/>
                         <pin_feature name="hysteresis" value="enabled"/>
@@ -169,56 +134,14 @@
                         <pin_feature name="clkdiv" value="div0"/>
                      </pin_features>
                   </pin>
-               </pins>
-            </function>
-            <function name="BOARD_InitDEBUG_UARTPins">
-               <description>Configures pin routing and optionally pin electrical features.</description>
-               <options>
-                  <callFromInitBoot>true</callFromInitBoot>
-                  <coreID>core0</coreID>
-                  <enableClock>true</enableClock>
-               </options>
-               <dependencies>
-                  <dependency resourceType="Peripheral" resourceId="USART0" description="Peripheral USART0 is not initialized" problem_level="1" source="Pins:BOARD_InitDEBUG_UARTPins">
-                     <feature name="initialized" evaluation="equal">
-                        <data>true</data>
-                     </feature>
-                  </dependency>
-                  <dependency resourceType="SWComponent" resourceId="platform.drivers.common" description="Pins initialization requires the COMMON Driver in the project." problem_level="2" source="Pins:BOARD_InitDEBUG_UARTPins">
-                     <feature name="enabled" evaluation="equal" configuration="core0">
-                        <data>true</data>
-                     </feature>
-                  </dependency>
-                  <dependency resourceType="SWComponent" resourceId="platform.drivers.lpc_iocon_lite" description="Pins initialization requires the LPC_IOCON_LITE Driver in the project." problem_level="2" source="Pins:BOARD_InitDEBUG_UARTPins">
-                     <feature name="enabled" evaluation="equal" configuration="core0">
-                        <data>true</data>
-                     </feature>
-                  </dependency>
-                  <dependency resourceType="SWComponent" resourceId="platform.drivers.swm" description="Pins initialization requires the SWM Driver in the project." problem_level="2" source="Pins:BOARD_InitDEBUG_UARTPins">
-                     <feature name="enabled" evaluation="equal" configuration="core0">
-                        <data>true</data>
-                     </feature>
-                  </dependency>
-               </dependencies>
-               <pins>
-                  <pin peripheral="USART0" signal="TXD" pin_num="37" pin_signal="PIO1_17">
+                  <pin peripheral="GPIO" signal="PIO0, 6" pin_num="23" pin_signal="PIO0_6/ADC_1/ACMPVREF">
                      <pin_features>
-                        <pin_feature name="mode" value="pullUp"/>
-                        <pin_feature name="invert" value="disabled"/>
-                        <pin_feature name="hysteresis" value="enabled"/>
-                        <pin_feature name="opendrain" value="disabled"/>
-                        <pin_feature name="smode" value="bypass"/>
-                        <pin_feature name="clkdiv" value="div0"/>
+                        <pin_feature name="direction" value="OUTPUT"/>
                      </pin_features>
                   </pin>
-                  <pin peripheral="USART0" signal="RXD" pin_num="36" pin_signal="PIO1_16">
+                  <pin peripheral="GPIO" signal="PIO0, 7" pin_num="22" pin_signal="PIO0_7/ADC_0">
                      <pin_features>
-                        <pin_feature name="mode" value="pullUp"/>
-                        <pin_feature name="invert" value="disabled"/>
-                        <pin_feature name="hysteresis" value="enabled"/>
-                        <pin_feature name="opendrain" value="disabled"/>
-                        <pin_feature name="smode" value="bypass"/>
-                        <pin_feature name="clkdiv" value="div0"/>
+                        <pin_feature name="direction" value="OUTPUT"/>
                      </pin_features>
                   </pin>
                </pins>
@@ -226,7 +149,7 @@
             <function name="BOARD_InitSWD_DEBUGPins">
                <description>Configures pin routing and optionally pin electrical features.</description>
                <options>
-                  <callFromInitBoot>false</callFromInitBoot>
+                  <callFromInitBoot>true</callFromInitBoot>
                   <coreID>core0</coreID>
                   <enableClock>true</enableClock>
                </options>
@@ -258,7 +181,7 @@
                   </dependency>
                </dependencies>
                <pins>
-                  <pin peripheral="SWD" signal="SWCLK" pin_num="12" pin_signal="SWCLK/PIO0_3">
+                  <pin peripheral="SWD" signal="SWCLK" pin_num="6" pin_signal="SWCLK/PIO0_3">
                      <pin_features>
                         <pin_feature name="mode" value="pullUp"/>
                         <pin_feature name="invert" value="disabled"/>
@@ -268,7 +191,7 @@
                         <pin_feature name="clkdiv" value="div0"/>
                      </pin_features>
                   </pin>
-                  <pin peripheral="SWD" signal="SWDIO" pin_num="14" pin_signal="SWDIO/PIO0_2">
+                  <pin peripheral="SWD" signal="SWDIO" pin_num="7" pin_signal="SWDIO/PIO0_2">
                      <pin_features>
                         <pin_feature name="mode" value="pullUp"/>
                         <pin_feature name="invert" value="disabled"/>
@@ -278,7 +201,7 @@
                         <pin_feature name="clkdiv" value="div0"/>
                      </pin_features>
                   </pin>
-                  <pin peripheral="SYSCON" signal="RESETN" pin_num="5" pin_signal="RESETN/PIO0_5">
+                  <pin peripheral="SYSCON" signal="RESETN" pin_num="3" pin_signal="RESETN/PIO0_5">
                      <pin_features>
                         <pin_feature name="mode" value="pullUp"/>
                         <pin_feature name="invert" value="disabled"/>
@@ -313,14 +236,9 @@
                         <data>true</data>
                      </feature>
                   </dependency>
-                  <dependency resourceType="SWComponent" resourceId="platform.drivers.lpc_iocon_lite" description="Pins initialization requires the LPC_IOCON_LITE Driver in the project." problem_level="2" source="Pins:BOARD_H2GO_InitBUTTONsPins">
-                     <feature name="enabled" evaluation="equal" configuration="core0">
-                        <data>true</data>
-                     </feature>
-                  </dependency>
                </dependencies>
                <pins>
-                  <pin peripheral="GPIO" signal="PIO1, 21" pin_num="59" pin_signal="PIO1_21">
+                  <pin peripheral="GPIO" signal="PIO0, 17" pin_num="32" pin_signal="PIO0_17/ADC_9/DACOUT_0">
                      <pin_features>
                         <pin_feature name="direction" value="INPUT"/>
                         <pin_feature name="mode" value="pullDown"/>
@@ -331,12 +249,12 @@
                         <pin_feature name="clkdiv" value="div0"/>
                      </pin_features>
                   </pin>
-                  <pin peripheral="PINT" signal="PINT, 0" pin_num="59" pin_signal="PIO1_21">
+                  <pin peripheral="PINT" signal="PINT, 0" pin_num="32" pin_signal="PIO0_17/ADC_9/DACOUT_0">
                      <pin_features>
                         <pin_feature name="identifier" value=""/>
                      </pin_features>
                   </pin>
-                  <pin peripheral="GPIO" signal="PIO0, 1" pin_num="32" pin_signal="PIO0_1/ACMP_I2/CLKIN">
+                  <pin peripheral="GPIO" signal="PIO0, 23" pin_num="26" pin_signal="PIO0_23/ADC_3/ACMP_I4">
                      <pin_features>
                         <pin_feature name="direction" value="INPUT"/>
                         <pin_feature name="mode" value="pullDown"/>
@@ -344,16 +262,17 @@
                         <pin_feature name="clkdiv" value="div0"/>
                      </pin_features>
                   </pin>
-                  <pin peripheral="PINT" signal="PINT, 1" pin_num="32" pin_signal="PIO0_1/ACMP_I2/CLKIN">
+                  <pin peripheral="PINT" signal="PINT, 1" pin_num="26" pin_signal="PIO0_23/ADC_3/ACMP_I4">
                      <pin_features>
                         <pin_feature name="identifier" value=""/>
+                        <pin_feature name="mode" value="pullDown"/>
                         <pin_feature name="smode" value="threeClockCycle"/>
                         <pin_feature name="clkdiv" value="div0"/>
                      </pin_features>
                   </pin>
                </pins>
             </function>
-            <function name="BOARD_H2GO_InitI2CPINS">
+            <function name="BOARD_H2GO_InitI2C">
                <description>Configures pin routing and optionally pin electrical features.</description>
                <options>
                   <callFromInitBoot>true</callFromInitBoot>
@@ -361,29 +280,29 @@
                   <enableClock>true</enableClock>
                </options>
                <dependencies>
-                  <dependency resourceType="Peripheral" resourceId="I2C0" description="Peripheral I2C0 is not initialized" problem_level="1" source="Pins:BOARD_H2GO_InitI2CPINS">
+                  <dependency resourceType="Peripheral" resourceId="I2C0" description="Peripheral I2C0 is not initialized" problem_level="1" source="Pins:BOARD_H2GO_InitI2C">
                      <feature name="initialized" evaluation="equal">
                         <data>true</data>
                      </feature>
                   </dependency>
-                  <dependency resourceType="SWComponent" resourceId="platform.drivers.common" description="Pins initialization requires the COMMON Driver in the project." problem_level="2" source="Pins:BOARD_H2GO_InitI2CPINS">
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.common" description="Pins initialization requires the COMMON Driver in the project." problem_level="2" source="Pins:BOARD_H2GO_InitI2C">
                      <feature name="enabled" evaluation="equal" configuration="core0">
                         <data>true</data>
                      </feature>
                   </dependency>
-                  <dependency resourceType="SWComponent" resourceId="platform.drivers.lpc_iocon_lite" description="Pins initialization requires the LPC_IOCON_LITE Driver in the project." problem_level="2" source="Pins:BOARD_H2GO_InitI2CPINS">
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.lpc_iocon_lite" description="Pins initialization requires the LPC_IOCON_LITE Driver in the project." problem_level="2" source="Pins:BOARD_H2GO_InitI2C">
                      <feature name="enabled" evaluation="equal" configuration="core0">
                         <data>true</data>
                      </feature>
                   </dependency>
-                  <dependency resourceType="SWComponent" resourceId="platform.drivers.swm" description="Pins initialization requires the SWM Driver in the project." problem_level="2" source="Pins:BOARD_H2GO_InitI2CPINS">
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.swm" description="Pins initialization requires the SWM Driver in the project." problem_level="2" source="Pins:BOARD_H2GO_InitI2C">
                      <feature name="enabled" evaluation="equal" configuration="core0">
                         <data>true</data>
                      </feature>
                   </dependency>
                </dependencies>
                <pins>
-                  <pin peripheral="I2C0" signal="SCL" pin_num="17" pin_signal="PIO0_10/I2C0_SCL">
+                  <pin peripheral="I2C0" signal="SCL" pin_num="9" pin_signal="PIO0_10/I2C0_SCL">
                      <pin_features>
                         <pin_feature name="invert" value="disabled"/>
                         <pin_feature name="smode" value="bypass"/>
@@ -391,7 +310,7 @@
                         <pin_feature name="i2cmode" value="fastMode"/>
                      </pin_features>
                   </pin>
-                  <pin peripheral="I2C0" signal="SDA" pin_num="16" pin_signal="PIO0_11/I2C0_SDA">
+                  <pin peripheral="I2C0" signal="SDA" pin_num="8" pin_signal="PIO0_11/I2C0_SDA">
                      <pin_features>
                         <pin_feature name="invert" value="disabled"/>
                         <pin_feature name="smode" value="bypass"/>
@@ -401,7 +320,7 @@
                   </pin>
                </pins>
             </function>
-            <function name="BOARD_H2GO_InitSPI_OLED_PINS">
+            <function name="BOARD_H2GO_InitSPI_OLED">
                <description>Configures pin routing and optionally pin electrical features.</description>
                <options>
                   <callFromInitBoot>true</callFromInitBoot>
@@ -409,85 +328,90 @@
                   <enableClock>true</enableClock>
                </options>
                <dependencies>
-                  <dependency resourceType="Peripheral" resourceId="SPI1" description="Peripheral SPI1 is not initialized" problem_level="1" source="Pins:BOARD_H2GO_InitSPI_OLED_PINS">
+                  <dependency resourceType="Peripheral" resourceId="SPI0" description="Peripheral SPI0 is not initialized" problem_level="1" source="Pins:BOARD_H2GO_InitSPI_OLED">
                      <feature name="initialized" evaluation="equal">
                         <data>true</data>
                      </feature>
                   </dependency>
-                  <dependency resourceType="SWComponent" resourceId="platform.drivers.common" description="Pins initialization requires the COMMON Driver in the project." problem_level="2" source="Pins:BOARD_H2GO_InitSPI_OLED_PINS">
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.common" description="Pins initialization requires the COMMON Driver in the project." problem_level="2" source="Pins:BOARD_H2GO_InitSPI_OLED">
                      <feature name="enabled" evaluation="equal" configuration="core0">
                         <data>true</data>
                      </feature>
                   </dependency>
-                  <dependency resourceType="SWComponent" resourceId="platform.drivers.lpc_gpio" description="Pins initialization requires the LPC_GPIO Driver in the project." problem_level="2" source="Pins:BOARD_H2GO_InitSPI_OLED_PINS">
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.lpc_gpio" description="Pins initialization requires the LPC_GPIO Driver in the project." problem_level="2" source="Pins:BOARD_H2GO_InitSPI_OLED">
                      <feature name="enabled" evaluation="equal" configuration="core0">
                         <data>true</data>
                      </feature>
                   </dependency>
-                  <dependency resourceType="SWComponent" resourceId="platform.drivers.swm" description="Pins initialization requires the SWM Driver in the project." problem_level="2" source="Pins:BOARD_H2GO_InitSPI_OLED_PINS">
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.swm" description="Pins initialization requires the SWM Driver in the project." problem_level="2" source="Pins:BOARD_H2GO_InitSPI_OLED">
                      <feature name="enabled" evaluation="equal" configuration="core0">
                         <data>true</data>
                      </feature>
                   </dependency>
                </dependencies>
                <pins>
-                  <pin peripheral="SPI1" signal="SCK" pin_num="46" pin_signal="PIO0_6/ADC_1/ACMPVREF">
+                  <pin peripheral="SPI0" signal="SCK" pin_num="13" pin_signal="PIO0_25">
                      <pin_features>
                         <pin_feature name="direction" value="OUTPUT"/>
                      </pin_features>
                   </pin>
-                  <pin peripheral="SPI1" signal="MISO" pin_num="45" pin_signal="PIO0_7/ADC_0">
+                  <pin peripheral="SPI0" signal="MISO" pin_num="28" pin_signal="PIO0_21/ADC_5">
                      <pin_features>
                         <pin_feature name="direction" value="INPUT"/>
                      </pin_features>
                   </pin>
-                  <pin peripheral="SPI1" signal="MOSI" pin_num="44" pin_signal="PIO1_19">
+                  <pin peripheral="SPI0" signal="MOSI" pin_num="12" pin_signal="PIO0_26">
                      <pin_features>
                         <pin_feature name="direction" value="OUTPUT"/>
                      </pin_features>
                   </pin>
-                  <pin peripheral="SPI1" signal="SSEL0" pin_num="43" pin_signal="PIO1_18">
+                  <pin peripheral="SPI0" signal="SSEL0" pin_num="16" pin_signal="PIO0_1/ACMP_I2/CLKIN">
                      <pin_features>
                         <pin_feature name="direction" value="OUTPUT"/>
                      </pin_features>
                   </pin>
-                  <pin peripheral="GPIO" signal="PIO1, 14" pin_num="22" pin_signal="PIO1_14">
+                  <pin peripheral="GPIO" signal="PIO0, 15" pin_num="15" pin_signal="PIO0_15">
                      <pin_features>
                         <pin_feature name="direction" value="OUTPUT"/>
                         <pin_feature name="gpio_init_state" value="true"/>
                      </pin_features>
                   </pin>
-                  <pin peripheral="GPIO" signal="PIO0, 28" pin_num="10" pin_signal="PIO0_28/WKTCLKIN">
+                  <pin peripheral="GPIO" signal="PIO0, 24" pin_num="14" pin_signal="PIO0_24">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="SPI0" signal="SSEL1" pin_num="27" pin_signal="PIO0_22/ADC_4">
                      <pin_features>
                         <pin_feature name="direction" value="OUTPUT"/>
                      </pin_features>
                   </pin>
                </pins>
             </function>
-            <function name="BOARD_H2GO_InitRPM_PINS">
+            <function name="BOARD_H2GO_InitRPM">
                <description>Configures pin routing and optionally pin electrical features.</description>
                <options>
-                  <callFromInitBoot>false</callFromInitBoot>
+                  <callFromInitBoot>true</callFromInitBoot>
                   <coreID>core0</coreID>
                   <enableClock>true</enableClock>
                </options>
                <dependencies>
-                  <dependency resourceType="Peripheral" resourceId="SCT0" description="Peripheral SCT0 is not initialized" problem_level="1" source="Pins:BOARD_H2GO_InitRPM_PINS">
+                  <dependency resourceType="Peripheral" resourceId="SCT0" description="Peripheral SCT0 is not initialized" problem_level="1" source="Pins:BOARD_H2GO_InitRPM">
                      <feature name="initialized" evaluation="equal">
                         <data>true</data>
                      </feature>
                   </dependency>
-                  <dependency resourceType="SWComponent" resourceId="platform.drivers.common" description="Pins initialization requires the COMMON Driver in the project." problem_level="2" source="Pins:BOARD_H2GO_InitRPM_PINS">
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.common" description="Pins initialization requires the COMMON Driver in the project." problem_level="2" source="Pins:BOARD_H2GO_InitRPM">
                      <feature name="enabled" evaluation="equal" configuration="core0">
                         <data>true</data>
                      </feature>
                   </dependency>
-                  <dependency resourceType="SWComponent" resourceId="platform.drivers.inputmux" description="Pins initialization requires the INPUTMUX Driver in the project." problem_level="2" source="Pins:BOARD_H2GO_InitRPM_PINS">
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.inputmux" description="Pins initialization requires the INPUTMUX Driver in the project." problem_level="2" source="Pins:BOARD_H2GO_InitRPM">
                      <feature name="enabled" evaluation="equal" configuration="core0">
                         <data>true</data>
                      </feature>
                   </dependency>
-                  <dependency resourceType="SWComponent" resourceId="platform.drivers.swm" description="Pins initialization requires the SWM Driver in the project." problem_level="2" source="Pins:BOARD_H2GO_InitRPM_PINS">
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.swm" description="Pins initialization requires the SWM Driver in the project." problem_level="2" source="Pins:BOARD_H2GO_InitRPM">
                      <feature name="enabled" evaluation="equal" configuration="core0">
                         <data>true</data>
                      </feature>
@@ -495,7 +419,7 @@
                </dependencies>
                <pins>
                   <pin peripheral="SCT0" signal="INPUTMUX, 0" pin_num="" pin_signal="SCT_PIN0"/>
-                  <pin peripheral="SCT0" signal="IN, 0" pin_num="19" pin_signal="PIO0_16">
+                  <pin peripheral="SCT0" signal="IN, 0" pin_num="5" pin_signal="PIO0_28/WKTCLKIN">
                      <pin_features>
                         <pin_feature name="mode" value="inactive"/>
                         <pin_feature name="hysteresis" value="enabled"/>
@@ -504,7 +428,7 @@
                   </pin>
                </pins>
             </function>
-            <function name="BOARD_H2GO_InitBATT_ALM_PINS">
+            <function name="BOARD_H2GO_InitPWR_MGN">
                <description>Configures pin routing and optionally pin electrical features.</description>
                <options>
                   <callFromInitBoot>true</callFromInitBoot>
@@ -512,32 +436,55 @@
                   <enableClock>true</enableClock>
                </options>
                <dependencies>
-                  <dependency resourceType="Peripheral" resourceId="PINT" description="Peripheral PINT is not initialized" problem_level="1" source="Pins:BOARD_H2GO_InitBATT_ALM_PINS">
+                  <dependency resourceType="Peripheral" resourceId="PINT" description="Peripheral PINT is not initialized" problem_level="1" source="Pins:BOARD_H2GO_InitPWR_MGN">
                      <feature name="initialized" evaluation="equal">
                         <data>true</data>
                      </feature>
                   </dependency>
-                  <dependency resourceType="SWComponent" resourceId="platform.drivers.common" description="Pins initialization requires the COMMON Driver in the project." problem_level="2" source="Pins:BOARD_H2GO_InitBATT_ALM_PINS">
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.common" description="Pins initialization requires the COMMON Driver in the project." problem_level="2" source="Pins:BOARD_H2GO_InitPWR_MGN">
                      <feature name="enabled" evaluation="equal" configuration="core0">
                         <data>true</data>
                      </feature>
                   </dependency>
-                  <dependency resourceType="SWComponent" resourceId="platform.drivers.lpc_gpio" description="Pins initialization requires the LPC_GPIO Driver in the project." problem_level="2" source="Pins:BOARD_H2GO_InitBATT_ALM_PINS">
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.lpc_gpio" description="Pins initialization requires the LPC_GPIO Driver in the project." problem_level="2" source="Pins:BOARD_H2GO_InitPWR_MGN">
                      <feature name="enabled" evaluation="equal" configuration="core0">
                         <data>true</data>
                      </feature>
                   </dependency>
                </dependencies>
                <pins>
-                  <pin peripheral="PINT" signal="PINT, 2" pin_num="56" pin_signal="PIO1_20">
+                  <pin peripheral="GPIO" signal="PIO0, 27" pin_num="11" pin_signal="PIO0_27">
                      <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PINT" signal="PINT, 2" pin_num="11" pin_signal="PIO0_27">
+                     <pin_features>
+                        <pin_feature name="identifier" value=""/>
                         <pin_feature name="mode" value="inactive"/>
                      </pin_features>
                   </pin>
-                  <pin peripheral="GPIO" signal="PIO1, 20" pin_num="56" pin_signal="PIO1_20">
+                  <pin peripheral="GPIO" signal="PIO0, 14" pin_num="25" pin_signal="PIO0_14/ACMP_I3/ADC_2">
                      <pin_features>
-                        <pin_feature name="identifier" value="BATT_ALM"/>
                         <pin_feature name="direction" value="INPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="GPIO" signal="PIO0, 0" pin_num="24" pin_signal="PIO0_0/ACMP_I1">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                        <pin_feature name="mode" value="inactive"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PINT" signal="PINT, 3" pin_num="24" pin_signal="PIO0_0/ACMP_I1">
+                     <pin_features>
+                        <pin_feature name="identifier" value=""/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="GPIO" signal="PIO0, 18" pin_num="31" pin_signal="PIO0_18/ADC_8">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                        <pin_feature name="gpio_init_state" value="no_init"/>
+                        <pin_feature name="mode" value="inactive"/>
                      </pin_features>
                   </pin>
                </pins>
@@ -555,11 +502,6 @@
                         <data>true</data>
                      </feature>
                   </dependency>
-                  <dependency resourceType="Peripheral" resourceId="SPI0" description="Peripheral SPI0 is not initialized" problem_level="1" source="Pins:BOARD_H2GO_InitWAKE_UP">
-                     <feature name="initialized" evaluation="equal">
-                        <data>true</data>
-                     </feature>
-                  </dependency>
                   <dependency resourceType="SWComponent" resourceId="platform.drivers.common" description="Pins initialization requires the COMMON Driver in the project." problem_level="2" source="Pins:BOARD_H2GO_InitWAKE_UP">
                      <feature name="enabled" evaluation="equal" configuration="core0">
                         <data>true</data>
@@ -570,45 +512,67 @@
                         <data>true</data>
                      </feature>
                   </dependency>
-                  <dependency resourceType="SWComponent" resourceId="platform.drivers.swm" description="Pins initialization requires the SWM Driver in the project." problem_level="2" source="Pins:BOARD_H2GO_InitWAKE_UP">
+               </dependencies>
+               <pins>
+                  <pin peripheral="GPIO" signal="PIO0, 4" pin_num="4" pin_signal="PIO0_4/ADC_11">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PINT" signal="PINT, 4" pin_num="4" pin_signal="PIO0_4/ADC_11">
+                     <pin_features>
+                        <pin_feature name="identifier" value=""/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="GPIO" signal="PIO0, 20" pin_num="29" pin_signal="PIO0_20/ADC_6">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PINT" signal="PINT, 5" pin_num="29" pin_signal="PIO0_20/ADC_6">
+                     <pin_features>
+                        <pin_feature name="identifier" value=""/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="GPIO" signal="PIO0, 19" pin_num="30" pin_signal="PIO0_19/ADC_7">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PINT" signal="PINT, 6" pin_num="30" pin_signal="PIO0_19/ADC_7">
+                     <pin_features>
+                        <pin_feature name="identifier" value=""/>
+                     </pin_features>
+                  </pin>
+               </pins>
+            </function>
+            <function name="BOARD_H2GO_XTAL">
+               <description>Configures pin routing and optionally pin electrical features.</description>
+               <options>
+                  <callFromInitBoot>true</callFromInitBoot>
+                  <coreID>core0</coreID>
+                  <enableClock>true</enableClock>
+               </options>
+               <dependencies>
+                  <dependency resourceType="Peripheral" resourceId="SYSCON" description="Peripheral SYSCON is not initialized" problem_level="1" source="Pins:BOARD_H2GO_XTAL">
+                     <feature name="initialized" evaluation="equal">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.common" description="Pins initialization requires the COMMON Driver in the project." problem_level="2" source="Pins:BOARD_H2GO_XTAL">
+                     <feature name="enabled" evaluation="equal" configuration="core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.swm" description="Pins initialization requires the SWM Driver in the project." problem_level="2" source="Pins:BOARD_H2GO_XTAL">
                      <feature name="enabled" evaluation="equal" configuration="core0">
                         <data>true</data>
                      </feature>
                   </dependency>
                </dependencies>
                <pins>
-                  <pin peripheral="GPIO" signal="PIO0, 4" pin_num="6" pin_signal="PIO0_4/ADC_11">
-                     <pin_features>
-                        <pin_feature name="identifier" value="H2GOWAKEUP"/>
-                        <pin_feature name="direction" value="INPUT"/>
-                     </pin_features>
-                  </pin>
-                  <pin peripheral="PINT" signal="PINT, 3" pin_num="6" pin_signal="PIO0_4/ADC_11"/>
-                  <pin peripheral="SPI0" signal="MISO" pin_num="49" pin_signal="PIO0_14/ACMP_I3/ADC_2">
-                     <pin_features>
-                        <pin_feature name="direction" value="INPUT"/>
-                     </pin_features>
-                  </pin>
-                  <pin peripheral="SPI0" signal="MOSI" pin_num="51" pin_signal="PIO0_23/ADC_3/ACMP_I4">
-                     <pin_features>
-                        <pin_feature name="direction" value="OUTPUT"/>
-                     </pin_features>
-                  </pin>
-                  <pin peripheral="SPI0" signal="SCK" pin_num="60" pin_signal="PIO0_19/ADC_7">
-                     <pin_features>
-                        <pin_feature name="direction" value="OUTPUT"/>
-                     </pin_features>
-                  </pin>
-                  <pin peripheral="SPI0" signal="SSEL0" pin_num="61" pin_signal="PIO0_18/ADC_8">
-                     <pin_features>
-                        <pin_feature name="direction" value="OUTPUT"/>
-                     </pin_features>
-                  </pin>
-                  <pin peripheral="SPI0" signal="SSEL1" pin_num="63" pin_signal="PIO0_17/ADC_9/DACOUT_0">
-                     <pin_features>
-                        <pin_feature name="direction" value="OUTPUT"/>
-                     </pin_features>
-                  </pin>
+                  <pin peripheral="SYSCON" signal="XTALOUT" pin_num="17" pin_signal="PIO0_9/XTALOUT"/>
+                  <pin peripheral="SYSCON" signal="XTALIN" pin_num="18" pin_signal="PIO0_8/XTALIN"/>
                </pins>
             </function>
          </functions_list>
@@ -668,7 +632,7 @@
                   <setting id="SYSCON.SPI1CLKSEL.sel" value="SYSCON.MAINCLKPLLSEL" locked="false"/>
                   <setting id="SYSCON_PDRUNCFG0_PDEN_PLL_CFG" value="Power_down" locked="false"/>
                </clock_settings>
-               <called_from_default_init>true</called_from_default_init>
+               <called_from_default_init>false</called_from_default_init>
             </clock_configuration>
             <clock_configuration name="BOARD_BootClockFRO24M">
                <description></description>
@@ -791,6 +755,73 @@
                </clock_settings>
                <called_from_default_init>false</called_from_default_init>
             </clock_configuration>
+            <clock_configuration name="H2GO_MAIN_4M_XTAL">
+               <description>H2GO Main Board using 4Mhz Crystal Oscillator</description>
+               <options/>
+               <dependencies>
+                  <dependency resourceType="PinSignal" resourceId="SYSCON.XTALIN" description="&apos;XTALIN&apos; (Pins tool id: SYSCON.XTALIN, Clocks tool id: SYSCON.XTALIN) needs to be routed" problem_level="1" source="Clocks:H2GO_MAIN_4M_XTAL">
+                     <feature name="routed" evaluation="">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="PinSignal" resourceId="SYSCON.XTALIN" description="&apos;XTALIN&apos; (Pins tool id: SYSCON.XTALIN, Clocks tool id: SYSCON.XTALIN) needs to have &apos;INPUT&apos; direction" problem_level="1" source="Clocks:H2GO_MAIN_4M_XTAL">
+                     <feature name="direction" evaluation="">
+                        <data>INPUT</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="PinSignal" resourceId="SYSCON.XTALOUT" description="&apos;XTALOUT&apos; (Pins tool id: SYSCON.XTALOUT, Clocks tool id: SYSCON.XTALOUT) needs to be routed" problem_level="1" source="Clocks:H2GO_MAIN_4M_XTAL">
+                     <feature name="routed" evaluation="">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="PinSignal" resourceId="SYSCON.XTALOUT" description="&apos;XTALOUT&apos; (Pins tool id: SYSCON.XTALOUT, Clocks tool id: SYSCON.XTALOUT) needs to have &apos;OUTPUT&apos; direction" problem_level="1" source="Clocks:H2GO_MAIN_4M_XTAL">
+                     <feature name="direction" evaluation="">
+                        <data>OUTPUT</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.common" description="Clocks initialization requires the COMMON Driver in the project." problem_level="2" source="Clocks:H2GO_MAIN_4M_XTAL">
+                     <feature name="enabled" evaluation="equal" configuration="core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.power_no_lib" description="Clocks initialization requires the POWER_NO_LIB Driver in the project." problem_level="2" source="Clocks:H2GO_MAIN_4M_XTAL">
+                     <feature name="enabled" evaluation="equal" configuration="core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.clock" description="Clocks initialization requires the CLOCK Driver in the project." problem_level="2" source="Clocks:H2GO_MAIN_4M_XTAL">
+                     <feature name="enabled" evaluation="equal" configuration="core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+               </dependencies>
+               <clock_sources>
+                  <clock_source id="SYSCON.fro_osc.outFreq" value="18 MHz" locked="false" enabled="false"/>
+                  <clock_source id="SYSCON.sys_osc.outFreq" value="4 MHz" locked="false" enabled="true"/>
+               </clock_sources>
+               <clock_outputs>
+                  <clock_output id="FROHF_clock.outFreq" value="18 MHz" locked="false" accuracy=""/>
+                  <clock_output id="I2C0_clock.outFreq" value="4 MHz" locked="false" accuracy=""/>
+                  <clock_output id="IOCON0_clock.outFreq" value="800/51 kHz" locked="false" accuracy=""/>
+                  <clock_output id="LowPower_clock.outFreq" value="10 kHz" locked="false" accuracy=""/>
+                  <clock_output id="SPI0_clock.outFreq" value="4 MHz" locked="false" accuracy=""/>
+                  <clock_output id="System_clock.outFreq" value="4 MHz" locked="false" accuracy=""/>
+                  <clock_output id="divto750k_clock.outFreq" value="750 kHz" locked="false" accuracy=""/>
+               </clock_outputs>
+               <clock_settings>
+                  <setting id="SYSCON.CLKOUTSEL.sel" value="NO_CLOCK" locked="false"/>
+                  <setting id="SYSCON.FRO_DIRECT.sel" value="SYSCON.fro_osc" locked="false"/>
+                  <setting id="SYSCON.I2C0CLKSEL.sel" value="SYSCON.MAINCLKPLLSEL" locked="false"/>
+                  <setting id="SYSCON.IOCONCLKDIV0.scale" value="255" locked="true"/>
+                  <setting id="SYSCON.MAINCLKSEL.sel" value="SYSCON.EXTCLKSEL" locked="false"/>
+                  <setting id="SYSCON.SCTCLKDIV.scale" value="4" locked="true"/>
+                  <setting id="SYSCON.SCTCLKSEL.sel" value="NO_CLOCK" locked="false"/>
+                  <setting id="SYSCON.SPI0CLKSEL.sel" value="SYSCON.MAINCLKPLLSEL" locked="false"/>
+                  <setting id="SYSCON.SYSPLLCLKSEL.sel" value="SYSCON.EXTCLKSEL" locked="false"/>
+                  <setting id="SYSCON_PDRUNCFG0_PDEN_PLL_CFG" value="Power_down" locked="false"/>
+               </clock_settings>
+               <called_from_default_init>true</called_from_default_init>
+            </clock_configuration>
          </clock_configurations>
       </clocks>
       <dcdx name="DCDx" version="2.0" enabled="false" update_project_code="true">
@@ -812,14 +843,14 @@
                   <data type="Version">2.0.2</data>
                </feature>
             </dependency>
-            <dependency resourceType="SWComponent" resourceId="platform.drivers.lpc_minispi" description="SPI Driver not found in the toolchain/IDE project. Project will not compile!" problem_level="2" source="Peripherals">
+            <dependency resourceType="SWComponent" resourceId="platform.drivers.pint" description="PINT Driver not found in the toolchain/IDE project. Project will not compile!" problem_level="2" source="Peripherals">
                <feature name="enabled" evaluation="equal">
                   <data type="Boolean">true</data>
                </feature>
             </dependency>
-            <dependency resourceType="SWComponent" resourceId="platform.drivers.lpc_minispi" description="Unsupported version of the SPI Driver in the toolchain/IDE project. Required: ${required_value}, actual: ${actual_value}. Project might not compile correctly." problem_level="1" source="Peripherals">
+            <dependency resourceType="SWComponent" resourceId="platform.drivers.pint" description="Unsupported version of the PINT Driver in the toolchain/IDE project. Required: ${required_value}, actual: ${actual_value}. Project might not compile correctly." problem_level="1" source="Peripherals">
                <feature name="version" evaluation="equivalent">
-                  <data type="Version">2.0.1</data>
+                  <data type="Version">2.1.3</data>
                </feature>
             </dependency>
             <dependency resourceType="SWComponent" resourceId="platform.drivers.sctimer" description="SCT Driver not found in the toolchain/IDE project. Project will not compile!" problem_level="2" source="Peripherals">
@@ -832,6 +863,16 @@
                   <data type="Version">2.1.0</data>
                </feature>
             </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.drivers.lpc_minispi" description="SPI Driver not found in the toolchain/IDE project. Project will not compile!" problem_level="2" source="Peripherals">
+               <feature name="enabled" evaluation="equal">
+                  <data type="Boolean">true</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.drivers.lpc_minispi" description="Unsupported version of the SPI Driver in the toolchain/IDE project. Required: ${required_value}, actual: ${actual_value}. Project might not compile correctly." problem_level="1" source="Peripherals">
+               <feature name="version" evaluation="equivalent">
+                  <data type="Version">2.0.1</data>
+               </feature>
+            </dependency>
             <dependency resourceType="SWComponent" resourceId="platform.drivers.mrt" description="MRT Driver not found in the toolchain/IDE project. Project will not compile!" problem_level="2" source="Peripherals">
                <feature name="enabled" evaluation="equal">
                   <data type="Boolean">true</data>
@@ -842,14 +883,14 @@
                   <data type="Version">2.0.0</data>
                </feature>
             </dependency>
-            <dependency resourceType="SWComponent" resourceId="platform.drivers.pint" description="PINT Driver not found in the toolchain/IDE project. Project will not compile!" problem_level="2" source="Peripherals">
+            <dependency resourceType="SWComponent" resourceId="platform.drivers.ctimer" description="CTimer Driver not found in the toolchain/IDE project. Project will not compile!" problem_level="2" source="Peripherals">
                <feature name="enabled" evaluation="equal">
                   <data type="Boolean">true</data>
                </feature>
             </dependency>
-            <dependency resourceType="SWComponent" resourceId="platform.drivers.pint" description="Unsupported version of the PINT Driver in the toolchain/IDE project. Required: ${required_value}, actual: ${actual_value}. Project might not compile correctly." problem_level="1" source="Peripherals">
+            <dependency resourceType="SWComponent" resourceId="platform.drivers.ctimer" description="Unsupported version of the CTimer Driver in the toolchain/IDE project. Required: ${required_value}, actual: ${actual_value}. Project might not compile correctly." problem_level="1" source="Peripherals">
                <feature name="version" evaluation="equivalent">
-                  <data type="Version">2.1.3</data>
+                  <data type="Version">2.0.2</data>
                </feature>
             </dependency>
          </dependencies>
@@ -880,6 +921,46 @@
                         <data type="Frequency" unit="Hz">0</data>
                      </feature>
                   </dependency>
+                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="PINT.pint.0" description="Signal PINT, 0 of the peripheral PINT is not routed. Problem must be resolved in another tool." problem_level="1" source="Peripherals:BOARD_InitPeripherals">
+                     <feature name="routed" evaluation="">
+                        <data type="Boolean">true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="PINT.pint.1" description="Signal PINT, 1 of the peripheral PINT is not routed. Problem must be resolved in another tool." problem_level="1" source="Peripherals:BOARD_InitPeripherals">
+                     <feature name="routed" evaluation="">
+                        <data type="Boolean">true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="PINT.pint.2" description="Signal PINT, 2 of the peripheral PINT is not routed. Problem must be resolved in another tool." problem_level="1" source="Peripherals:BOARD_InitPeripherals">
+                     <feature name="routed" evaluation="">
+                        <data type="Boolean">true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="PINT.pint.3" description="Signal PINT, 3 of the peripheral PINT is not routed. Problem must be resolved in another tool." problem_level="1" source="Peripherals:BOARD_InitPeripherals">
+                     <feature name="routed" evaluation="">
+                        <data type="Boolean">true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="PINT.pint.4" description="Signal PINT, 4 of the peripheral PINT is not routed. Problem must be resolved in another tool." problem_level="1" source="Peripherals:BOARD_InitPeripherals">
+                     <feature name="routed" evaluation="">
+                        <data type="Boolean">true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="PINT.pint.5" description="Signal PINT, 5 of the peripheral PINT is not routed. Problem must be resolved in another tool." problem_level="1" source="Peripherals:BOARD_InitPeripherals">
+                     <feature name="routed" evaluation="">
+                        <data type="Boolean">true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="PINT.pint.6" description="Signal PINT, 6 of the peripheral PINT is not routed. Problem must be resolved in another tool." problem_level="1" source="Peripherals:BOARD_InitPeripherals">
+                     <feature name="routed" evaluation="">
+                        <data type="Boolean">true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="ClockOutput" resourceId="System_clock" description="System clock is inactive. Problem must be resolved in another tool." problem_level="2" source="Peripherals:BOARD_InitPeripherals">
+                     <feature name="frequency" evaluation="greaterThan">
+                        <data type="Frequency" unit="Hz">0</data>
+                     </feature>
+                  </dependency>
                   <dependency resourceType="PeripheralUnifiedSignal" resourceId="SPI0.spi_miso" description="Signal SPI master data in, slave data out of the peripheral SPI0 is not routed. Problem must be resolved in another tool." problem_level="1" source="Peripherals:BOARD_InitPeripherals">
                      <feature name="routed" evaluation="">
                         <data type="Boolean">true</data>
@@ -905,206 +986,17 @@
                         <data type="Frequency" unit="Hz">0</data>
                      </feature>
                   </dependency>
-                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="SPI1.spi_miso" description="Signal SPI master data in, slave data out of the peripheral SPI1 is not routed. Problem must be resolved in another tool." problem_level="1" source="Peripherals:BOARD_InitPeripherals">
-                     <feature name="routed" evaluation="">
-                        <data type="Boolean">true</data>
-                     </feature>
-                  </dependency>
-                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="SPI1.spi_mosi" description="Signal SPI master data out, slave data in of the peripheral SPI1 is not routed. Problem must be resolved in another tool." problem_level="1" source="Peripherals:BOARD_InitPeripherals">
-                     <feature name="routed" evaluation="">
-                        <data type="Boolean">true</data>
-                     </feature>
-                  </dependency>
-                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="SPI1.spi_sck" description="Signal SPI serial clock pin of the peripheral SPI1 is not routed. Problem must be resolved in another tool." problem_level="1" source="Peripherals:BOARD_InitPeripherals">
-                     <feature name="routed" evaluation="">
-                        <data type="Boolean">true</data>
-                     </feature>
-                  </dependency>
-                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="SPI1.spi_ss0" description="Signal SSEL0 (slave select) of the peripheral SPI1 is not routed. Problem must be resolved in another tool." problem_level="1" source="Peripherals:BOARD_InitPeripherals">
-                     <feature name="routed" evaluation="">
-                        <data type="Boolean">true</data>
-                     </feature>
-                  </dependency>
-                  <dependency resourceType="ClockOutput" resourceId="SPI1_clock" description="SPI1 clock is inactive. Problem must be resolved in another tool." problem_level="2" source="Peripherals:BOARD_InitPeripherals">
-                     <feature name="frequency" evaluation="greaterThan">
-                        <data type="Frequency" unit="Hz">0</data>
-                     </feature>
-                  </dependency>
                </dependencies>
                <instances>
                   <instance name="I2C0" uuid="915f1b39-f830-481c-9971-d68e15e6f46e" type="lpc_i2c" type_id="lpc_i2c_f5051a0134792729f1007113ec6ddccd" mode="I2C_Polling" peripheral="I2C0" enabled="true" comment="" custom_name_enabled="false">
                      <config_set name="fsl_i2c">
                         <setting name="i2c_mode" value="kI2C_Master"/>
                         <setting name="clockSource" value="FunctionClock"/>
-                        <setting name="clockSourceFreq" value="BOARD_BootClockFRO18M"/>
+                        <setting name="clockSourceFreq" value="H2GO_MAIN_4M_XTAL"/>
                         <struct name="i2c_master_config">
                            <setting name="enableMaster" value="true"/>
                            <setting name="baudRate_Bps" value="400000"/>
                            <setting name="enableTimeout" value="false"/>
-                        </struct>
-                     </config_set>
-                  </instance>
-                  <instance name="SPI0" uuid="ff1d9933-8830-43f2-babb-da024a2a4c82" type="lpc_minispi" type_id="lpc_minispi_f45b6e04ed20bff9f52c4f4d863b265d" mode="polling" peripheral="SPI0" enabled="true" comment="" custom_name_enabled="false">
-                     <config_set name="fsl_spi">
-                        <struct name="spiConfig">
-                           <setting name="spi_mode" value="kSPI_Master"/>
-                           <setting name="clockSource" value="FunctionClock"/>
-                           <setting name="clockSourceFreq" value="BOARD_BootClockFRO18M"/>
-                           <struct name="spi_master_config">
-                              <setting name="baudRate_Bps" value="10000000"/>
-                              <setting name="clockPolarity" value="kSPI_ClockPolarityActiveHigh"/>
-                              <setting name="clockPhase" value="kSPI_ClockPhaseFirstEdge"/>
-                              <setting name="direction" value="kSPI_MsbFirst"/>
-                              <setting name="dataWidth_enum" value="kSPI_Data8Bits"/>
-                              <setting name="sselNumber" value="kSPI_Ssel0Assert"/>
-                              <setting name="sselPol" value="false"/>
-                              <setting name="enableLoopback" value="false"/>
-                              <setting name="enableMaster" value="true"/>
-                              <struct name="delayConfig">
-                                 <setting name="preDelay" value="0"/>
-                                 <setting name="postDelay" value="0"/>
-                                 <setting name="frameDelay" value="0"/>
-                                 <setting name="transferDelay" value="0"/>
-                              </struct>
-                           </struct>
-                        </struct>
-                     </config_set>
-                  </instance>
-                  <instance name="SPI1" uuid="dba5b253-5b12-42f8-9f84-d3469ebd0e98" type="lpc_minispi" type_id="lpc_minispi_f45b6e04ed20bff9f52c4f4d863b265d" mode="polling" peripheral="SPI1" enabled="true" comment="" custom_name_enabled="false">
-                     <config_set name="fsl_spi">
-                        <struct name="spiConfig">
-                           <setting name="spi_mode" value="kSPI_Master"/>
-                           <setting name="clockSource" value="FunctionClock"/>
-                           <setting name="clockSourceFreq" value="BOARD_BootClockFRO18M"/>
-                           <struct name="spi_master_config">
-                              <setting name="baudRate_Bps" value="10000000"/>
-                              <setting name="clockPolarity" value="kSPI_ClockPolarityActiveHigh"/>
-                              <setting name="clockPhase" value="kSPI_ClockPhaseFirstEdge"/>
-                              <setting name="direction" value="kSPI_MsbFirst"/>
-                              <setting name="dataWidth_enum" value="kSPI_Data8Bits"/>
-                              <setting name="sselNumber" value="kSPI_Ssel0Assert"/>
-                              <setting name="sselPol" value="false"/>
-                              <setting name="enableLoopback" value="false"/>
-                              <setting name="enableMaster" value="true"/>
-                              <struct name="delayConfig">
-                                 <setting name="preDelay" value="0"/>
-                                 <setting name="postDelay" value="0"/>
-                                 <setting name="frameDelay" value="0"/>
-                                 <setting name="transferDelay" value="0"/>
-                              </struct>
-                           </struct>
-                        </struct>
-                     </config_set>
-                  </instance>
-               </instances>
-            </functional_group>
-            <functional_group name="BOARD_H2GO_Init_RPM_Peripherals" uuid="357e3d6c-0c75-423e-aad4-e33f0e0d641f" called_from_default_init="false" id_prefix="" core="core0">
-               <description></description>
-               <options/>
-               <dependencies>
-                  <dependency resourceType="ClockOutput" resourceId="System_clock" description="System clock is inactive. Problem must be resolved in another tool." problem_level="2" source="Peripherals:BOARD_H2GO_Init_RPM_Peripherals">
-                     <feature name="frequency" evaluation="greaterThan">
-                        <data type="Frequency" unit="Hz">0</data>
-                     </feature>
-                  </dependency>
-               </dependencies>
-               <instances>
-                  <instance name="SCT0" uuid="6279b5f2-db6a-43ed-b1ec-b04ae92de5ec" type="sctimer" type_id="sctimer_90afed1589e477b2ea2e4716f6f2b403" mode="basic" peripheral="SCT0" enabled="true" comment="" custom_name_enabled="false">
-                     <config_set name="main">
-                        <struct name="config">
-                           <setting name="clockMode" value="kSCTIMER_System_ClockMode"/>
-                           <setting name="clockSource" value="SynchronousFunctionClock"/>
-                           <setting name="clockSourceFreq" value="BOARD_BootClockFRO18M"/>
-                           <setting name="SCTInputClockSourceFreq" value="custom:0"/>
-                           <setting name="clockSelect" value="kSCTIMER_Clock_On_Rise_Input_0"/>
-                           <setting name="enableCounterUnify" value="true"/>
-                           <setting name="enableBidirection_l" value="false"/>
-                           <setting name="enableBidirection_h" value="false"/>
-                           <setting name="prescale_l" value="181"/>
-                           <setting name="prescale_h" value="1"/>
-                           <set name="outInitState">
-                              <selected/>
-                           </set>
-                           <set name="inputsync">
-                              <selected>
-                                 <id>SCTIMER_INPUTSYNC_0_MASK</id>
-                                 <id>SCTIMER_INPUTSYNC_1_MASK</id>
-                                 <id>SCTIMER_INPUTSYNC_2_MASK</id>
-                                 <id>SCTIMER_INPUTSYNC_3_MASK</id>
-                              </selected>
-                           </set>
-                        </struct>
-                        <setting name="enableIRQ" value="false"/>
-                        <struct name="interrupt">
-                           <setting name="IRQn" value="SCT0_IRQn"/>
-                           <setting name="enable_priority" value="true"/>
-                           <setting name="priority" value="0"/>
-                           <setting name="enable_custom_name" value="false"/>
-                        </struct>
-                        <setting name="enableLTimer" value="false"/>
-                        <setting name="enableHTimer" value="false"/>
-                        <array name="pwms"/>
-                        <setting name="pwmMode" value="kSCTIMER_EdgeAlignedPwm"/>
-                        <setting name="pwmFrequency" value="0"/>
-                        <array name="events"/>
-                     </config_set>
-                  </instance>
-               </instances>
-            </functional_group>
-            <functional_group name="BOARD_H2GO_Init_Button_Peripherals" uuid="481baa24-bea8-4eb3-aa4f-fad39e6efc9f" called_from_default_init="false" id_prefix="" core="core0">
-               <description></description>
-               <options/>
-               <dependencies>
-                  <dependency resourceType="ClockOutput" resourceId="System_clock" description="System_clock is inactive. Problem must be resolved in another tool." problem_level="2" source="Peripherals:BOARD_H2GO_Init_Button_Peripherals">
-                     <feature name="frequency" evaluation="greaterThan">
-                        <data type="Frequency" unit="Hz">0</data>
-                     </feature>
-                  </dependency>
-                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="PINT.pint.0" description="Signal PINT, 0 of the peripheral PINT is not routed. Problem must be resolved in another tool." problem_level="1" source="Peripherals:BOARD_H2GO_Init_Button_Peripherals">
-                     <feature name="routed" evaluation="">
-                        <data type="Boolean">true</data>
-                     </feature>
-                  </dependency>
-                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="PINT.pint.1" description="Signal PINT, 1 of the peripheral PINT is not routed. Problem must be resolved in another tool." problem_level="1" source="Peripherals:BOARD_H2GO_Init_Button_Peripherals">
-                     <feature name="routed" evaluation="">
-                        <data type="Boolean">true</data>
-                     </feature>
-                  </dependency>
-               </dependencies>
-               <instances>
-                  <instance name="MRT0" uuid="3cd74b42-d2a0-4f83-b56a-100ca5d5e940" type="mrt" type_id="mrt_ec4ff9f008b2eee803e5f398b3b3325f" mode="general_config" peripheral="MRT0" enabled="true" comment="" custom_name_enabled="false">
-                     <config_set name="fsl_mrt">
-                        <setting name="mrtOperationMode" value="HSM"/>
-                        <struct name="clockSettingMRT">
-                           <setting name="clockSource" value="BusInterfaceClock"/>
-                           <setting name="clockSourceFreq" value="BOARD_BootClockFRO18M"/>
-                        </struct>
-                        <array name="mrtChannels">
-                           <struct name="0">
-                              <setting name="mrtChannelPrefixID" value="ch0_sw1"/>
-                              <setting name="channelNumber" value="kMRT_Channel_0"/>
-                              <setting name="timerMode" value="kMRT_OneShotMode"/>
-                              <setting name="timerValueStr" value="1ms"/>
-                              <setting name="startTimer" value="false"/>
-                              <setting name="enableInterruptRequest" value="true"/>
-                           </struct>
-                           <struct name="1">
-                              <setting name="mrtChannelPrefixID" value="ch1_sw2"/>
-                              <setting name="channelNumber" value="kMRT_Channel_1"/>
-                              <setting name="timerMode" value="kMRT_OneShotMode"/>
-                              <setting name="timerValueStr" value="1ms"/>
-                              <setting name="startTimer" value="false"/>
-                              <setting name="enableInterruptRequest" value="true"/>
-                           </struct>
-                        </array>
-                        <struct name="interruptVector">
-                           <setting name="enableInterrupt" value="true"/>
-                           <struct name="interrupt">
-                              <setting name="IRQn" value="MRT0_IRQn"/>
-                              <setting name="enable_priority" value="false"/>
-                              <setting name="priority" value="0"/>
-                              <setting name="enable_custom_name" value="false"/>
-                           </struct>
                         </struct>
                      </config_set>
                   </instance>
@@ -1135,26 +1027,7 @@
                                  <setting name="priority" value="0"/>
                               </struct>
                            </struct>
-                        </array>
-                     </config_set>
-                  </instance>
-               </instances>
-            </functional_group>
-            <functional_group name="BOARD_H2GO_Init_BAT_Peripherals" uuid="63afbed3-deb4-4c4f-adbb-b6cf05eeac09" called_from_default_init="false" id_prefix="" core="core0">
-               <description></description>
-               <options/>
-               <dependencies>
-                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="PINT.pint.2" description="Signal PINT, 2 of the peripheral PINT is not routed. Problem must be resolved in another tool." problem_level="1" source="Peripherals:BOARD_H2GO_Init_BAT_Peripherals">
-                     <feature name="routed" evaluation="">
-                        <data type="Boolean">true</data>
-                     </feature>
-                  </dependency>
-               </dependencies>
-               <instances>
-                  <instance name="PINT_2" uuid="74e88545-7de4-4528-953e-352e8bac064f" type="pint" type_id="pint_cf4a806bb2a6c1ffced58ae2ed7b43af" mode="interrupt_mode" peripheral="PINT" enabled="true" comment="" custom_name_enabled="false">
-                     <config_set name="general">
-                        <array name="interrupt_array">
-                           <struct name="0">
+                           <struct name="2">
                               <setting name="interrupt_id" value="INT_2"/>
                               <setting name="interrupt_selection" value="PINT.2"/>
                               <setting name="interrupt_type" value="kPINT_PinIntEnableFallEdge"/>
@@ -1166,30 +1039,11 @@
                                  <setting name="priority" value="0"/>
                               </struct>
                            </struct>
-                        </array>
-                     </config_set>
-                  </instance>
-               </instances>
-            </functional_group>
-            <functional_group name="BOARD_H2GO_Init_WKE_Peripherals" uuid="996c196d-1605-4624-8ce7-6e6c770674a5" called_from_default_init="false" id_prefix="" core="core0">
-               <description></description>
-               <options/>
-               <dependencies>
-                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="PINT.pint.3" description="Signal PINT, 3 of the peripheral PINT is not routed. Problem must be resolved in another tool." problem_level="1" source="Peripherals:BOARD_H2GO_Init_WKE_Peripherals">
-                     <feature name="routed" evaluation="">
-                        <data type="Boolean">true</data>
-                     </feature>
-                  </dependency>
-               </dependencies>
-               <instances>
-                  <instance name="PINT_3" uuid="da8b48a3-e04c-4b05-bce3-b9419d06e6fc" type="pint" type_id="pint_cf4a806bb2a6c1ffced58ae2ed7b43af" mode="interrupt_mode" peripheral="PINT" enabled="true" comment="" custom_name_enabled="false">
-                     <config_set name="general">
-                        <array name="interrupt_array">
-                           <struct name="0">
+                           <struct name="3">
                               <setting name="interrupt_id" value="INT_3"/>
                               <setting name="interrupt_selection" value="PINT.3"/>
-                              <setting name="interrupt_type" value="kPINT_PinIntEnableRiseEdge"/>
-                              <setting name="callback_function" value="PINT_CALLBACK3_WAKEUP"/>
+                              <setting name="interrupt_type" value="kPINT_PinIntEnableBothEdges"/>
+                              <setting name="callback_function" value="PINT_CALLBACK3_VBUSDET"/>
                               <setting name="enable_callback" value="true"/>
                               <struct name="interrupt">
                                  <setting name="IRQn" value="PIN_INT3_IRQn"/>
@@ -1197,7 +1051,226 @@
                                  <setting name="priority" value="0"/>
                               </struct>
                            </struct>
+                           <struct name="4">
+                              <setting name="interrupt_id" value="INT_4"/>
+                              <setting name="interrupt_selection" value="PINT.4"/>
+                              <setting name="interrupt_type" value="kPINT_PinIntEnableFallEdge"/>
+                              <setting name="callback_function" value="PINT_CALLBACK4_WAKEUP"/>
+                              <setting name="enable_callback" value="true"/>
+                              <struct name="interrupt">
+                                 <setting name="IRQn" value="PIN_INT4_IRQn"/>
+                                 <setting name="enable_priority" value="false"/>
+                                 <setting name="priority" value="0"/>
+                              </struct>
+                           </struct>
+                           <struct name="5">
+                              <setting name="interrupt_id" value="INT_5"/>
+                              <setting name="interrupt_selection" value="PINT.5"/>
+                              <setting name="interrupt_type" value="kPINT_PinIntEnableFallEdge"/>
+                              <setting name="callback_function" value="PINT_CALLBACK5_ACCEL_INT1"/>
+                              <setting name="enable_callback" value="true"/>
+                              <struct name="interrupt">
+                                 <setting name="IRQn" value="PIN_INT5_DAC1_IRQn"/>
+                                 <setting name="enable_priority" value="false"/>
+                                 <setting name="priority" value="0"/>
+                              </struct>
+                           </struct>
+                           <struct name="6">
+                              <setting name="interrupt_id" value="INT_6"/>
+                              <setting name="interrupt_selection" value="PINT.6"/>
+                              <setting name="interrupt_type" value="kPINT_PinIntEnableFallEdge"/>
+                              <setting name="callback_function" value="PINT_CALLBACK6_ACCEL_INT2"/>
+                              <setting name="enable_callback" value="true"/>
+                              <struct name="interrupt">
+                                 <setting name="IRQn" value="PIN_INT6_USART3_IRQn"/>
+                                 <setting name="enable_priority" value="false"/>
+                                 <setting name="priority" value="0"/>
+                              </struct>
+                           </struct>
                         </array>
+                     </config_set>
+                  </instance>
+                  <instance name="SCT0_RPM" uuid="6279b5f2-db6a-43ed-b1ec-b04ae92de5ec" type="sctimer" type_id="sctimer_90afed1589e477b2ea2e4716f6f2b403" mode="basic" peripheral="SCT0" enabled="true" comment="" custom_name_enabled="true">
+                     <config_set name="main">
+                        <struct name="config">
+                           <setting name="clockMode" value="kSCTIMER_System_ClockMode"/>
+                           <setting name="clockSource" value="SynchronousFunctionClock"/>
+                           <setting name="clockSourceFreq" value="H2GO_MAIN_4M_XTAL"/>
+                           <setting name="SCTInputClockSourceFreq" value="custom:0"/>
+                           <setting name="clockSelect" value="kSCTIMER_Clock_On_Rise_Input_0"/>
+                           <setting name="enableCounterUnify" value="true"/>
+                           <setting name="enableBidirection_l" value="false"/>
+                           <setting name="enableBidirection_h" value="false"/>
+                           <setting name="prescale_l" value="41"/>
+                           <setting name="prescale_h" value="1"/>
+                           <set name="outInitState">
+                              <selected/>
+                           </set>
+                           <set name="inputsync">
+                              <selected>
+                                 <id>SCTIMER_INPUTSYNC_0_MASK</id>
+                                 <id>SCTIMER_INPUTSYNC_1_MASK</id>
+                                 <id>SCTIMER_INPUTSYNC_2_MASK</id>
+                                 <id>SCTIMER_INPUTSYNC_3_MASK</id>
+                              </selected>
+                           </set>
+                        </struct>
+                        <setting name="enableIRQ" value="false"/>
+                        <struct name="interrupt">
+                           <setting name="IRQn" value="SCT0_IRQn"/>
+                           <setting name="enable_priority" value="true"/>
+                           <setting name="priority" value="0"/>
+                           <setting name="enable_custom_name" value="false"/>
+                        </struct>
+                        <setting name="enableLTimer" value="false"/>
+                        <setting name="enableHTimer" value="false"/>
+                        <array name="pwms"/>
+                        <setting name="pwmMode" value="kSCTIMER_EdgeAlignedPwm"/>
+                        <setting name="pwmFrequency" value="0"/>
+                        <array name="events"/>
+                     </config_set>
+                  </instance>
+                  <instance name="SPI0" uuid="ff1d9933-8830-43f2-babb-da024a2a4c82" type="lpc_minispi" type_id="lpc_minispi_f45b6e04ed20bff9f52c4f4d863b265d" mode="polling" peripheral="SPI0" enabled="true" comment="" custom_name_enabled="false">
+                     <config_set name="fsl_spi">
+                        <struct name="spiConfig">
+                           <setting name="spi_mode" value="kSPI_Master"/>
+                           <setting name="clockSource" value="FunctionClock"/>
+                           <setting name="clockSourceFreq" value="H2GO_MAIN_4M_XTAL"/>
+                           <struct name="spi_master_config">
+                              <setting name="baudRate_Bps" value="4000000"/>
+                              <setting name="clockPolarity" value="kSPI_ClockPolarityActiveHigh"/>
+                              <setting name="clockPhase" value="kSPI_ClockPhaseFirstEdge"/>
+                              <setting name="direction" value="kSPI_MsbFirst"/>
+                              <setting name="dataWidth_enum" value="kSPI_Data8Bits"/>
+                              <setting name="sselNumber" value="kSPI_Ssel0Assert"/>
+                              <setting name="sselPol" value="false"/>
+                              <setting name="enableLoopback" value="false"/>
+                              <setting name="enableMaster" value="true"/>
+                              <struct name="delayConfig">
+                                 <setting name="preDelay" value="0"/>
+                                 <setting name="postDelay" value="0"/>
+                                 <setting name="frameDelay" value="0"/>
+                                 <setting name="transferDelay" value="0"/>
+                              </struct>
+                           </struct>
+                        </struct>
+                     </config_set>
+                  </instance>
+               </instances>
+            </functional_group>
+            <functional_group name="BOARD_H2GO_Init_RPM_Peripherals" uuid="357e3d6c-0c75-423e-aad4-e33f0e0d641f" called_from_default_init="false" id_prefix="" core="core0">
+               <description></description>
+               <options/>
+               <dependencies/>
+               <instances/>
+            </functional_group>
+            <functional_group name="BOARD_H2GO_Init_BTN_Peripherals" uuid="481baa24-bea8-4eb3-aa4f-fad39e6efc9f" called_from_default_init="false" id_prefix="" core="core0">
+               <description></description>
+               <options/>
+               <dependencies>
+                  <dependency resourceType="ClockOutput" resourceId="System_clock" description="System_clock is inactive. Problem must be resolved in another tool." problem_level="2" source="Peripherals:BOARD_H2GO_Init_BTN_Peripherals">
+                     <feature name="frequency" evaluation="greaterThan">
+                        <data type="Frequency" unit="Hz">0</data>
+                     </feature>
+                  </dependency>
+               </dependencies>
+               <instances>
+                  <instance name="MRT0_BTN" uuid="3cd74b42-d2a0-4f83-b56a-100ca5d5e940" type="mrt" type_id="mrt_ec4ff9f008b2eee803e5f398b3b3325f" mode="general_config" peripheral="MRT0" enabled="true" comment="" custom_name_enabled="true">
+                     <config_set name="fsl_mrt">
+                        <setting name="mrtOperationMode" value="HSM"/>
+                        <struct name="clockSettingMRT">
+                           <setting name="clockSource" value="BusInterfaceClock"/>
+                           <setting name="clockSourceFreq" value="H2GO_MAIN_4M_XTAL"/>
+                        </struct>
+                        <array name="mrtChannels">
+                           <struct name="0">
+                              <setting name="mrtChannelPrefixID" value="ch0_sw1"/>
+                              <setting name="channelNumber" value="kMRT_Channel_0"/>
+                              <setting name="timerMode" value="kMRT_OneShotMode"/>
+                              <setting name="timerValueStr" value="1ms"/>
+                              <setting name="startTimer" value="false"/>
+                              <setting name="enableInterruptRequest" value="true"/>
+                           </struct>
+                           <struct name="1">
+                              <setting name="mrtChannelPrefixID" value="ch1_sw2"/>
+                              <setting name="channelNumber" value="kMRT_Channel_1"/>
+                              <setting name="timerMode" value="kMRT_OneShotMode"/>
+                              <setting name="timerValueStr" value="1ms"/>
+                              <setting name="startTimer" value="false"/>
+                              <setting name="enableInterruptRequest" value="true"/>
+                           </struct>
+                        </array>
+                        <struct name="interruptVector">
+                           <setting name="enableInterrupt" value="true"/>
+                           <struct name="interrupt">
+                              <setting name="IRQn" value="MRT0_IRQn"/>
+                              <setting name="enable_priority" value="false"/>
+                              <setting name="priority" value="0"/>
+                              <setting name="enable_custom_name" value="false"/>
+                           </struct>
+                        </struct>
+                     </config_set>
+                  </instance>
+               </instances>
+            </functional_group>
+            <functional_group name="BOARD_H2GO_Init_PWR_Peripherals" uuid="63afbed3-deb4-4c4f-adbb-b6cf05eeac09" called_from_default_init="false" id_prefix="" core="core0">
+               <description></description>
+               <options/>
+               <dependencies/>
+               <instances/>
+            </functional_group>
+            <functional_group name="BOARD_H2GO_Init_WKE_Peripherals" uuid="996c196d-1605-4624-8ce7-6e6c770674a5" called_from_default_init="false" id_prefix="" core="core0">
+               <description></description>
+               <options/>
+               <dependencies/>
+               <instances/>
+            </functional_group>
+            <functional_group name="BOARD_H2GO_Init_CTM_Peripherals" uuid="3223aa06-b965-4f5f-8f7c-44d1d3c0e3c7" called_from_default_init="false" id_prefix="" core="core0">
+               <description></description>
+               <options/>
+               <dependencies>
+                  <dependency resourceType="ClockOutput" resourceId="System_clock" description="System_clock is inactive. Problem must be resolved in another tool." problem_level="2" source="Peripherals:BOARD_H2GO_Init_CTM_Peripherals">
+                     <feature name="frequency" evaluation="greaterThan">
+                        <data type="Frequency" unit="Hz">0</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="CTIMER0.ctimer_match.0" description="Match output of the match 0 channel of peripheral CTIMER0 is not routed. Problem must be resolved in another tool." problem_level="1" source="Peripherals:BOARD_H2GO_Init_CTM_Peripherals">
+                     <feature name="routed" evaluation="equal">
+                        <data type="Boolean">true</data>
+                     </feature>
+                  </dependency>
+               </dependencies>
+               <instances>
+                  <instance name="CTIMER0" uuid="c708b134-413a-4de4-81fb-e78a8b2ab7a4" type="ctimer" type_id="ctimer_c8b90232d8b6318ba1dac2cf08fb5f4a" mode="Capture_Match" peripheral="CTIMER0" enabled="true" comment="" custom_name_enabled="false">
+                     <config_set name="fsl_ctimer">
+                        <struct name="ctimerConfig">
+                           <setting name="mode" value="kCTIMER_TimerMode"/>
+                           <setting name="clockSource" value="FunctionClock"/>
+                           <setting name="clockSourceFreq" value="H2GO_MAIN_4M_XTAL"/>
+                           <setting name="timerPrescaler" value="4 Hz"/>
+                        </struct>
+                        <setting name="EnableTimerInInit" value="false"/>
+                        <array name="matchChannels">
+                           <struct name="0">
+                              <setting name="matchChannelPrefixId" value="Match_0"/>
+                              <setting name="matchChannel" value="kCTIMER_Match_0"/>
+                              <setting name="matchValueStr" value="0.5 s"/>
+                              <setting name="enableCounterReset" value="true"/>
+                              <setting name="enableCounterStop" value="false"/>
+                              <setting name="outControl" value="kCTIMER_Output_NoAction"/>
+                              <setting name="outPinInitValue" value="low"/>
+                              <setting name="enableInterrupt" value="true"/>
+                           </struct>
+                        </array>
+                        <struct name="interruptCallbackConfig">
+                           <struct name="interrupt">
+                              <setting name="IRQn" value="CTIMER0_IRQn"/>
+                              <setting name="enable_priority" value="false"/>
+                              <setting name="priority" value="0"/>
+                           </struct>
+                           <setting name="callback" value="kCTIMER_SingleCallback"/>
+                           <setting name="singleCallback" value="ctimer_match0_callback"/>
+                        </struct>
                      </config_set>
                   </instance>
                </instances>
@@ -1207,7 +1280,7 @@
             <component name="system" uuid="468b7664-08bd-41da-80b9-665ee44e0095" type_id="system_54b53072540eeeb8f8e9343e71f28176">
                <config_set_global name="global_system_definitions"/>
             </component>
-            <component name="msg" uuid="511c2029-57ad-445f-a0f4-71961fe3fc93" type_id="msg_6e2baaf3b97dbeef01c0043275f9a0e7">
+            <component name="msg" uuid="fe9e69ed-ca71-41ff-bdb3-c51b6a9260da" type_id="msg_6e2baaf3b97dbeef01c0043275f9a0e7">
                <config_set_global name="global_messages"/>
             </component>
          </components>

@@ -38,26 +38,40 @@ void BOARD_InitPins(void); /* Function assigned for the Cortex-M0P */
 #define IOCON_PIO_OD_DI 0x00u        /*!<@brief Disables Open-drain function */
 #define IOCON_PIO_SMODE_BYPASS 0x00u /*!<@brief Bypass input filter */
 
-/*! @name PIO0_0 (number 48), D1/P0_0-GREEN
-  @{ */
-#define BOARD_INITLEDSPINS_LED_GREEN_GPIO GPIO /*!<@brief GPIO device name: GPIO */
-#define BOARD_INITLEDSPINS_LED_GREEN_PORT 0U   /*!<@brief PORT device index: 0 */
-#define BOARD_INITLEDSPINS_LED_GREEN_PIN 0U    /*!<@brief PIO0 GPIO pin index: 0 */
-                                               /* @} */
-
-/*! @name PIO1_15 (number 24), D2/P3[44]/P1_15-BLUE
+/*! @name PIO0_13 (number 1), PIO0_13/ADC_10
   @{ */
 #define BOARD_INITLEDSPINS_LED_BLUE_GPIO GPIO /*!<@brief GPIO device name: GPIO */
-#define BOARD_INITLEDSPINS_LED_BLUE_PORT 1U   /*!<@brief PORT device index: 1 */
-#define BOARD_INITLEDSPINS_LED_BLUE_PIN 15U   /*!<@brief PIO1 GPIO pin index: 15 */
+#define BOARD_INITLEDSPINS_LED_BLUE_PORT 0U   /*!<@brief PORT device index: 0 */
+#define BOARD_INITLEDSPINS_LED_BLUE_PIN 13U   /*!<@brief PIO0 GPIO pin index: 13 */
                                               /* @} */
 
-/*! @name PIO0_12 (number 4), D3/P3[45]/SW1/P0_12-RED-ISP
+/*! @name PIO0_16 (number 10), PIO0_16
+  @{ */
+#define BOARD_INITLEDSPINS_LED_GRN_GPIO GPIO /*!<@brief GPIO device name: GPIO */
+#define BOARD_INITLEDSPINS_LED_GRN_PORT 0U   /*!<@brief PORT device index: 0 */
+#define BOARD_INITLEDSPINS_LED_GRN_PIN 16U   /*!<@brief PIO0 GPIO pin index: 16 */
+                                             /* @} */
+
+/*! @name PIO0_12 (number 2), PIO0_12
   @{ */
 #define BOARD_INITLEDSPINS_LED_RED_GPIO GPIO /*!<@brief GPIO device name: GPIO */
 #define BOARD_INITLEDSPINS_LED_RED_PORT 0U   /*!<@brief PORT device index: 0 */
 #define BOARD_INITLEDSPINS_LED_RED_PIN 12U   /*!<@brief PIO0 GPIO pin index: 12 */
                                              /* @} */
+
+/*! @name PIO0_6 (number 23), PIO0_6/ADC_1/ACMPVREF
+  @{ */
+#define BOARD_INITLEDSPINS_LED_CHG1_GPIO GPIO /*!<@brief GPIO device name: GPIO */
+#define BOARD_INITLEDSPINS_LED_CHG1_PORT 0U   /*!<@brief PORT device index: 0 */
+#define BOARD_INITLEDSPINS_LED_CHG1_PIN 6U    /*!<@brief PIO0 GPIO pin index: 6 */
+                                              /* @} */
+
+/*! @name PIO0_7 (number 22), PIO0_7/ADC_0
+  @{ */
+#define BOARD_INITLEDSPINS_LED_CHG2_GPIO GPIO /*!<@brief GPIO device name: GPIO */
+#define BOARD_INITLEDSPINS_LED_CHG2_PORT 0U   /*!<@brief PORT device index: 0 */
+#define BOARD_INITLEDSPINS_LED_CHG2_PIN 7U    /*!<@brief PIO0 GPIO pin index: 7 */
+                                              /* @} */
 
 /*!
  * @brief Configures pin routing and optionally pin electrical features.
@@ -72,48 +86,23 @@ void BOARD_InitLEDsPins(void); /* Function assigned for the Cortex-M0P */
 #define IOCON_PIO_OD_DI 0x00u        /*!<@brief Disables Open-drain function */
 #define IOCON_PIO_SMODE_BYPASS 0x00u /*!<@brief Bypass input filter */
 
-/*! @name PIO1_17 (number 37), P3[13]/P6[1]/U4[31]/TARGET_TX_DEBUG_P1_17
+/*! @name SWCLK (number 6), SWCLK/PIO0_3/TCK
   @{ */
-#define BOARD_INITDEBUG_UARTPINS_DEBUG_UART_TX_PORT 1U /*!<@brief PORT device index: 1 */
-#define BOARD_INITDEBUG_UARTPINS_DEBUG_UART_TX_PIN 17U /*!<@brief PIO1 GPIO pin index: 17 */
-                                                       /* @} */
+#define BOARD_INITSWD_DEBUGPINS_SWCLK_PORT 0U /*!<@brief PORT device index: 0 */
+#define BOARD_INITSWD_DEBUGPINS_SWCLK_PIN 3U /*!<@brief PIO0 GPIO pin index: 3 */
+                                             /* @} */
 
-/*! @name PIO1_16 (number 36), P7[1]/U4[32]/TARGET_RX_DEBUG_P1_16
+/*! @name SWDIO (number 7), SWDIO/PIO0_2/TMS
   @{ */
-#define BOARD_INITDEBUG_UARTPINS_DEBUG_UART_RX_PORT 1U /*!<@brief PORT device index: 1 */
-#define BOARD_INITDEBUG_UARTPINS_DEBUG_UART_RX_PIN 16U /*!<@brief PIO1 GPIO pin index: 16 */
-                                                       /* @} */
+#define BOARD_INITSWD_DEBUGPINS_SWDIO_PORT 0U /*!<@brief PORT device index: 0 */
+#define BOARD_INITSWD_DEBUGPINS_SWDIO_PIN 2U /*!<@brief PIO0 GPIO pin index: 2 */
+                                             /* @} */
 
-/*!
- * @brief Configures pin routing and optionally pin electrical features.
- *
- */
-void BOARD_InitDEBUG_UARTPins(void); /* Function assigned for the Cortex-M0P */
-
-#define IOCON_PIO_CLKDIV0 0x00u      /*!<@brief IOCONCLKDIV0 */
-#define IOCON_PIO_HYS_EN 0x20u       /*!<@brief Enable hysteresis */
-#define IOCON_PIO_INV_DI 0x00u       /*!<@brief Input not invert */
-#define IOCON_PIO_MODE_PULLUP 0x10u  /*!<@brief Selects pull-up function */
-#define IOCON_PIO_OD_DI 0x00u        /*!<@brief Disables Open-drain function */
-#define IOCON_PIO_SMODE_BYPASS 0x00u /*!<@brief Bypass input filter */
-
-/*! @name SWCLK (number 12), U4[16]/P4[4]/TARGET_SWCLK
+/*! @name RESETN (number 3), RESET/PIO0_5
   @{ */
-#define BOARD_INITSWD_DEBUGPINS_DEBUG_SWD_SWCLK_PORT 0U /*!<@brief PORT device index: 0 */
-#define BOARD_INITSWD_DEBUGPINS_DEBUG_SWD_SWCLK_PIN 3U /*!<@brief PIO0 GPIO pin index: 3 */
-                                                       /* @} */
-
-/*! @name SWDIO (number 14), U4[17]/P4[2]/TARGET_SWDIO
-  @{ */
-#define BOARD_INITSWD_DEBUGPINS_DEBUG_SWD_SWDIO_PORT 0U /*!<@brief PORT device index: 0 */
-#define BOARD_INITSWD_DEBUGPINS_DEBUG_SWD_SWDIO_PIN 2U /*!<@brief PIO0 GPIO pin index: 2 */
-                                                       /* @} */
-
-/*! @name RESETN (number 5), P3[4]/J5[3]/U4[8]/P4[10]/SW3[1]/TARGET_nRESET-P0_5
-  @{ */
-#define BOARD_INITSWD_DEBUGPINS_DEBUG_SWD_RESETN_PORT 0U /*!<@brief PORT device index: 0 */
-#define BOARD_INITSWD_DEBUGPINS_DEBUG_SWD_RESETN_PIN 5U /*!<@brief PIO0 GPIO pin index: 5 */
-                                                        /* @} */
+#define BOARD_INITSWD_DEBUGPINS_RESET_PORT 0U /*!<@brief PORT device index: 0 */
+#define BOARD_INITSWD_DEBUGPINS_RESET_PIN 5U /*!<@brief PIO0 GPIO pin index: 5 */
+                                             /* @} */
 
 /*!
  * @brief Configures pin routing and optionally pin electrical features.
@@ -122,54 +111,58 @@ void BOARD_InitDEBUG_UARTPins(void); /* Function assigned for the Cortex-M0P */
 void BOARD_InitSWD_DEBUGPins(void); /* Function assigned for the Cortex-M0P */
 
 /*!
- * @brief IOCONCLKDIV0 */
-#define IOCON_PIO_CLKDIV0 0x00u
-/*!
- * @brief Enable hysteresis */
-#define IOCON_PIO_HYS_EN 0x20u
-/*!
- * @brief Input not invert */
-#define IOCON_PIO_INV_DI 0x00u
-/*!
- * @brief Selects pull-down function */
-#define IOCON_PIO_MODE_PULLDOWN 0x08u
-/*!
- * @brief Disables Open-drain function */
-#define IOCON_PIO_OD_DI 0x00u
-/*!
- * @brief Bypass input filter */
-#define IOCON_PIO_SMODE_BYPASS 0x00u
-/*!
  * @brief Select peripheral clock divider for input filter sampling clock. Value 0x7 is reserved.: IOCONCLKDIV0 */
-#define PIO0_1_CLK_DIV_0b000 0x00u
+#define PIO0_17_CLK_DIV_0b000 0x00u
+/*!
+ * @brief Hysteresis.: Enable */
+#define PIO0_17_HYS_ENABLE 0x01u
+/*!
+ * @brief Invert input: Input not inverted (HIGH on pin reads as 1; LOW on pin reads as 0). */
+#define PIO0_17_INV_NOT_INVERTED 0x00u
 /*!
  * @brief
  * Selects function mode (on-chip pull-up/pull-down resistor control).
  * : Pull-down.
  * Pull-down resistor enabled.
  */
-#define PIO0_1_MODE_PULL_DOWN 0x01u
+#define PIO0_17_MODE_PULL_DOWN 0x01u
+/*!
+ * @brief Open-drain mode.: Disable. */
+#define PIO0_17_OD_DISABLE 0x00u
+/*!
+ * @brief Digital filter sample mode.: Bypass input filter. */
+#define PIO0_17_S_MODE_0b00 0x00u
+/*!
+ * @brief Select peripheral clock divider for input filter sampling clock. Value 0x7 is reserved.: IOCONCLKDIV0 */
+#define PIO0_23_CLK_DIV_0b000 0x00u
+/*!
+ * @brief
+ * Selects function mode (on-chip pull-up/pull-down resistor control).
+ * : Pull-down.
+ * Pull-down resistor enabled.
+ */
+#define PIO0_23_MODE_PULL_DOWN 0x01u
 /*!
  * @brief
  * Digital filter sample mode.
  * : 3 clock cycles.
  * Input pulses shorter than three filter clocks are rejected.
  */
-#define PIO0_1_S_MODE_0b11 0x03u
+#define PIO0_23_S_MODE_0b11 0x03u
 
-/*! @name PIO1_21 (number 59), J2[4]/P1_21
+/*! @name PIO0_17 (number 32), PIO0_17/ADC_9/DACOUT_0
   @{ */
-#define BOARD_H2GO_INITBUTTONSPINS_H2GOSW1_GPIO GPIO /*!<@brief GPIO device name: GPIO */
-#define BOARD_H2GO_INITBUTTONSPINS_H2GOSW1_PORT 1U   /*!<@brief PORT device index: 1 */
-#define BOARD_H2GO_INITBUTTONSPINS_H2GOSW1_PIN 21U   /*!<@brief PIO1 GPIO pin index: 21 */
-                                                     /* @} */
+#define BOARD_H2GO_INITBUTTONSPINS_KEY1_GPIO GPIO /*!<@brief GPIO device name: GPIO */
+#define BOARD_H2GO_INITBUTTONSPINS_KEY1_PORT 0U   /*!<@brief PORT device index: 0 */
+#define BOARD_H2GO_INITBUTTONSPINS_KEY1_PIN 17U   /*!<@brief PIO0 GPIO pin index: 17 */
+                                                  /* @} */
 
-/*! @name PIO0_1 (number 32), P3[43]/J2[1]/P0_1-CLKIN
+/*! @name PIO0_23 (number 26), PIO0_23/ADC_3/ACMP_I4
   @{ */
-#define BOARD_H2GO_INITBUTTONSPINS_H2GOSW2_GPIO GPIO /*!<@brief GPIO device name: GPIO */
-#define BOARD_H2GO_INITBUTTONSPINS_H2GOSW2_PORT 0U   /*!<@brief PORT device index: 0 */
-#define BOARD_H2GO_INITBUTTONSPINS_H2GOSW2_PIN 1U    /*!<@brief PIO0 GPIO pin index: 1 */
-                                                     /* @} */
+#define BOARD_H2GO_INITBUTTONSPINS_KEY2_GPIO GPIO /*!<@brief GPIO device name: GPIO */
+#define BOARD_H2GO_INITBUTTONSPINS_KEY2_PORT 0U   /*!<@brief PORT device index: 0 */
+#define BOARD_H2GO_INITBUTTONSPINS_KEY2_PIN 23U   /*!<@brief PIO0 GPIO pin index: 23 */
+                                                  /* @} */
 
 /*!
  * @brief Configures pin routing and optionally pin electrical features.
@@ -182,87 +175,99 @@ void BOARD_H2GO_InitBUTTONsPins(void); /* Function assigned for the Cortex-M0P *
 #define IOCON_PIO_INV_DI 0x00u       /*!<@brief Input not invert */
 #define IOCON_PIO_SMODE_BYPASS 0x00u /*!<@brief Bypass input filter */
 
-/*! @name I2C0_SCL (number 17), P3[41]/J1[1]/P0_10-I2C0_SCL
+/*! @name I2C0_SCL (number 9), PIO0_10/I2C0_SCL
   @{ */
-#define BOARD_H2GO_INITI2CPINS_I2C_SCL_PORT 0U /*!<@brief PORT device index: 0 */
-#define BOARD_H2GO_INITI2CPINS_I2C_SCL_PIN 10U /*!<@brief PIO0 GPIO pin index: 10 */
-                                               /* @} */
+#define BOARD_H2GO_INITI2C_I2C0_SCL_PORT 0U /*!<@brief PORT device index: 0 */
+#define BOARD_H2GO_INITI2C_I2C0_SCL_PIN 10U /*!<@brief PIO0 GPIO pin index: 10 */
+                                            /* @} */
 
-/*! @name I2C0_SDA (number 16), P3[40]/J1[2]/P0_11-I2C0_SDA
+/*! @name I2C0_SDA (number 8), PIO0_11/I2C0_SDA
   @{ */
-#define BOARD_H2GO_INITI2CPINS_I2C_SDA_PORT 0U /*!<@brief PORT device index: 0 */
-#define BOARD_H2GO_INITI2CPINS_I2C_SDA_PIN 11U /*!<@brief PIO0 GPIO pin index: 11 */
-                                               /* @} */
+#define BOARD_H2GO_INITI2C_I2C0_SDA_PORT 0U /*!<@brief PORT device index: 0 */
+#define BOARD_H2GO_INITI2C_I2C0_SDA_PIN 11U /*!<@brief PIO0 GPIO pin index: 11 */
+                                            /* @} */
 
 /*!
  * @brief Configures pin routing and optionally pin electrical features.
  *
  */
-void BOARD_H2GO_InitI2CPINS(void); /* Function assigned for the Cortex-M0P */
+void BOARD_H2GO_InitI2C(void); /* Function assigned for the Cortex-M0P */
 
-/*! @name PIO0_6 (number 46), P3[7]/J1[5]/P0_6-SPI1_SCK
+/*! @name PIO0_25 (number 13), PIO_25
   @{ */
-#define BOARD_H2GO_INITSPI_OLED_PINS_SPI1_CLK_PORT 0U /*!<@brief PORT device index: 0 */
-#define BOARD_H2GO_INITSPI_OLED_PINS_SPI1_CLK_PIN 6U /*!<@brief PIO0 GPIO pin index: 6 */
-                                                     /* @} */
+#define BOARD_H2GO_INITSPI_OLED_SPI0_SCK_PORT 0U /*!<@brief PORT device index: 0 */
+#define BOARD_H2GO_INITSPI_OLED_SPI0_SCK_PIN 25U /*!<@brief PIO0 GPIO pin index: 25 */
+                                                 /* @} */
 
-/*! @name PIO0_7 (number 45), P3[6]/J1[6]/P0_7-SPI1_MISO
+/*! @name PIO0_21 (number 28), PIO0_21/ADC_5
   @{ */
-#define BOARD_H2GO_INITSPI_OLED_PINS_SPI1_MISO_PORT 0U /*!<@brief PORT device index: 0 */
-#define BOARD_H2GO_INITSPI_OLED_PINS_SPI1_MISO_PIN 7U /*!<@brief PIO0 GPIO pin index: 7 */
-                                                      /* @} */
+#define BOARD_H2GO_INITSPI_OLED_SPI0_MISO_PORT 0U /*!<@brief PORT device index: 0 */
+#define BOARD_H2GO_INITSPI_OLED_SPI0_MISO_PIN 21U /*!<@brief PIO0 GPIO pin index: 21 */
+                                                  /* @} */
 
-/*! @name PIO1_19 (number 44), P3[5]/J1[7]/P1_19-SPI1_MOSI
+/*! @name PIO0_26 (number 12), PIO0_26
   @{ */
-#define BOARD_H2GO_INITSPI_OLED_PINS_SPI1_MOSI_PORT 1U /*!<@brief PORT device index: 1 */
-#define BOARD_H2GO_INITSPI_OLED_PINS_SPI1_MOSI_PIN 19U /*!<@brief PIO1 GPIO pin index: 19 */
-                                                       /* @} */
+#define BOARD_H2GO_INITSPI_OLED_SPI0_MOSI_PORT 0U /*!<@brief PORT device index: 0 */
+#define BOARD_H2GO_INITSPI_OLED_SPI0_MOSI_PIN 26U /*!<@brief PIO0 GPIO pin index: 26 */
+                                                  /* @} */
 
-/*! @name PIO1_18 (number 43), P3[42]/J1[8]/P1_18-SPI1_SSEL0
+/*! @name PIO0_1 (number 16), PIO0_1/ACMP_I2/CLKIN/TDI
   @{ */
-#define BOARD_H2GO_INITSPI_OLED_PINS_SPI1_SSEL0_PORT 1U /*!<@brief PORT device index: 1 */
-#define BOARD_H2GO_INITSPI_OLED_PINS_SPI1_SSEL0_PIN 18U /*!<@brief PIO1 GPIO pin index: 18 */
-                                                        /* @} */
+#define BOARD_H2GO_INITSPI_OLED_OLED_CS_PORT 0U /*!<@brief PORT device index: 0 */
+#define BOARD_H2GO_INITSPI_OLED_OLED_CS_PIN 1U /*!<@brief PIO0 GPIO pin index: 1 */
+                                               /* @} */
 
-/*! @name PIO1_14 (number 22), J1[9]/P1_14
+/*! @name PIO0_15 (number 15), PIO0_15
   @{ */
-#define BOARD_H2GO_INITSPI_OLED_PINS_OLED_RST_GPIO GPIO /*!<@brief GPIO device name: GPIO */
-#define BOARD_H2GO_INITSPI_OLED_PINS_OLED_RST_PORT 1U   /*!<@brief PORT device index: 1 */
-#define BOARD_H2GO_INITSPI_OLED_PINS_OLED_RST_PIN 14U   /*!<@brief PIO1 GPIO pin index: 14 */
-                                                        /* @} */
+#define BOARD_H2GO_INITSPI_OLED_OLED_RST_GPIO GPIO /*!<@brief GPIO device name: GPIO */
+#define BOARD_H2GO_INITSPI_OLED_OLED_RST_PORT 0U   /*!<@brief PORT device index: 0 */
+#define BOARD_H2GO_INITSPI_OLED_OLED_RST_PIN 15U   /*!<@brief PIO0 GPIO pin index: 15 */
+                                                   /* @} */
 
-/*! @name PIO0_28 (number 10), J2[2]/P0_28
+/*! @name PIO0_24 (number 14), PIO0_24
   @{ */
-#define BOARD_H2GO_INITSPI_OLED_PINS_OLED_CD_GPIO GPIO /*!<@brief GPIO device name: GPIO */
-#define BOARD_H2GO_INITSPI_OLED_PINS_OLED_CD_PORT 0U   /*!<@brief PORT device index: 0 */
-#define BOARD_H2GO_INITSPI_OLED_PINS_OLED_CD_PIN 28U   /*!<@brief PIO0 GPIO pin index: 28 */
-                                                       /* @} */
+#define BOARD_H2GO_INITSPI_OLED_OLED_DC_GPIO GPIO /*!<@brief GPIO device name: GPIO */
+#define BOARD_H2GO_INITSPI_OLED_OLED_DC_PORT 0U   /*!<@brief PORT device index: 0 */
+#define BOARD_H2GO_INITSPI_OLED_OLED_DC_PIN 24U   /*!<@brief PIO0 GPIO pin index: 24 */
+                                                  /* @} */
+
+/*! @name PIO0_22 (number 27), PIO0_22/ADC_4
+  @{ */
+#define BOARD_H2GO_INITSPI_OLED_ACCEL_CS_PORT 0U /*!<@brief PORT device index: 0 */
+#define BOARD_H2GO_INITSPI_OLED_ACCEL_CS_PIN 22U /*!<@brief PIO0 GPIO pin index: 22 */
+                                                 /* @} */
 
 /*!
  * @brief Configures pin routing and optionally pin electrical features.
  *
  */
-void BOARD_H2GO_InitSPI_OLED_PINS(void); /* Function assigned for the Cortex-M0P */
+void BOARD_H2GO_InitSPI_OLED(void); /* Function assigned for the Cortex-M0P */
 
 /*!
  * @brief Hysteresis.: Enable */
-#define PIO0_16_HYS_ENABLE 0x01u
+#define PIO0_28_HYS_ENABLE 0x01u
 /*!
  * @brief
  * Selects function mode (on-chip pull-up/pull-down resistor control).
  * : Inactive.
  * Inactive (no pull-down/pull-up resistor enabled).
  */
-#define PIO0_16_MODE_INACTIVE 0x00u
+#define PIO0_28_MODE_INACTIVE 0x00u
 /*!
  * @brief Digital filter sample mode.: Bypass input filter. */
-#define PIO0_16_S_MODE_0b00 0x00u
+#define PIO0_28_S_MODE_0b00 0x00u
+
+/*! @name PIO0_28 (number 5), PIO0_28/WKTCLKIN
+  @{ */
+#define BOARD_H2GO_INITRPM_HALL_EFFECT_PORT 0U /*!<@brief PORT device index: 0 */
+#define BOARD_H2GO_INITRPM_HALL_EFFECT_PIN 28U /*!<@brief PIO0 GPIO pin index: 28 */
+                                               /* @} */
 
 /*!
  * @brief Configures pin routing and optionally pin electrical features.
  *
  */
-void BOARD_H2GO_InitRPM_PINS(void); /* Function assigned for the Cortex-M0P */
+void BOARD_H2GO_InitRPM(void); /* Function assigned for the Cortex-M0P */
 
 /*!
  * @brief
@@ -270,63 +275,88 @@ void BOARD_H2GO_InitRPM_PINS(void); /* Function assigned for the Cortex-M0P */
  * : Inactive.
  * Inactive (no pull-down/pull-up resistor enabled).
  */
-#define PIO1_20_MODE_INACTIVE 0x00u
+#define PIO0_0_MODE_INACTIVE 0x00u
+/*!
+ * @brief
+ * Selects function mode (on-chip pull-up/pull-down resistor control).
+ * : Inactive.
+ * Inactive (no pull-down/pull-up resistor enabled).
+ */
+#define PIO0_18_MODE_INACTIVE 0x00u
+/*!
+ * @brief
+ * Selects function mode (on-chip pull-up/pull-down resistor control).
+ * : Inactive.
+ * Inactive (no pull-down/pull-up resistor enabled).
+ */
+#define PIO0_27_MODE_INACTIVE 0x00u
 
-/*! @name PIO1_20 (number 56), J2[3]/P1_20
+/*! @name PIO0_27 (number 11), PIO0_27
   @{ */
-#define BOARD_H2GO_INITBATT_ALM_PINS_BATT_ALM_GPIO GPIO /*!<@brief GPIO device name: GPIO */
-#define BOARD_H2GO_INITBATT_ALM_PINS_BATT_ALM_PORT 1U   /*!<@brief PORT device index: 1 */
-#define BOARD_H2GO_INITBATT_ALM_PINS_BATT_ALM_PIN 20U   /*!<@brief PIO1 GPIO pin index: 20 */
-                                                        /* @} */
+#define BOARD_H2GO_INITPWR_MGN_STC3115_ALM_GPIO GPIO /*!<@brief GPIO device name: GPIO */
+#define BOARD_H2GO_INITPWR_MGN_STC3115_ALM_PORT 0U   /*!<@brief PORT device index: 0 */
+#define BOARD_H2GO_INITPWR_MGN_STC3115_ALM_PIN 27U   /*!<@brief PIO0 GPIO pin index: 27 */
+                                                     /* @} */
+
+/*! @name PIO0_14 (number 25), PIO0_14/ACMP_I3/ADC_2
+  @{ */
+#define BOARD_H2GO_INITPWR_MGN_CHRG_STAT_GPIO GPIO /*!<@brief GPIO device name: GPIO */
+#define BOARD_H2GO_INITPWR_MGN_CHRG_STAT_PORT 0U   /*!<@brief PORT device index: 0 */
+#define BOARD_H2GO_INITPWR_MGN_CHRG_STAT_PIN 14U   /*!<@brief PIO0 GPIO pin index: 14 */
+                                                   /* @} */
+
+/*! @name PIO0_0 (number 24), PIO0_0/ACMP_I1/TDO
+  @{ */
+#define BOARD_H2GO_INITPWR_MGN_VBUS_DET_GPIO GPIO /*!<@brief GPIO device name: GPIO */
+#define BOARD_H2GO_INITPWR_MGN_VBUS_DET_PORT 0U   /*!<@brief PORT device index: 0 */
+#define BOARD_H2GO_INITPWR_MGN_VBUS_DET_PIN 0U    /*!<@brief PIO0 GPIO pin index: 0 */
+                                                  /* @} */
+
+/*! @name PIO0_18 (number 31), PIO0_18/ADC_8
+  @{ */
+#define BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_GPIO GPIO /*!<@brief GPIO device name: GPIO */
+#define BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_PORT 0U   /*!<@brief PORT device index: 0 */
+#define BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_PIN 18U   /*!<@brief PIO0 GPIO pin index: 18 */
+                                                      /* @} */
 
 /*!
  * @brief Configures pin routing and optionally pin electrical features.
  *
  */
-void BOARD_H2GO_InitBATT_ALM_PINS(void); /* Function assigned for the Cortex-M0P */
+void BOARD_H2GO_InitPWR_MGN(void); /* Function assigned for the Cortex-M0P */
 
-/*! @name PIO0_4 (number 6), P3[50]/SW2/P0_4-WAKEUP
+/*! @name PIO0_4 (number 4), PIO0_4/ADC_11/TRSTN/WAKEUP
   @{ */
-#define BOARD_H2GO_INITWAKE_UP_H2GOWAKEUP_GPIO GPIO /*!<@brief GPIO device name: GPIO */
-#define BOARD_H2GO_INITWAKE_UP_H2GOWAKEUP_PORT 0U   /*!<@brief PORT device index: 0 */
-#define BOARD_H2GO_INITWAKE_UP_H2GOWAKEUP_PIN 4U    /*!<@brief PIO0 GPIO pin index: 4 */
+#define BOARD_H2GO_INITWAKE_UP_H2GO_WAKEUP_PIN_GPIO GPIO /*!<@brief GPIO device name: GPIO */
+#define BOARD_H2GO_INITWAKE_UP_H2GO_WAKEUP_PIN_PORT 0U   /*!<@brief PORT device index: 0 */
+#define BOARD_H2GO_INITWAKE_UP_H2GO_WAKEUP_PIN_PIN 4U    /*!<@brief PIO0 GPIO pin index: 4 */
+                                                         /* @} */
+
+/*! @name PIO0_20 (number 29), PIO0_20/ADC_6
+  @{ */
+#define BOARD_H2GO_INITWAKE_UP_ACCEL_INT1_GPIO GPIO /*!<@brief GPIO device name: GPIO */
+#define BOARD_H2GO_INITWAKE_UP_ACCEL_INT1_PORT 0U   /*!<@brief PORT device index: 0 */
+#define BOARD_H2GO_INITWAKE_UP_ACCEL_INT1_PIN 20U   /*!<@brief PIO0 GPIO pin index: 20 */
                                                     /* @} */
 
-/*! @name PIO0_14 (number 49), P3[15]/J6[1]/P0_14-ADC2-ACMP3
+/*! @name PIO0_19 (number 30), PIO0_19/ADC_7
   @{ */
-#define BOARD_H2GO_INITWAKE_UP_SPI0_MISO_PORT 0U /*!<@brief PORT device index: 0 */
-#define BOARD_H2GO_INITWAKE_UP_SPI0_MISO_PIN 14U /*!<@brief PIO0 GPIO pin index: 14 */
-                                                 /* @} */
-
-/*! @name PIO0_23 (number 51), P3[16]/J6[2]/P0_23-ADC3-ACMP4
-  @{ */
-#define BOARD_H2GO_INITWAKE_UP_SPI0_MOSI_PORT 0U /*!<@brief PORT device index: 0 */
-#define BOARD_H2GO_INITWAKE_UP_SPI0_MOSI_PIN 23U /*!<@brief PIO0 GPIO pin index: 23 */
-                                                 /* @} */
-
-/*! @name PIO0_19 (number 60), P3[17]/J6[3]/P0_19-ADC7
-  @{ */
-#define BOARD_H2GO_INITWAKE_UP_SPI0_SCK_PORT 0U /*!<@brief PORT device index: 0 */
-#define BOARD_H2GO_INITWAKE_UP_SPI0_SCK_PIN 19U /*!<@brief PIO0 GPIO pin index: 19 */
-                                                /* @} */
-
-/*! @name PIO0_18 (number 61), P3[19]/J6[4]/P0_18-ADC8
-  @{ */
-#define BOARD_H2GO_INITWAKE_UP_SPI0_SSEL0_PORT 0U /*!<@brief PORT device index: 0 */
-#define BOARD_H2GO_INITWAKE_UP_SPI0_SSEL0_PIN 18U /*!<@brief PIO0 GPIO pin index: 18 */
-                                                  /* @} */
-
-/*! @name PIO0_17 (number 63), P3[20]/J6[5]/P0_17-ADC9-DACOUT0
-  @{ */
-#define BOARD_H2GO_INITWAKE_UP_SPI0_SSEL1_PORT 0U /*!<@brief PORT device index: 0 */
-#define BOARD_H2GO_INITWAKE_UP_SPI0_SSEL1_PIN 17U /*!<@brief PIO0 GPIO pin index: 17 */
-                                                  /* @} */
+#define BOARD_H2GO_INITWAKE_UP_ACCEL_INT2_GPIO GPIO /*!<@brief GPIO device name: GPIO */
+#define BOARD_H2GO_INITWAKE_UP_ACCEL_INT2_PORT 0U   /*!<@brief PORT device index: 0 */
+#define BOARD_H2GO_INITWAKE_UP_ACCEL_INT2_PIN 19U   /*!<@brief PIO0 GPIO pin index: 19 */
+                                                    /* @} */
 
 /*!
  * @brief Configures pin routing and optionally pin electrical features.
  *
  */
 void BOARD_H2GO_InitWAKE_UP(void); /* Function assigned for the Cortex-M0P */
+
+/*!
+ * @brief Configures pin routing and optionally pin electrical features.
+ *
+ */
+void BOARD_H2GO_XTAL(void); /* Function assigned for the Cortex-M0P */
 
 #if defined(__cplusplus)
 }

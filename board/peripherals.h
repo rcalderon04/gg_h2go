@@ -11,11 +11,12 @@
  **********************************************************************************************************************/
 #include "fsl_common.h"
 #include "fsl_i2c.h"
-#include "fsl_spi.h"
+#include "fsl_pint.h"
 #include "fsl_clock.h"
 #include "fsl_sctimer.h"
+#include "fsl_spi.h"
 #include "fsl_mrt.h"
-#include "fsl_pint.h"
+#include "fsl_ctimer.h"
 
 #if defined(__cplusplus)
 extern "C" {
@@ -29,117 +30,135 @@ extern "C" {
 /* Definition of peripheral ID */
 #define I2C0_PERIPHERAL ((I2C_Type *)I2C0)
 /* Definition of the clock source frequency */
-#define I2C0_CLOCK_SOURCE 18000000UL
-/* BOARD_InitPeripherals defines for SPI0 */
-/* Definition of peripheral ID */
-#define SPI0_PERIPHERAL ((SPI_Type *)SPI0)
-/* Definition of the clock source frequency */
-#define SPI0_CLOCK_SOURCE 18000000UL
-/* BOARD_InitPeripherals defines for SPI1 */
-/* Definition of peripheral ID */
-#define SPI1_PERIPHERAL ((SPI_Type *)SPI1)
-/* Definition of the clock source frequency */
-#define SPI1_CLOCK_SOURCE 18000000UL
-
-/* Definitions for BOARD_H2GO_Init_RPM_Peripherals functional group */
-/* BOARD_H2GO_Init_RPM_Peripherals defines for SCT0 */
-/* Definition of peripheral ID */
-#define SCT0_PERIPHERAL SCT0
-/* Definition of clock source frequency */
-#define SCT0_CLOCK_FREQ 18000000UL
-/* SCT0 interrupt vector ID (number). */
-#define SCT0_IRQN SCT0_IRQn
-/* SCT0 interrupt vector priority. */
-#define SCT0_IRQ_PRIORITY 0
-/* SCT0 interrupt handler identifier. */
-#define SCT0_IRQHANDLER SCT0_IRQHandler
-/* Sync input 0 mask */
-#define SCT0_INPUTSYNC_0 (1U << 0U)
-/* Sync input 1 mask */
-#define SCT0_INPUTSYNC_1 (1U << 1U)
-/* Sync input 2 mask */
-#define SCT0_INPUTSYNC_2 (1U << 2U)
-/* Sync input 3 mask */
-#define SCT0_INPUTSYNC_3 (1U << 3U)
-
-/* Definitions for BOARD_H2GO_Init_Button_Peripherals functional group */
-/* Definition of peripheral ID */
-#define MRT0_PERIPHERAL MRT0
-/* Definition of channel 0 ID */
-#define MRT0_CH0_SW1 kMRT_Channel_0
-/* Definition of channel 0 mode */
-#define MRT0_CH0_SW1_MODE kMRT_OneShotMode
-/* Definition of channel 0 timer in ticks */
-#define MRT0_CH0_SW1_TICKS 18000U
-/* Definition of channel 1 ID */
-#define MRT0_CH1_SW2 kMRT_Channel_1
-/* Definition of channel 1 mode */
-#define MRT0_CH1_SW2_MODE kMRT_OneShotMode
-/* Definition of channel 1 timer in ticks */
-#define MRT0_CH1_SW2_TICKS 18000U
-/* MRT0 interrupt vector ID (number). */
-#define MRT0_IRQN MRT0_IRQn
-/* MRT0 interrupt handler identifier. */
-#define MRT0_IRQHANDLER MRT0_IRQHandler
-/* BOARD_H2GO_Init_Button_Peripherals defines for PINT */
+#define I2C0_CLOCK_SOURCE 4000000UL
+/* BOARD_InitPeripherals defines for PINT */
 /* Definition of peripheral ID */
 #define PINT_PERIPHERAL ((PINT_Type *) PINT_BASE)
 /* PINT interrupt vector ID (number). */
 #define PINT_PINT_0_IRQN PIN_INT0_IRQn
 /* PINT interrupt vector ID (number). */
 #define PINT_PINT_1_IRQN PIN_INT1_IRQn
+/* PINT interrupt vector ID (number). */
+#define PINT_PINT_2_IRQN PIN_INT2_IRQn
+/* PINT interrupt vector ID (number). */
+#define PINT_PINT_3_IRQN PIN_INT3_IRQn
+/* PINT interrupt vector ID (number). */
+#define PINT_PINT_4_IRQN PIN_INT4_IRQn
+/* PINT interrupt vector ID (number). */
+#define PINT_PINT_5_IRQN PIN_INT5_DAC1_IRQn
+/* PINT interrupt vector ID (number). */
+#define PINT_PINT_6_IRQN PIN_INT6_USART3_IRQn
 /* Definition of PINT interrupt ID for interrupt 0  */
 #define PINT_INT_0 kPINT_PinInt0
 /* Definition of PINT interrupt ID for interrupt 1  */
 #define PINT_INT_1 kPINT_PinInt1
-
-/* Definitions for BOARD_H2GO_Init_BAT_Peripherals functional group */
-/* BOARD_H2GO_Init_BAT_Peripherals defines for PINT */
-/* Definition of peripheral ID */
-#define PINT_2_PERIPHERAL ((PINT_Type *) PINT_BASE)
-/* PINT_2 interrupt vector ID (number). */
-#define PINT_2_PINT_2_IRQN PIN_INT2_IRQn
 /* Definition of PINT interrupt ID for interrupt 2  */
-#define PINT_2_INT_2 kPINT_PinInt2
-
-/* Definitions for BOARD_H2GO_Init_WKE_Peripherals functional group */
-/* BOARD_H2GO_Init_WKE_Peripherals defines for PINT */
-/* Definition of peripheral ID */
-#define PINT_3_PERIPHERAL ((PINT_Type *) PINT_BASE)
-/* PINT_3 interrupt vector ID (number). */
-#define PINT_3_PINT_3_IRQN PIN_INT3_IRQn
+#define PINT_INT_2 kPINT_PinInt2
 /* Definition of PINT interrupt ID for interrupt 3  */
-#define PINT_3_INT_3 kPINT_PinInt3
+#define PINT_INT_3 kPINT_PinInt3
+/* Definition of PINT interrupt ID for interrupt 4  */
+#define PINT_INT_4 kPINT_PinInt4
+/* Definition of PINT interrupt ID for interrupt 5  */
+#define PINT_INT_5 kPINT_PinInt5
+/* Definition of PINT interrupt ID for interrupt 6  */
+#define PINT_INT_6 kPINT_PinInt6
+/* BOARD_InitPeripherals defines for SCT0 */
+/* Definition of peripheral ID */
+#define SCT0_RPM_PERIPHERAL SCT0
+/* Definition of clock source frequency */
+#define SCT0_RPM_CLOCK_FREQ 4000000UL
+/* SCT0_RPM interrupt vector ID (number). */
+#define SCT0_RPM_IRQN SCT0_IRQn
+/* SCT0_RPM interrupt vector priority. */
+#define SCT0_RPM_IRQ_PRIORITY 0
+/* SCT0_RPM interrupt handler identifier. */
+#define SCT0_RPM_IRQHANDLER SCT0_IRQHandler
+/* Sync input 0 mask */
+#define SCT0_RPM_INPUTSYNC_0 (1U << 0U)
+/* Sync input 1 mask */
+#define SCT0_RPM_INPUTSYNC_1 (1U << 1U)
+/* Sync input 2 mask */
+#define SCT0_RPM_INPUTSYNC_2 (1U << 2U)
+/* Sync input 3 mask */
+#define SCT0_RPM_INPUTSYNC_3 (1U << 3U)
+/* BOARD_InitPeripherals defines for SPI0 */
+/* Definition of peripheral ID */
+#define SPI0_PERIPHERAL ((SPI_Type *)SPI0)
+/* Definition of the clock source frequency */
+#define SPI0_CLOCK_SOURCE 4000000UL
+
+/* Definitions for BOARD_H2GO_Init_BTN_Peripherals functional group */
+/* Definition of peripheral ID */
+#define MRT0_BTN_PERIPHERAL MRT0
+/* Definition of channel 0 ID */
+#define MRT0_BTN_CH0_SW1 kMRT_Channel_0
+/* Definition of channel 0 mode */
+#define MRT0_BTN_CH0_SW1_MODE kMRT_OneShotMode
+/* Definition of channel 0 timer in ticks */
+#define MRT0_BTN_CH0_SW1_TICKS 4000U
+/* Definition of channel 1 ID */
+#define MRT0_BTN_CH1_SW2 kMRT_Channel_1
+/* Definition of channel 1 mode */
+#define MRT0_BTN_CH1_SW2_MODE kMRT_OneShotMode
+/* Definition of channel 1 timer in ticks */
+#define MRT0_BTN_CH1_SW2_TICKS 4000U
+/* MRT0_BTN interrupt vector ID (number). */
+#define MRT0_BTN_IRQN MRT0_IRQn
+/* MRT0_BTN interrupt handler identifier. */
+#define MRT0_BTN_IRQHANDLER MRT0_IRQHandler
+
+/* Definitions for BOARD_H2GO_Init_CTM_Peripherals functional group */
+/* Definition of peripheral ID */
+#define CTIMER0_PERIPHERAL CTIMER0
+/* Timer tick frequency in Hz (input frequency of the timer) */
+#define CTIMER0_TICK_FREQ 4UL
+/* Timer tick period in ns (input period of the timer) */
+#define CTIMER0_TICK_PERIOD 250000000UL
+/* Definition of channel 0 ID */
+#define CTIMER0_MATCH_0_CHANNEL kCTIMER_Match_0
+/* CTIMER0 interrupt vector ID (number). */
+#define CTIMER0_TIMER_IRQN CTIMER0_IRQn
 
 /***********************************************************************************************************************
  * Global variables
  **********************************************************************************************************************/
 extern const i2c_master_config_t I2C0_config;
+extern const sctimer_config_t SCT0_RPM_initConfig;
 extern const spi_master_config_t SPI0_config;
-extern const spi_master_config_t SPI1_config;
-extern const sctimer_config_t SCT0_initConfig;
-extern const mrt_config_t MRT0_config;
+extern const mrt_config_t MRT0_BTN_config;
+extern const ctimer_config_t CTIMER0_config;
+extern const ctimer_match_config_t CTIMER0_Match_0_config;
 
 /***********************************************************************************************************************
  * Callback functions
  **********************************************************************************************************************/
 /* INT_0 callback function for the PINT component */
-extern void PINT_CALLBACK0_SW1(pint_pin_int_t,uint32_t);
+extern void PINT_CALLBACK0_SW1(pint_pin_int_t pintr ,uint32_t pmatch_status);
 /* INT_1 callback function for the PINT component */
-extern void PINT_CALLBACK1_SW2(pint_pin_int_t,uint32_t);
-/* INT_2 callback function for the PINT_2 component */
-extern void PINT_CALLBACK2_BATTALM(pint_pin_int_t,uint32_t);
-/* INT_3 callback function for the PINT_3 component */
-extern void PINT_CALLBACK3_WAKEUP(pint_pin_int_t,uint32_t);
+extern void PINT_CALLBACK1_SW2(pint_pin_int_t pintr ,uint32_t pmatch_status);
+/* INT_2 callback function for the PINT component */
+extern void PINT_CALLBACK2_BATTALM(pint_pin_int_t pintr ,uint32_t pmatch_status);
+/* INT_3 callback function for the PINT component */
+extern void PINT_CALLBACK3_VBUSDET(pint_pin_int_t pintr ,uint32_t pmatch_status);
+/* INT_4 callback function for the PINT component */
+extern void PINT_CALLBACK4_WAKEUP(pint_pin_int_t pintr ,uint32_t pmatch_status);
+/* INT_5 callback function for the PINT component */
+extern void PINT_CALLBACK5_ACCEL_INT1(pint_pin_int_t pintr ,uint32_t pmatch_status);
+/* INT_6 callback function for the PINT component */
+extern void PINT_CALLBACK6_ACCEL_INT2(pint_pin_int_t pintr ,uint32_t pmatch_status);
+  /* Single callback function declaration */
+extern void ctimer_match0_callback(uint32_t flags);
+extern ctimer_callback_t CTIMER0_callback[];
 
 /***********************************************************************************************************************
  * Initialization functions
  **********************************************************************************************************************/
 void BOARD_InitPeripherals(void);
 void BOARD_H2GO_Init_RPM_Peripherals(void);
-void BOARD_H2GO_Init_Button_Peripherals(void);
-void BOARD_H2GO_Init_BAT_Peripherals(void);
+void BOARD_H2GO_Init_BTN_Peripherals(void);
+void BOARD_H2GO_Init_PWR_Peripherals(void);
 void BOARD_H2GO_Init_WKE_Peripherals(void);
+void BOARD_H2GO_Init_CTM_Peripherals(void);
 
 /***********************************************************************************************************************
  * BOARD_InitBootPeripherals function

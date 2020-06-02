@@ -136,5 +136,31 @@ void BOARD_BootClockPll24M(void);
 }
 #endif /* __cplusplus*/
 
+/*******************************************************************************
+ ********************** Configuration H2GO_MAIN_4M_XTAL ************************
+ ******************************************************************************/
+/*******************************************************************************
+ * Definitions for H2GO_MAIN_4M_XTAL configuration
+ ******************************************************************************/
+#define H2GO_MAIN_4M_XTAL_CORE_CLOCK                4000000U  /*!< Core clock frequency: 4000000Hz */
+
+
+/*******************************************************************************
+ * API for H2GO_MAIN_4M_XTAL configuration
+ ******************************************************************************/
+#if defined(__cplusplus)
+extern "C" {
+#endif /* __cplusplus*/
+
+/*!
+ * @brief This function executes configuration of clocks.
+ *
+ */
+void H2GO_MAIN_4M_XTAL(void);
+
+#if defined(__cplusplus)
+}
+#endif /* __cplusplus*/
+
 #endif /* _CLOCK_CONFIG_H_ */
 

@@ -13,7 +13,8 @@
 #include "systick_delay.h"
 #include "fsl_debug_console.h"
 #include "stm3xa_interface.h"
-
+#include "display.h"
+#include "h2go.h"
 
 #define SPI_UNIT_TEST SPI0_PERIPHERAL
 
@@ -27,7 +28,6 @@ void PreEnterLowPower(void)
     CLOCK_SetMainClkSrc(kCLOCK_MainClkSrcFro);
     CLOCK_SetFroOscFreq(kCLOCK_FroOscOut18M);
     CLOCK_SetFroOutClkSrc(kCLOCK_FroSrcFroOsc);
-
     /*
      * system osc power down
      * application should decide if more part need to power down to achieve better power consumption
@@ -40,10 +40,27 @@ void PreEnterLowPower(void)
 /*
  * Callback function when wakeup pin is active.
  */
-void PINT_CALLBACK3_WAKEUP(pint_pin_int_t pintr, uint32_t pmatch_status)
+void PINT_CALLBACK4_WAKEUP(pint_pin_int_t pintr, uint32_t pmatch_status)
 {
     /* do nothing here */
 }
+
+/*
+ * Callback function when accelerometer int1 pin is active.
+ */
+void PINT_CALLBACK5_ACCEL_INT1(pint_pin_int_t pintr, uint32_t pmatch_status)
+{
+    /* do nothing here */
+}
+
+/*
+ * Callback function when accelerometer int2 pin is active.
+ */
+void PINT_CALLBACK6_ACCEL_INT2(pint_pin_int_t pintr, uint32_t pmatch_status)
+{
+    /* do nothing here */
+}
+
 
 /*!
  * @brief unit_test_motion_wakeup function
@@ -52,6 +69,7 @@ void unit_test_motion_wakeup(void)
 {
 
     PRINTF("<unit_test_motion_wakeup> Wake up from deep power down by LIS12DE\r\n");
+	disp_screen_string("UTest: Motion WakeUp");
 
 	stmdev_ctx_t dev_ctx;
 	lis2de12_reg_t reg_val;
@@ -135,11 +153,14 @@ void unit_test_motion_wakeup(void)
 
 	/* Enable wakeup for PinInt3. */
 	PRINTF("<unit_test_motion_wakeup> Enable wakeup pin\r\n");
-	EnableDeepSleepIRQ(PIN_INT3_IRQn);
+	disp_screen_string("Enable WakeUp Pin");
+
+	EnableDeepSleepIRQ(PIN_INT4_IRQn);
 	DisableDeepSleepIRQ(WKT_IRQn);
 	POWER_EnableWakeupPinForDeepPowerDown(true, true);
 
     SysTick_Delay_Milliseconds(1000U);
+	h2go_leds_blink(H2GO_LED_BLUE, 50, 2);
 
 	/* Enter deep power down mode. */
 	PRINTF("<unit_test_motion_wakeup> Enter Deep Power Down Mode\r\n");

@@ -18,8 +18,8 @@
 *******************************************************************************/
 
 /* Define to prevent recursive inclusion ------------------------------------ */
-#ifndef __Battery_H
-#define __Battery_H
+#ifndef STC3115_BATTERY_H
+#define STC3115_BATTERY_H
 
 
 /* ******************************************************************************** */
@@ -29,7 +29,7 @@
 
 /*Battery parameters define  ------------------------------------------------------ */
 #define BATT_CAPACITY		1900	/* battery nominal capacity in mAh					*/
-#define BATT_RINT			200		/* Internal battery impedance in mOhms, 0 if unknown	*/
+#define BATT_RINT			0		/* Internal battery impedance in mOhms, 0 if unknown	*/
 
 #define OCV_OFFSET_TAB	{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0} // OCVTAB	(Open Circuit Voltage curve, ie when the battery is relaxed (no charge or discharge)
 	

@@ -13,6 +13,7 @@
 #include "peripherals.h"	// for the ConfigTools init functions
 
 #include "../h2go/h2gobuttons.h"
+#include "display.h"
 
 void unit_test_buttons()	{
 	PRINTF("UNIT TEST: buttons/switches....");
@@ -29,7 +30,7 @@ void unit_test_buttons()	{
 //	while(1)	{
 //		__WFI();		// idle-loop, wait-for-interrupt?
 //	}
-
+    uint8_t sw = 1;
 	// program loop
 	while(1)	{
 		__WFI();	// sleep? until interrupt wakes us
@@ -37,14 +38,31 @@ void unit_test_buttons()	{
 		// some type of interrupt happened
 
 		// check what happened?
-		if( button_is_received_SW1short() )
+		if( button_is_received_SW1short() ) {
 			PRINTF("<UNIT_TEST_BUTTONS> SW1 was pushed\r\n");
-		if( button_is_received_SW1long() )
+		    sw = 1;
+			disp_screen_buttonUTest(&sw, true);
+		}
+
+		if( button_is_received_SW1long() ) {
 			PRINTF("<UNIT_TEST_BUTTONS> SW1 was held LONG-TIME\r\n");
-		if( button_is_received_SW2short() )
+			sw = 1;
+			disp_screen_buttonUTest(&sw, false);
+			h2go_leds_blink(H2GO_LED_CHARGE_RED, 50, 1);
+		}
+
+		if( button_is_received_SW2short() ) {
 			PRINTF("<UNIT_TEST_BUTTONS> SW2 was pushed\r\n");
-		if( button_is_received_SW2long() )
+			sw = 2;
+			disp_screen_buttonUTest(&sw, true);
+		}
+
+		if( button_is_received_SW2long() ) {
 			PRINTF("<UNIT_TEST_BUTTONS> SW2 was held LONG-TIME\r\n");
+			sw = 2;
+			disp_screen_buttonUTest(&sw, false);
+			h2go_leds_blink(H2GO_LED_CHARGE_GREEN, 50, 1);
+		}
 
 	}
 

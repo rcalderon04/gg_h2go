@@ -54,9 +54,9 @@ static void OLED_Command (uint8_t Cmd)
 	spi_transfer_t xfer = {0};
 
 	//NC: GPIO_PortSet does not do anything since CS is part of SPI pins
-	GPIO_PortClear(BOARD_H2GO_INITSPI_OLED_PINS_OLED_CD_GPIO,
-			       BOARD_H2GO_INITSPI_OLED_PINS_OLED_CD_PORT,
-				   1 << BOARD_H2GO_INITSPI_OLED_PINS_OLED_CD_PIN); // DC LOW = Command
+	GPIO_PortClear(BOARD_H2GO_INITSPI_OLED_OLED_DC_GPIO,
+			       BOARD_H2GO_INITSPI_OLED_OLED_DC_PORT,
+				   1 << BOARD_H2GO_INITSPI_OLED_OLED_DC_PIN); // DC LOW = Command
 	/*Start Transfer*/
 
 	xfer.txData = (uint8_t *)&Cmd;
@@ -74,9 +74,9 @@ static void OLED_Data (uint8_t *Data)
 	spi_transfer_t xfer = {0};
 
 	//NC: GPIO_PortSet does not do anything since CS is part of SPI pins
-	GPIO_PortSet(BOARD_H2GO_INITSPI_OLED_PINS_OLED_CD_GPIO,
-			     BOARD_H2GO_INITSPI_OLED_PINS_OLED_CD_PORT,
-				 1 << BOARD_H2GO_INITSPI_OLED_PINS_OLED_CD_PIN);   // CS HIGH
+	GPIO_PortSet(BOARD_H2GO_INITSPI_OLED_OLED_DC_GPIO,
+			     BOARD_H2GO_INITSPI_OLED_OLED_DC_PORT,
+				 1 << BOARD_H2GO_INITSPI_OLED_OLED_DC_PIN);   // DC HIGH
 	/*Start Transfer*/
 	xfer.txData = Data;
 	xfer.rxData = 0;
@@ -90,17 +90,17 @@ static void OLED_Data (uint8_t *Data)
 static void OLED_Reset (void)
 {
 
-	GPIO_PortSet(BOARD_H2GO_INITSPI_OLED_PINS_OLED_RST_GPIO,
-			     BOARD_H2GO_INITSPI_OLED_PINS_OLED_RST_PORT,
-				 1 << BOARD_H2GO_INITSPI_OLED_PINS_OLED_RST_PIN);   // RST HIGH
+	GPIO_PortSet(BOARD_H2GO_INITSPI_OLED_OLED_RST_GPIO,
+			     BOARD_H2GO_INITSPI_OLED_OLED_RST_PORT,
+				 1 << BOARD_H2GO_INITSPI_OLED_OLED_RST_PIN);   // RST HIGH
     SysTick_Delay_Milliseconds(1U);																			     // Delay 1ms
-	GPIO_PortClear(BOARD_H2GO_INITSPI_OLED_PINS_OLED_RST_GPIO,
-			       BOARD_H2GO_INITSPI_OLED_PINS_OLED_RST_PORT,
-				   1 << BOARD_H2GO_INITSPI_OLED_PINS_OLED_RST_PIN); // RST LOW = Assert RST
+	GPIO_PortClear(BOARD_H2GO_INITSPI_OLED_OLED_RST_GPIO,
+			       BOARD_H2GO_INITSPI_OLED_OLED_RST_PORT,
+				   1 << BOARD_H2GO_INITSPI_OLED_OLED_RST_PIN); // RST LOW = Assert RST
     SysTick_Delay_Milliseconds(10U);																			 // Delay 10ms
-	GPIO_PortSet(BOARD_H2GO_INITSPI_OLED_PINS_OLED_RST_GPIO,
-			     BOARD_H2GO_INITSPI_OLED_PINS_OLED_RST_PORT,
-				 1 << BOARD_H2GO_INITSPI_OLED_PINS_OLED_RST_PIN);   // RST HIGH = Release RST
+	GPIO_PortSet(BOARD_H2GO_INITSPI_OLED_OLED_RST_GPIO,
+			     BOARD_H2GO_INITSPI_OLED_OLED_RST_PORT,
+				 1 << BOARD_H2GO_INITSPI_OLED_OLED_RST_PIN);   // RST HIGH = Release RST
 
 }
 
