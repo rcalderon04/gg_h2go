@@ -148,7 +148,7 @@ void ctimer_match0_callback(uint32_t flags){
 
 }
 
-#ifndef H2GO_RUN_UNIT_TESTS   // guarding the same function when doing a unit test.
+//#ifndef H2GO_RUN_UNIT_TESTS   // guarding the same function when doing a unit test.
 /*
  * Callback function when vbus pin is detected.
  */
@@ -167,7 +167,7 @@ void PINT_CALLBACK3_VBUSDET(pint_pin_int_t pint_int, uint32_t pin_num)
 				       1 << BOARD_INITLEDSPINS_LED_BLUE_PIN);
 	}
 }
-#endif
+//#endif
 
 /*
  * @brief   Application entry point.

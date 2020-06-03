@@ -7,6 +7,15 @@
 
 #include "h2go.h"
 
+/*! @brief storage location for serial number */
+#include "version.h"
+// this section is 64-bytes!
+// main flash section ends at fc00 (Fc00-4000 is the sector 63 nonvolatile ram)
+const char H2GO_GIT_TAG[16] __attribute__((section(".H2GO_ID_SECTION"))) = GIT_TAG;
+const char H2GO_GIT_COMMIT[16] __attribute__((section(".H2GO_ID_SECTION"))) = GIT_COMMIT;
+// H2GO_SERIAL_NUMBER to be written at mass-production by JLINK scripts tool or .hex file modification
+const char H2GO_SERIAL_NUMBER[32] __attribute__((section(".H2GO_ID_SECTION"))) = {0};
+
 void h2go_leds_blink(h2go_led_t h2go_led, uint32_t on_time, uint8_t number_of_blink) {
 
 	uint8_t i=0;
