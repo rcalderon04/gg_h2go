@@ -237,7 +237,7 @@
 								<option id="com.crt.advproject.link.memory.data.251355025" name="Global data placement" superClass="com.crt.advproject.link.memory.data" useByScannerDiscovery="false" value="Default" valueType="string"/>
 								<option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="com.crt.advproject.link.memory.sections.1950964785" name="Extra linker script input sections" superClass="com.crt.advproject.link.memory.sections" useByScannerDiscovery="false" valueType="stringList">
 									<listOptionValue builtIn="false" value="isd=*(.H2GO_NONVOLATILE_SECTION);region=MFlash64_Sector63;type=.rodata"/>
-									<listOptionValue builtIn="false" value="isd=*(.H2GO_ID_SECTION);region=Flash3;type=.rodata"/>
+									<listOptionValue builtIn="false" value="isd=*(.H2GO_ID_SECTION);region=MFlash64_ID;type=.rodata"/>
 								</option>
 								<option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="true" id="com.crt.advproject.link.gcc.multicore.master.userobjs.1992965914" name="Slave Objects (not visible)" superClass="com.crt.advproject.link.gcc.multicore.master.userobjs" useByScannerDiscovery="false" valueType="userObjs"/>
 								<option id="com.crt.advproject.link.arch.506639741" name="Architecture" superClass="com.crt.advproject.link.arch" useByScannerDiscovery="false" value="com.crt.advproject.link.target.cm0plus" valueType="enumerated"/>
