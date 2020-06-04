@@ -18,7 +18,7 @@
 #include <fsl_power.h>
 #include "stm3xa_interface.h"
 
-//#define H2GO_RUN_UNIT_TESTS   // for unit test
+#define H2GO_RUN_UNIT_TESTS   // for unit test
 
 // 1 second timeout at 100 kHz for flagging invalid / missing RPM input to SCTIMER
 #define H2GO_RPM_TIMEOUT_100KHZ_COUNTS	(100000U)
@@ -75,6 +75,16 @@ typedef enum {
 
 
 #define H2GO_DEFAULT_MODE         H2GO_OFF_MODE
+
+
+///*! @brief storage location for serial number */
+//#include "version.h"
+//// this section is 64-bytes!
+//// main flash section ends at fc00 (Fc00-4000 is the sector 63 nonvolatile ram)
+//static const char __attribute__((section(".H2GO_ID_SECTION"))) __attribute__((unused)) H2GO_GIT_TAG[16] = GIT_TAG;
+//static const char __attribute__((section(".H2GO_ID_SECTION"))) __attribute__((unused)) H2GO_GIT_COMMIT[16] = GIT_COMMIT;
+//// H2GO_SERIAL_NUMBER to be written at mass-production by JLINK scripts tool or .hex file modification
+//static const char __attribute__((section(".H2GO_ID_SECTION"))) __attribute__((unused)) H2GO_SERIAL_NUMBER[32];
 
 
 /*! @brief function specific to H2GO */

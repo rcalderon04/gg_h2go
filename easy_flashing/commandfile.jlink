@@ -1,0 +1,9 @@
+si SWD
+speed 4000
+Device LPC845M301
+r
+h
+erase
+loadfile "H2GO_LPC845_Project.hex"
+r
+qc
