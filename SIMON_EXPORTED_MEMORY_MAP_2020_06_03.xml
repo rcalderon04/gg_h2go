@@ -1,0 +1,10 @@
+<info flash_driver='LPC84x_64.cfx'>
+ <chip>
+  <memory id='Flash' type='Flash' is_ro='true' can_program='true'></memory>
+  <memory id='RAM' type='RAM'></memory>
+   <memoryInstance id='MFlash64' derived_from='Flash' location='0x0' size='0xfbc0'   edited='true'  />
+   <memoryInstance id='MFlash64_ID' derived_from='Flash' location='0xfbc0' size='0x40'   edited='true'  />
+   <memoryInstance id='MFlash64_Sector63' derived_from='Flash' location='0xfc00' size='0x400'   edited='true'  />
+   <memoryInstance id='RamLoc16' derived_from='RAM' location='0x10000000' size='0x4000'     />
+ </chip>
+</info>
