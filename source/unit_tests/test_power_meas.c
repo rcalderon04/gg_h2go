@@ -35,7 +35,6 @@ void update_gasgauge_data()	{
 }
 
 void measure_average_voltage_and_current(const char* disp_string)	{
-	int32_t display_number;
 	int32_t SOC_value = 0;
 
 	avg_current = 0;

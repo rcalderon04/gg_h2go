@@ -11,6 +11,7 @@ void unit_test_stc3115();
 void unit_test_stm3xa();
 void unit_test_motion_wakeup();
 void unit_test_power_meas();
+void unit_test_oled_benchmark();
 
 void H2GO_Unit_Tests_Run_All()	{
 	// simon used this test to sanity-check/verify that I2C communication was happening okay
@@ -41,5 +42,8 @@ void H2GO_Unit_Tests_Run_All()	{
 	//unit_test_motion_wakeup();
 
 	// test power measurement test, compare stc3115 to keithley
-	unit_test_power_meas();
+	//unit_test_power_meas();
+
+	// test display refresh-rate (for tweaking low-level-driver speed)
+	unit_test_oled_benchmark();
 }

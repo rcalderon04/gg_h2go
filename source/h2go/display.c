@@ -19,6 +19,8 @@ uint8_t u8x8_byte_LPC845_hw_spi(u8x8_t *u8x8, uint8_t msg, uint8_t arg_int, void
 uint8_t u8x8_gpio_and_delay_spi(u8x8_t *u8x8, uint8_t msg, uint8_t arg_int, void *arg_ptr);
 #endif
 
+#define H2GO_DISPLAY_NO_PAGING
+
 u8g2_t u8g2;
 
 void disp_init()	{
@@ -35,7 +37,7 @@ void disp_init()	{
 
 #ifdef BOARD_OLED_SPI
 	// 1/4 frame buffer (least ram)
-	//u8g2_Setup_ssd1306_128x64_noname_2(&u8g2, U8G2_R2, u8x8_byte_LPC845_hw_spi, u8x8_gpio_and_delay_spi);
+	//u8g2_Setup_ssd1306_128x64_noname_1(&u8g2, U8G2_R2, u8x8_byte_LPC845_hw_spi, u8x8_gpio_and_delay_spi);
 
 	// 1/2 frame buffer ()
 	//u8g2_Setup_ssd1306_128x64_noname_2(&u8g2, U8G2_R2, u8x8_byte_LPC845_hw_spi, u8x8_gpio_and_delay_spi);
@@ -157,19 +159,26 @@ void drawelement_battery(uint8_t percentage)	{
 
 void disp_screen_blank()	{
 	u8g2_ClearBuffer(&u8g2);
+#ifndef H2GO_DISPLAY_NO_PAGING
 	//picture loop
 	u8g2_FirstPage(&u8g2);
 	do
 	{
 	}	while( u8g2_NextPage(&u8g2) );
+#else
+	h2go_faster_u8g2_spi_send_buffer(&u8g2);
+#endif
+
 }
 
 void disp_screen_logo(){
 	u8g2_ClearBuffer(&u8g2);
+#ifndef H2GO_DISPLAY_NO_PAGING
 	//picture loop
 	u8g2_FirstPage(&u8g2);
 	do
 	{
+#endif
 		// draw battery
 		drawelement_battery(50);	//percentage
 
@@ -189,38 +198,60 @@ void disp_screen_logo(){
 	    // draw the little-text at bottom
 	    u8g2_SetFont(&u8g2, u8g2_font_4x6_tr);
 	    u8g2_DrawStr(&u8g2, 1,54,"Intellectual Ventures Laboratory");
+#ifndef H2GO_DISPLAY_NO_PAGING
 	} while( u8g2_NextPage(&u8g2) );
+#else
+	h2go_faster_u8g2_spi_send_buffer(&u8g2);
+#endif
 }
 
 
 void disp_screen_allwhite()	{
 	u8g2_ClearBuffer(&u8g2);
+#ifndef H2GO_DISPLAY_NO_PAGING
 	//picture loop
 	u8g2_FirstPage(&u8g2);
 	do
 	{
+#endif
 		u8g2_DrawBox(&u8g2, 0, 0, 128, 64);
-	}	while( u8g2_NextPage(&u8g2) );
+#ifndef H2GO_DISPLAY_NO_PAGING
+	} while( u8g2_NextPage(&u8g2) );
+#else
+	h2go_faster_u8g2_spi_send_buffer(&u8g2);
+#endif
 }
 
 void disp_screen_main()	{
 	u8g2_ClearBuffer(&u8g2);
+#ifndef H2GO_DISPLAY_NO_PAGING
 	//picture loop
 	u8g2_FirstPage(&u8g2);
 	do
 	{
+#endif
 		drawelement_battery(50);	//percentage
-	}	while( u8g2_NextPage(&u8g2) );
+#ifndef H2GO_DISPLAY_NO_PAGING
+	} while( u8g2_NextPage(&u8g2) );
+#else
+	h2go_faster_u8g2_spi_send_buffer(&u8g2);
+#endif
 }
 
 void disp_screen_battery(uint8_t percent)	{
 	u8g2_ClearBuffer(&u8g2);
+#ifndef H2GO_DISPLAY_NO_PAGING
 	//picture loop
 	u8g2_FirstPage(&u8g2);
 	do
 	{
+#endif
 		drawelement_battery(percent);
-	}	while( u8g2_NextPage(&u8g2) );
+#ifndef H2GO_DISPLAY_NO_PAGING
+	} while( u8g2_NextPage(&u8g2) );
+#else
+	h2go_faster_u8g2_spi_send_buffer(&u8g2);
+#endif
 }
 
 void disp_screen_rpmUTest(uint32_t rpm, uint32_t pulse){
@@ -232,12 +263,16 @@ void disp_screen_rpmUTest(uint32_t rpm, uint32_t pulse){
 	char strout[64];
 
 	u8g2_ClearBuffer(&u8g2);
+#ifndef H2GO_DISPLAY_NO_PAGING
 	//picture loop
 	u8g2_FirstPage(&u8g2);
+#endif
 
 	if ((rpm != 0) && (pulse != 0)) {
+#ifndef H2GO_DISPLAY_NO_PAGING
 		do
 		{
+#endif
 			y = 14;
 
 			// draw battery
@@ -268,10 +303,16 @@ void disp_screen_rpmUTest(uint32_t rpm, uint32_t pulse){
 			itoa((uint32_t) (60.0 * (H2GO_RPM_TIMEOUT_100KHZ_COUNTS/rpm)), strout, 10);
 			u8g2_DrawStr(&u8g2, x2, y, strout);
 
+#ifndef H2GO_DISPLAY_NO_PAGING
 		} while( u8g2_NextPage(&u8g2) );
+#else
+		h2go_faster_u8g2_spi_send_buffer(&u8g2);
+#endif
 	} else {
+#ifndef H2GO_DISPLAY_NO_PAGING
 		do
 		{
+#endif
 			y = 14;
 
 			// draw H2GO
@@ -282,7 +323,11 @@ void disp_screen_rpmUTest(uint32_t rpm, uint32_t pulse){
 			u8g2_DrawStr(&u8g2, x1, y, "No RPM Input");
 			y+=yi;
 			u8g2_DrawStr(&u8g2, x1, y, "Motorcycle Off?");
+#ifndef H2GO_DISPLAY_NO_PAGING
 		} while( u8g2_NextPage(&u8g2) );
+#else
+		h2go_faster_u8g2_spi_send_buffer(&u8g2);
+#endif
 	}
 
 }
@@ -297,10 +342,12 @@ void disp_screen_nvstorageUTest(uint32_t counterValue, char * lastHashCode, uint
 	char strout[64];
 
 	u8g2_ClearBuffer(&u8g2);
+#ifndef H2GO_DISPLAY_NO_PAGING
 	//picture loop
 	u8g2_FirstPage(&u8g2);
 	do
 	{
+#endif
 		y = 14;
 
 		// draw battery
@@ -325,7 +372,12 @@ void disp_screen_nvstorageUTest(uint32_t counterValue, char * lastHashCode, uint
 		u8g2_DrawStr(&u8g2, x2, y, strout);
 		y+=yi;
 
+#ifndef H2GO_DISPLAY_NO_PAGING
 	} while( u8g2_NextPage(&u8g2) );
+#else
+	h2go_faster_u8g2_spi_send_buffer(&u8g2);
+#endif
+
 }
 
 void disp_screen_st3xaUTest(int32_t* p_acceleration_mg, int32_t* p_temperature_degC)
@@ -338,11 +390,12 @@ void disp_screen_st3xaUTest(int32_t* p_acceleration_mg, int32_t* p_temperature_d
 	char strout[64];
 
 	u8g2_ClearBuffer(&u8g2);
+#ifndef H2GO_DISPLAY_NO_PAGING
 	//picture loop
 	u8g2_FirstPage(&u8g2);
-
 	do
 	{
+#endif
 		y = 14;
 
 		// draw H2GO
@@ -369,7 +422,11 @@ void disp_screen_st3xaUTest(int32_t* p_acceleration_mg, int32_t* p_temperature_d
 		itoa(*p_temperature_degC, strout, 10);
 		u8g2_DrawStr(&u8g2, x2+25, y, strout);
 
+#ifndef H2GO_DISPLAY_NO_PAGING
 	} while( u8g2_NextPage(&u8g2) );
+#else
+	h2go_faster_u8g2_spi_send_buffer(&u8g2);
+#endif
 }
 
 void disp_screen_buttonUTest(uint8_t* sw_number, bool short_press)
@@ -381,11 +438,12 @@ void disp_screen_buttonUTest(uint8_t* sw_number, bool short_press)
 	char strout[64];
 
 	u8g2_ClearBuffer(&u8g2);
+#ifndef H2GO_DISPLAY_NO_PAGING
 	//picture loop
 	u8g2_FirstPage(&u8g2);
-
 	do
 	{
+#endif
 		y = 14;
 
 		u8g2_SetFontMode(&u8g2, 1);	// Transparent
@@ -399,7 +457,11 @@ void disp_screen_buttonUTest(uint8_t* sw_number, bool short_press)
 		itoa(*sw_number, strout, 10);
 		u8g2_DrawStr(&u8g2, x2, y, strout);
 
+#ifndef H2GO_DISPLAY_NO_PAGING
 	} while( u8g2_NextPage(&u8g2) );
+#else
+	h2go_faster_u8g2_spi_send_buffer(&u8g2);
+#endif
 }
 
 void disp_screen_string(const char *str)
@@ -412,8 +474,12 @@ void disp_screen_string(const char *str)
 	//picture loop
 	u8g2_FirstPage(&u8g2);
 
+#ifndef H2GO_DISPLAY_NO_PAGING
+	//picture loop
+	u8g2_FirstPage(&u8g2);
 	do
 	{
+#endif
 		y = 14;
 
 		u8g2_SetFontMode(&u8g2, 1);	// Transparent
@@ -421,7 +487,11 @@ void disp_screen_string(const char *str)
 		u8g2_SetFont(&u8g2, u8g2_font_7x14_mr);
 		u8g2_DrawStr(&u8g2, x1, y, str);
 
+#ifndef H2GO_DISPLAY_NO_PAGING
 	} while( u8g2_NextPage(&u8g2) );
+#else
+	h2go_faster_u8g2_spi_send_buffer(&u8g2);
+#endif
 }
 
 void disp_screen_printf(const char *str, int32_t* number)
@@ -433,11 +503,12 @@ void disp_screen_printf(const char *str, int32_t* number)
 	char strout[64];
 
 	u8g2_ClearBuffer(&u8g2);
+#ifndef H2GO_DISPLAY_NO_PAGING
 	//picture loop
 	u8g2_FirstPage(&u8g2);
-
 	do
 	{
+#endif
 		y = 14;
 
 		u8g2_SetFontMode(&u8g2, 1);	// Transparent
@@ -448,7 +519,11 @@ void disp_screen_printf(const char *str, int32_t* number)
 		itoa(*number, strout, 10);
 		u8g2_DrawStr(&u8g2, x2, y, strout);
 
+#ifndef H2GO_DISPLAY_NO_PAGING
 	} while( u8g2_NextPage(&u8g2) );
+#else
+	h2go_faster_u8g2_spi_send_buffer(&u8g2);
+#endif
 }
 
 void disp_screen_stc3115UTest(STC3115_BatteryData_TypeDef* p_data)
@@ -461,11 +536,12 @@ void disp_screen_stc3115UTest(STC3115_BatteryData_TypeDef* p_data)
 	char strout[64];
 
 	u8g2_ClearBuffer(&u8g2);
+#ifndef H2GO_DISPLAY_NO_PAGING
 	//picture loop
 	u8g2_FirstPage(&u8g2);
-
 	do
 	{
+#endif
 		y = 14;
 
 		// draw H2GO
@@ -492,7 +568,11 @@ void disp_screen_stc3115UTest(STC3115_BatteryData_TypeDef* p_data)
 		itoa(p_data->Temperature, strout, 10);
 		u8g2_DrawStr(&u8g2, x2+25, y, strout);
 
+#ifndef H2GO_DISPLAY_NO_PAGING
 	} while( u8g2_NextPage(&u8g2) );
+#else
+	h2go_faster_u8g2_spi_send_buffer(&u8g2);
+#endif
 }
 
 void disp_sleep()	{
