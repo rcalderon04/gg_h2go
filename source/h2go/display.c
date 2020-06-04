@@ -8,6 +8,7 @@
 #include "../u8g2/u8g2.h"
 #include "h2go.h"
 #include <stdlib.h>	//<-- for iota string conversion
+#include "display.h"
 
 /* external functions defined in u8x8cb.c which are the "glue" to use the u8g2 graphics library */
 #ifdef BOARD_OLED_I2C
@@ -49,7 +50,7 @@ void disp_init()	{
 	u8g2_SetPowerSave(&u8g2, 0);
 }
 
-void drawelement_battery(uint8_t percentage)	{
+void drawelement_battery(uint8_t percentage, bool charging)	{
 	const uint16_t batt_glyph_width = 20;
 	const uint16_t batt_glyph_height = 9;
 
@@ -112,14 +113,28 @@ void drawelement_battery(uint8_t percentage)	{
 	);
 
 	// battery fill level
-	// show fill level graphically
-	uint8_t fill_level_width = (float) (batt_body_width - (fill_level_gap*2)) * (percentage/100.0);
-	u8g2_DrawBox(&u8g2,
-	  /*x*/ batt_glyph_xtop + fill_level_gap,
-	  /*y*/ batt_glyph_ytop + fill_level_gap,
-	  /*w*/ fill_level_width,
-	  /*h*/ batt_glyph_height - fill_level_gap*2 + 1
-	);
+	if(!charging)	{
+
+		// show soc level graphically as a filled bar
+		uint8_t fill_level_width = (float) (batt_body_width - (fill_level_gap*2)) * (percentage/100.0);
+		u8g2_DrawBox(&u8g2,
+		  /*x*/ batt_glyph_xtop + fill_level_gap,
+		  /*y*/ batt_glyph_ytop + fill_level_gap,
+		  /*w*/ fill_level_width,
+		  /*h*/ batt_glyph_height - fill_level_gap*2 + 1
+		);
+
+	}	else{
+
+		// show a text "USB" inside the battery outline to indicate that device is charging right now
+		u8g2_SetFontMode(&u8g2, 1);	// Transparent
+		u8g2_SetFontDirection(&u8g2, 0);
+		u8g2_SetFont(&u8g2, u8g2_font_5x8_tr);	// a tiny font, can only fit 3 letters in the battery symbol
+		u8g2_DrawStr(&u8g2,
+				/*x*/batt_glyph_xtop + fill_level_gap+1, /*y*/batt_glyph_ytop+batt_glyph_height-fill_level_gap,
+				"USB"
+		);
+	}
 
 //	  // battery fill level
 //	  const uint8_t fill_level_gap = 3;
@@ -180,7 +195,7 @@ void disp_screen_logo(){
 	{
 #endif
 		// draw battery
-		drawelement_battery(50);	//percentage
+		drawelement_battery(50, false);	//percentage
 
 		// draw H2GO
 	    u8g2_SetFontMode(&u8g2, 1);	// Transparent
@@ -222,7 +237,24 @@ void disp_screen_allwhite()	{
 #endif
 }
 
-void disp_screen_main()	{
+void disp_screen_main(
+		h2go_service_mode service_mode,
+		h2go_display_mode display_mode,
+		uint8_t battery_soc,
+		bool vbus_state,
+		uint32_t rpm,
+		uint32_t service_time_seconds
+)	{
+	char strout[32];
+	uint8_t x;	//<-- helpers for drawing
+	uint8_t y;	//<-- helpers for drawing
+
+	// calculate hours, minutes, seconds elapsed for the h2go service
+	uint32_t hours = (service_time_seconds/3600U);
+	uint32_t mins = (uint32_t) ( (service_time_seconds / 60U) - (hours*60U ) );
+	uint32_t secs = (uint32_t) ( service_time_seconds - (hours*3600U) - (mins * 60U) );
+
+
 	u8g2_ClearBuffer(&u8g2);
 #ifndef H2GO_DISPLAY_NO_PAGING
 	//picture loop
@@ -230,7 +262,75 @@ void disp_screen_main()	{
 	do
 	{
 #endif
-		drawelement_battery(50);	//percentage
+
+		// font reference/information:
+		// https://github.com/olikraus/u8g2/wiki/u8g2reference#setfont
+		// https://github.com/olikraus/u8g2/wiki/fntlistall
+
+		u8g2_SetFontMode(&u8g2, 1);	// Transparent
+		u8g2_SetFontDirection(&u8g2, 0);
+
+
+		// DRAW BATTERY
+		drawelement_battery(battery_soc /* percentage 0-100 */ , vbus_state /* charging == TRUE */);
+
+		// DRAW SMALL-TEXT STATUS
+		u8g2_SetFont(&u8g2, u8g2_font_7x14_mr);
+		x = 40;
+		y = 10;
+		switch(service_mode){
+			case H2GO_SERVICE_MODE_READY:
+				u8g2_DrawStr(&u8g2, x, y, "READY");
+				break;
+			case H2GO_SERVICE_MODE_RUNNING:
+				u8g2_DrawStr(&u8g2, x, y, "RUNNING");
+				break;
+			case H2GO_SERVICE_MODE_PAUSED:
+				u8g2_DrawStr(&u8g2, x, y, "-paused-");
+				break;
+			default:
+				break;
+		}
+
+		// DRAW IMPORTANT TEXT INFORMATION IN MIDDLE
+		u8g2_SetFont(&u8g2, u8g2_font_fur17_tr);
+		y = 45;
+		switch(display_mode){
+			case H2GO_SCREEN_0_TIME:
+				//itoa(service_time_seconds, strout, 10);
+				//u8g2_DrawStr(&u8g2, 0+70, 45, strout);
+				//u8g2_DrawStr(&u8g2, 0, 45, "SECS");
+
+				// TODO: use version of itoa that puts leading 0 for numbers < 10
+
+				x = 0;
+
+				itoa(hours, strout, 10);
+				u8g2_DrawStr(&u8g2, x  , y, strout);
+				x+=30;
+				u8g2_DrawStr(&u8g2, x, y-3, ":");
+				x+=10;
+
+				itoa(mins, strout, 10);
+				u8g2_DrawStr(&u8g2, x  , y, strout);
+				x+=30;
+				u8g2_DrawStr(&u8g2, x, y-3, ":");
+				x+=10;
+
+				itoa(secs, strout, 10);
+				u8g2_DrawStr(&u8g2, x, 	y, strout);
+
+				break;
+			case H2GO_SCREEN_1_RPM:
+				itoa(rpm, strout, 10);
+				u8g2_DrawStr(&u8g2, 0+70, y, strout);
+				u8g2_DrawStr(&u8g2, 0, y, "RPM");
+				break;
+			default:
+				break;
+		}
+
+
 #ifndef H2GO_DISPLAY_NO_PAGING
 	} while( u8g2_NextPage(&u8g2) );
 #else
@@ -246,7 +346,7 @@ void disp_screen_battery(uint8_t percent)	{
 	do
 	{
 #endif
-		drawelement_battery(percent);
+		drawelement_battery(percent,false);
 #ifndef H2GO_DISPLAY_NO_PAGING
 	} while( u8g2_NextPage(&u8g2) );
 #else

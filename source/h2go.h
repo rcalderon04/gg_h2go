@@ -11,14 +11,14 @@
 #include <pin_mux.h>
 #include "systick_delay.h"
 #include "fsl_gpio.h"
-#include "display.h"
+//#include "display.h" //<-- circular includes
 #include "stc3115_Driver.h"
 #include "stc3115_Battery.h"
 #include <peripherals.h>
 #include <fsl_power.h>
 #include "stm3xa_interface.h"
 
-#define H2GO_RUN_UNIT_TESTS   // for unit test
+//#define H2GO_RUN_UNIT_TESTS   // for unit test
 
 // 1 second timeout at 100 kHz for flagging invalid / missing RPM input to SCTIMER
 #define H2GO_RPM_TIMEOUT_100KHZ_COUNTS	(100000U)
@@ -47,7 +47,7 @@
 
 /*! @brief idle time before putting unit to sleep */
 //#define H2GO_IDLE_TIME   (1800U)    // unit in 0.25second
-#define H2GO_IDLE_TIME   4*(60U)    // unit in 0.25second
+#define H2GO_IDLE_TIME   1*(60U)    // unit in 0.25second
 
 /*! @brief Low battery threshold is set to be equal for STC3115 INT */
 #define ALARM_SOC_TEST_THRESHOLD  99U
@@ -73,18 +73,38 @@ typedef enum {
 	H2GO_LED_CHARGE_GREEN     =  4,    /*!< near usb port location */
 } h2go_led_t;
 
+/*! @brief LED colors */
+typedef enum {
+	H2GO_SCREEN_0_TIME,
+	H2GO_SCREEN_1_RPM,
+} h2go_display_mode;
+
+/*! @brief LED colors */
+typedef enum {
+	H2GO_SERVICE_MODE_PAUSED,
+	H2GO_SERVICE_MODE_RUNNING,
+	H2GO_SERVICE_MODE_READY,
+} h2go_service_mode;
+
+
+typedef union
+{
+  struct
+  {
+    bool periodic_ctimer0 : 1;	// bit0
+    bool vbus_detect_chg : 1;	// bit1
+    bool new_rpm_result : 1;	// bit2
+    bool button_short_sw2 : 1;	// bit3
+    bool button_long_sw1 : 1;	// bit4
+    bool _unused3 : 1;	// bit5
+    bool _unused2 : 1;	// bit6
+    bool _unused1 : 1;	// bit7
+  } bits;
+  uint8_t vector;
+}	H2GO_Events_Triggered;
+
 
 #define H2GO_DEFAULT_MODE         H2GO_OFF_MODE
-
-
-///*! @brief storage location for serial number */
-//#include "version.h"
-//// this section is 64-bytes!
-//// main flash section ends at fc00 (Fc00-4000 is the sector 63 nonvolatile ram)
-//static const char __attribute__((section(".H2GO_ID_SECTION"))) __attribute__((unused)) H2GO_GIT_TAG[16] = GIT_TAG;
-//static const char __attribute__((section(".H2GO_ID_SECTION"))) __attribute__((unused)) H2GO_GIT_COMMIT[16] = GIT_COMMIT;
-//// H2GO_SERIAL_NUMBER to be written at mass-production by JLINK scripts tool or .hex file modification
-//static const char __attribute__((section(".H2GO_ID_SECTION"))) __attribute__((unused)) H2GO_SERIAL_NUMBER[32];
 
 
 /*! @brief function specific to H2GO */

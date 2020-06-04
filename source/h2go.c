@@ -6,6 +6,7 @@
  */
 
 #include "h2go.h"
+#include "display.h"
 
 /*! @brief storage location for serial number */
 #include "version.h"
@@ -135,10 +136,10 @@ int32_t h2go_pwr_read(STC3115_ConfigData_TypeDef *p_configData, STC3115_BatteryD
 	int32_t SOC_value = 0;
 
 	if (GasGauge_Task(p_configData, p_batteryData) > 0) {
-		/* Print Gas Gauge values */
-            SOC_value = p_batteryData->HRSOC >> 9U;
-		    disp_screen_battery((uint8_t) (SOC_value));	//Display Battery Status on OLED
-		    disp_screen_stc3115UTest(p_batteryData);
+		/* Get Gas Gauge values */
+		SOC_value = p_batteryData->HRSOC >> 9U;
+		//disp_screen_battery((uint8_t) (SOC_value));	//Display Battery Status on OLED
+		//disp_screen_stc3115UTest(p_batteryData);
 	} else {
 		SOC_value = -1;
 		disp_screen_string("BattData(NotRDY)");
@@ -154,6 +155,7 @@ void h2go_enter_lpw(void) {
     CLOCK_SetMainClkSrc(kCLOCK_MainClkSrcFro);
     CLOCK_SetFroOscFreq(kCLOCK_FroOscOut18M);
     CLOCK_SetFroOutClkSrc(kCLOCK_FroSrcFroOsc);
+
     /*
      * system osc power down
      * application should decide if more part need to power down to achieve better power consumption
