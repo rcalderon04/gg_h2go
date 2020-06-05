@@ -50,6 +50,18 @@ void disp_init()	{
 	u8g2_SetPowerSave(&u8g2, 0);
 }
 
+void timestr_leading_zero(char* string)	{
+	uint8_t len = strlen(string);
+
+	// modify string if length from itoa is less than 2
+	if(len<2)	{
+		string[1] = string[0];
+		string[0] = '0';
+		string[2] = 0;	// terminating null
+		// C-string length is now 2
+	}
+}
+
 void drawelement_battery(uint8_t percentage, bool charging)	{
 	const uint16_t batt_glyph_width = 20;
 	const uint16_t batt_glyph_height = 9;
@@ -297,28 +309,32 @@ void disp_screen_main(
 		y = 45;
 		switch(display_mode){
 			case H2GO_SCREEN_0_TIME:
-				//itoa(service_time_seconds, strout, 10);
-				//u8g2_DrawStr(&u8g2, 0+70, 45, strout);
-				//u8g2_DrawStr(&u8g2, 0, 45, "SECS");
-
-				// TODO: use version of itoa that puts leading 0 for numbers < 10
-
 				x = 0;
 
 				itoa(hours, strout, 10);
+				timestr_leading_zero(strout);
 				u8g2_DrawStr(&u8g2, x  , y, strout);
 				x+=30;
 				u8g2_DrawStr(&u8g2, x, y-3, ":");
 				x+=10;
 
 				itoa(mins, strout, 10);
+				timestr_leading_zero(strout);
 				u8g2_DrawStr(&u8g2, x  , y, strout);
 				x+=30;
 				u8g2_DrawStr(&u8g2, x, y-3, ":");
 				x+=10;
 
 				itoa(secs, strout, 10);
+				timestr_leading_zero(strout);
 				u8g2_DrawStr(&u8g2, x, 	y, strout);
+
+//				// for debugging, draw seconds_of_service
+//				u8g2_SetFont(&u8g2, u8g2_font_7x14_mr);
+//				x = 1;
+//				y = 64;
+//				itoa(service_time_seconds, strout, 10);
+//				u8g2_DrawStr(&u8g2, x, 	y, strout);
 
 				break;
 			case H2GO_SCREEN_1_RPM:
