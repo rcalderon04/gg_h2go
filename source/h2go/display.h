@@ -12,6 +12,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include <u8g2/u8g2.h>
+#include "../h2go.h"
 
 extern u8g2_t u8g2;		// defined in display.c, allows direct display graphics from elsewhere
 
@@ -21,7 +22,14 @@ void disp_screen_blank(void);
 void disp_screen_logo(void);
 void disp_screen_allwhite(void);
 
-void disp_screen_main(void);
+void disp_screen_main(
+		h2go_service_mode service_mode,
+		h2go_display_mode display_mode,
+		uint8_t battery_soc,
+		bool vbus_state,
+		uint32_t rpm,
+		uint32_t service_time_seconds
+);
 void disp_screen_battery(uint8_t);
 
 void disp_screen_rpmUTest(uint32_t, uint32_t);

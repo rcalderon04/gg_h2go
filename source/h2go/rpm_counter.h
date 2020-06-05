@@ -17,5 +17,6 @@ typedef struct	{
 
 void h2go_rpm_counter_init();
 bool SCT_readRPM(h2go_rpm_pulse_info_t* );
+bool SCT_newRPMready();
 
 #endif /* H2GO_RPM_COUNTER_H_ */

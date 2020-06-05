@@ -86,8 +86,11 @@ void unit_test_oled()	{
 	// draw main screen
 	disp_screen_blank();
     SysTick_Delay_Milliseconds(1000U);
-	disp_screen_main();
-    SysTick_Delay_Milliseconds(1000U);
+
+    // the main screen now requires lots of arguments
+    //	disp_screen_main();
+    //    SysTick_Delay_Milliseconds(1000U);
+
 	disp_screen_blank();
     SysTick_Delay_Milliseconds(1000U);
 	disp_screen_logo();

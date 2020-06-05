@@ -14,8 +14,9 @@
 #include "rpm_counter.h"
 
 
-bool h2go_rpm_overflow = false;		//<-- flags set by interrupt callbacks (timer-overflow = no more RPM input, motorcycle stopped?)
-h2go_rpm_pulse_info_t h2go_rpm_info;			//<-- will hold the rpm results
+bool h2go_rpm_overflow = false;			//<-- flags set by interrupt callbacks (timer-overflow = no more RPM input, motorcycle stopped?)
+h2go_rpm_pulse_info_t h2go_rpm_info;	//<-- will hold the rpm results
+bool h2go_new_rpm_info = false;			//<-- flag to indicate new data available
 
 uint32_t sctimer_capture_register_index_event1;
 uint32_t sctimer_capture_register_index_event2;
@@ -75,11 +76,14 @@ void h2go_rpm_counter_init()	{
 }
 
 void SCT_CALLBACK_event0()	{
+	h2go_new_rpm_info = true;
+
 	// overflow/too slow/no input
 	h2go_rpm_overflow = true;
 }
 
 void SCT_CALLBACK_event1()	{
+	h2go_new_rpm_info = true;
 
     // Check for overflow
 	if (SCT0_RPM_PERIPHERAL->CAP[sctimer_capture_register_index_event1] <= H2GO_RPM_TIMEOUT_COUNTS) {
@@ -90,7 +94,6 @@ void SCT_CALLBACK_event1()	{
 		//if(rpminfo.counts_repetitionRate>10000)
 		//	GPIO_PortClear(GPIO, BOARD_INITLEDSPINS_LED_GREEN_PORT, 1u << BOARD_INITLEDSPINS_LED_GREEN_PIN);
 	}
-
 }
 
 bool SCT_readRPM(h2go_rpm_pulse_info_t* p_result_rpm_info){
@@ -102,4 +105,13 @@ bool SCT_readRPM(h2go_rpm_pulse_info_t* p_result_rpm_info){
 		p_result_rpm_info->counts_pulseWidth = 0;
 	}
 	return (h2go_rpm_overflow);
+}
+
+bool SCT_newRPMready()	{
+	if(h2go_new_rpm_info){
+		h2go_new_rpm_info = false;	//<-- clear flag
+		return true;
+	}	else	{
+		return false;
+	}
 }

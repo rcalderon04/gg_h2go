@@ -62,39 +62,52 @@ static uint8_t ctimer_idle_count = 0;
 static h2go_rpm_pulse_info_t h2go_rpm_data;
 static uint8_t vbus_status = 0;
 
+static uint32_t ctimer_service_counter = 0;
+static uint32_t rpm = 0;
+static bool H2GO_MVP_HW = false;
+static H2GO_Events_Triggered h2go_events;
+static h2go_display_mode display_mode = H2GO_SCREEN_0_TIME;
+static h2go_service_mode service_mode = H2GO_SERVICE_MODE_READY;
 
+
+
+/*
+ * @brief   FORWARD FUNCTION DECLARATIONS
+ */
+void h2go_periodic_processor();
+void h2go_rpm_processor();
+
+/*
+ * @brief   ISR CALLBACKS
+ */
 void ctimer_match0_callback(uint32_t flags){
+	h2go_events.bits.periodic_ctimer0 = true;
+}
 
-	/* NOTE: SysTick_Delay_Milliseconds() cannot be implemented in this call back */
+#ifndef H2GO_RUN_UNIT_TESTS   // guarding the same function defined in test_stc3115.c
+/*
+ * Callback function when vbus pin is detected.
+ */
+void PINT_CALLBACK3_VBUSDET(pint_pin_int_t pint_int, uint32_t pin_num)
+{
+	h2go_events.bits.vbus_detect_chg = true;
+}
+#endif
 
-	uint32_t rpm = 0;
+/* This h2go_periodic_processor() gets call every other ctimer_match0_callback
+ *
+ */
+void h2go_periodic_processor()	{
 
-	/* check if USB plugged in */
-	vbus_status =	GPIO_PinRead(BOARD_H2GO_INITPWR_MGN_VBUS_DET_GPIO,
-			                     BOARD_H2GO_INITPWR_MGN_VBUS_DET_PORT,
-			                     BOARD_H2GO_INITPWR_MGN_VBUS_DET_PIN);
-
-    /* check if there is a shut down request */
-    if ((button_is_received_SW1long() == true)|(ctimer_idle_count == H2GO_IDLE_TIME)) {
-
-/* TODO: gracefully shut down */
-
-    	/* For Advanced HW, the unit is completely shut off. */
-		h2go_unit_mode = H2GO_OFF_MODE;
-		GPIO_PortClear(BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_GPIO,
-				       BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_PORT,
-					   1 << BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_PIN);
-
-		/* For MVP HW, the unit will be put to deep power down*/
-		disp_screen_string("GOOD BYE");
-        h2go_enter_lpw();
-    }
-
-    /* Read RPM and decode to LED */
-    SCT_readRPM(&h2go_rpm_data);
-	disp_screen_rpmUTest(h2go_rpm_data.counts_repetitionRate, h2go_rpm_data.counts_pulseWidth);
-	rpm = (60.0 * (H2GO_RPM_TIMEOUT_100KHZ_COUNTS/h2go_rpm_data.counts_repetitionRate));
-	h2go_leds_rpm(&rpm);
+	/* Update The Display */
+	disp_screen_main(
+			service_mode,
+			display_mode,
+			(STC3115_BatteryData.HRSOC >> 9U), /* battery SOC */
+			vbus_status, /* usb connected or not */
+			rpm,
+			ctimer_service_counter /* seconds of service running */
+	);
 
 	/* Check if the unit is idle?
 	 * If the hall-effect is running or charger plugged-in, it will never go to sleep*/
@@ -104,12 +117,10 @@ void ctimer_match0_callback(uint32_t flags){
 		ctimer_idle_count=0;  // Reset idle timer
 	}
 
-
-    /* toggle red led */
-    GPIO_PortToggle(GPIO, BOARD_LED_CHG1_PORT, 1u << BOARD_LED_CHG1_PIN);
-
-    /* Every 1 Minute do the following*/
-    if (ctimer_count == H2GO_BATTERY_STATUS_INTERVAL) {
+    /* Every H2GO_BATTERY_STATUS_INTERVAL*0.5 Second do the following
+     *  divide interval by 2 because this is now being called every OTHER ctimer
+     * */
+    if (ctimer_count >= H2GO_BATTERY_STATUS_INTERVAL) {
 
     	/* Read status of battery */
     	SOC_value = h2go_pwr_read(&STC3115_ConfigData, &STC3115_BatteryData);
@@ -144,30 +155,222 @@ void ctimer_match0_callback(uint32_t flags){
 		}
 
 	}
-    ctimer_count++;
-
 }
 
-//#ifndef H2GO_RUN_UNIT_TESTS   // guarding the same function when doing a unit test.
-/*
- * Callback function when vbus pin is detected.
- */
-void PINT_CALLBACK3_VBUSDET(pint_pin_int_t pint_int, uint32_t pin_num)
-{
-	vbus_status =	GPIO_PinRead(BOARD_H2GO_INITPWR_MGN_VBUS_DET_GPIO,
-			                     BOARD_H2GO_INITPWR_MGN_VBUS_DET_PORT,
-			                     BOARD_H2GO_INITPWR_MGN_VBUS_DET_PIN);
-	if (vbus_status == true) {
-		GPIO_PortSet(BOARD_INITLEDSPINS_LED_BLUE_GPIO,
-			         BOARD_INITLEDSPINS_LED_BLUE_PORT,
-				     1 << BOARD_INITLEDSPINS_LED_BLUE_PIN);
-	} else {
-		GPIO_PortClear(BOARD_INITLEDSPINS_LED_BLUE_GPIO,
-			           BOARD_INITLEDSPINS_LED_BLUE_PORT,
-				       1 << BOARD_INITLEDSPINS_LED_BLUE_PIN);
+void h2go_rpm_processor()	{
+	/* Process RPM Inputs, Read RPM and decode to LED */
+    SCT_readRPM(&h2go_rpm_data);
+	//disp_screen_rpmUTest(h2go_rpm_data.counts_repetitionRate, h2go_rpm_data.counts_pulseWidth);
+	rpm = (60.0 * (H2GO_RPM_TIMEOUT_100KHZ_COUNTS/h2go_rpm_data.counts_repetitionRate));
+	h2go_leds_rpm(&rpm);	//<-- RPM LED control
+
+	// transitions between H2GO service-modes
+	switch(service_mode){
+		case H2GO_SERVICE_MODE_READY:
+		case H2GO_SERVICE_MODE_PAUSED:
+			if(rpm > 1200)	{
+				//service is starting
+				service_mode = H2GO_SERVICE_MODE_RUNNING;
+			}
+			break;
+
+		case H2GO_SERVICE_MODE_RUNNING:
+			if(rpm < 980){
+				//service is pausing
+				service_mode = H2GO_SERVICE_MODE_PAUSED;
+
+				// force screen to show the time regardless of what it was set to before
+				display_mode = H2GO_SCREEN_0_TIME;
+			}
+			break;
+
+		default:
+			break;
 	}
 }
-//#endif
+
+/* This h2go_mainloop() gets call every ctimer_match0_callback
+ *
+ */
+
+void h2go_mainloop()	{
+	//-------------- WAIT FOREVER FOR EVENTS TO PROCESS --------------
+	/* This loop will consume and process events if any exist.
+	 *
+	 * If no events pending, then will enter sleep mode and wait to be woken up by interrupts.
+	 *
+	 */
+	// BEGIN: main h2go loop
+	while(h2go_unit_mode != H2GO_OFF_MODE)	{
+		// CHECK FOR CERTAIN EVENTS
+		// if new rpm result ready, set this event bit
+		//h2go_events.bits.new_rpm_result = SCT_newRPMready(); // (UNUSED right now?)
+
+		// buttons
+		h2go_events.bits.button_long_sw1 = button_is_received_SW1long();
+		h2go_events.bits.button_short_sw2 = button_is_received_SW2short();
+
+		// BEGIN:EVENT-PROCESSOR
+		while(h2go_events.vector != 0)	{
+			// SOME EVENTS ARE PENDING
+
+			// ---------------
+			//process periodic timer
+			// ---------------
+			if (h2go_events.bits.periodic_ctimer0) {
+				//reset the event flag
+				h2go_events.bits.periodic_ctimer0 = false;
+
+				/* toggle red led */
+				GPIO_PortToggle(GPIO, BOARD_LED_CHG1_PORT, 1u << BOARD_LED_CHG1_PIN);
+
+				// increment counter
+				ctimer_count++;
+
+				// every ctimer0 interval run the RPM processor, which determines service state, timing, led update, etc
+				h2go_rpm_processor();
+
+				// everything interesting happens in this one function!
+				//h2go_periodic_processor();
+				// every 2nd ctimer0 run the periodic_processor, which will update the screen, etc (1/second?)
+				if ( (ctimer_count % 2) == 0 ) {
+
+					// increment service time counter if we are running
+					if (service_mode == H2GO_SERVICE_MODE_RUNNING) {
+						ctimer_service_counter++;
+					}
+
+					h2go_periodic_processor();
+				}
+
+
+				// are we idle for too long, and we must shutdown?
+				if( (ctimer_idle_count >= H2GO_IDLE_TIME) ){
+					// change modes
+					h2go_unit_mode = H2GO_OFF_MODE;
+				}
+
+			}
+
+			// ---------------
+			// process vbus detection
+			// ---------------
+			if(h2go_events.bits.vbus_detect_chg)	{
+				//reset the event flag
+				h2go_events.bits.vbus_detect_chg = false;
+
+				// Read VBUS state and update our internal flag
+				vbus_status =	GPIO_PinRead(BOARD_H2GO_INITPWR_MGN_VBUS_DET_GPIO,
+											 BOARD_H2GO_INITPWR_MGN_VBUS_DET_PORT,
+											 BOARD_H2GO_INITPWR_MGN_VBUS_DET_PIN);
+
+				// Control BLUE-LED based on VBUS status
+				if (vbus_status == true) {
+					GPIO_PortSet(BOARD_INITLEDSPINS_LED_BLUE_GPIO,
+								 BOARD_INITLEDSPINS_LED_BLUE_PORT,
+								 1 << BOARD_INITLEDSPINS_LED_BLUE_PIN);
+				} else {
+					GPIO_PortClear(BOARD_INITLEDSPINS_LED_BLUE_GPIO,
+								   BOARD_INITLEDSPINS_LED_BLUE_PORT,
+								   1 << BOARD_INITLEDSPINS_LED_BLUE_PIN);
+				}
+			}
+
+
+			// ---------------
+			// process long-press-SW1 turnoff
+			// ---------------
+			/*
+			 * check if there is a shut down request with SW1
+			 * (would only happen in Advanced Version)
+			 *
+			 * */
+			if ( h2go_events.bits.button_long_sw1 ) {
+				// reset the event-flag
+				h2go_events.bits.button_long_sw1 = false;
+
+				// change modes
+				h2go_unit_mode = H2GO_OFF_MODE;
+			}
+
+			// ---------------
+			// process SW2 short-press
+			// ---------------
+			/*
+			 * check if we need to cycle screens with ADV
+			 * (would only happen in Advanced Version)
+			 *
+			 * */
+			if ( h2go_events.bits.button_short_sw2 ) {
+				// reset the event-flag
+				h2go_events.bits.button_short_sw2 = false;
+
+				// cycle screen-modes
+
+				// if at end, go back to beginning of screen list
+				if(display_mode==H2GO_SCREEN_1_RPM)
+					display_mode = H2GO_SCREEN_0_TIME;
+				else
+					display_mode++;
+
+				// redraw the screen right-now (to prevent observable lag)
+				disp_screen_main(
+						service_mode,
+						display_mode,
+						(STC3115_BatteryData.HRSOC >> 9U), /* battery SOC */
+						vbus_status, /* usb connected or not */
+						rpm,
+						ctimer_service_counter /* seconds of service running */
+				);
+			}
+
+			// ---------------
+			// process new rpm result ready
+			// ---------------
+			// all of this work will be done inside h2go_periodic_processor()
+			//
+			// we don't need to do it here more frequently;
+			//
+			// but if we wanted to process the LED faster than display update, this is where we could do it very quickly
+			//
+			/*
+			if(h2go_events.bits.new_rpm_result)	{
+				//reset the event flag
+				h2go_events.bits.new_rpm_result = false;
+
+				//read RPM and decode to LED
+				SCT_readRPM(&h2go_rpm_data);
+				//disp_screen_rpmUTest(h2go_rpm_data.counts_repetitionRate, h2go_rpm_data.counts_pulseWidth);
+				rpm = (60.0 * (H2GO_RPM_TIMEOUT_100KHZ_COUNTS/h2go_rpm_data.counts_repetitionRate));
+				h2go_leds_rpm(&rpm);
+			}
+			*/
+
+
+
+		}	// END: EVENT-PROCESSOR
+
+		// WE ARE DONE WITH ALL EVENTS FOR NOW; WAIT FOR ANY INTERRUPT TO OCCUR (basic sleepmode)
+		/*
+		 * Simon thoughts:
+		 *  - an actual sleepmode may not be possible here because we are using the systick for delay
+		 *  - every 1 millisecond by force the system will wakeup to execute the systick timer
+		 *  - maybe it's okay to try a real sleep?
+		 *  - actual sleep here can make debugging very difficult
+		 *
+		 */
+		if(h2go_unit_mode != H2GO_OFF_MODE)
+			__WFI();	// wait for interrupt (sleepmode)
+
+		// start the loop over again
+
+	}	// END: main h2go loop
+
+	return;
+}
+
+
+
 
 /*
  * @brief   Application entry point.
@@ -187,6 +390,7 @@ int main(void) {
     H2GO_Init();
     GPIO_PortToggle(GPIO, BOARD_LED_CHG1_PORT, 1u << BOARD_LED_CHG1_PIN);
     h2go_leds_firework();
+    h2go_events.vector = 0b00000000;
 
 
     /* H2GO UNIT-TESTS? */
@@ -210,8 +414,8 @@ int main(void) {
     /* MVP Hardware configuration:
      *   (1) Short SW1 --> H2GO_NORMAL_MODE
      *   (2) Short SW1 & Short pass transistor  --> H2GO_NORMAL_MODE
-     *   (3) Short pass transistor --> H2GO_OFF_MODE
-     * Configuration (1) and (2) should only be used.
+     *   (3) Short pass transistor --> H2GO_NORMAL_MODE
+     * Configuration (3) is used in this case.
      */
     SysTick_Delay_Milliseconds(H2GO_MCU_HOLD_PWR_TICK_COUNTS);
 	if (button_is_SW1_held_now() == true) {
@@ -224,10 +428,19 @@ int main(void) {
 			h2go_unit_mode = H2GO_NORMAL_MODE;
 		}
 	} else {
-		GPIO_PortClear(BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_GPIO,
-				       BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_PORT,
-					   1 << BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_PIN);
-		h2go_unit_mode = H2GO_OFF_MODE;
+		// ----- MVP DETECTION -----
+		// SG:
+		// Landing here means that somehow the power is on, yet the user is not holding down the SW1 button.
+		// The only way this is possible is that actually our R11 (pass-transistor) is shorted.
+		// So we know here that we are running in MVP-mode.
+		//
+		// keep the power on
+		GPIO_PortSet(BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_GPIO,
+				     BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_PORT,
+					 1 << BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_PIN);
+		h2go_unit_mode = H2GO_NORMAL_MODE;
+		H2GO_MVP_HW = true;
+		// ----- MVP DETECTION -----
 	}
 
 	if (h2go_unit_mode == H2GO_OFF_MODE) {
@@ -244,7 +457,10 @@ int main(void) {
 
 	switch (h2go_unit_mode) {
 		case H2GO_NORMAL_MODE:
-			disp_screen_string("H2GO_NORMAL_MODE");
+			if(H2GO_MVP_HW)
+				disp_screen_string("H2GO_NORMAL -MVP-");
+			else
+				disp_screen_string("H2GO_NORMAL");
 			break;
 		case H2GO_SERVICE_MODE:
 			disp_screen_string("H2GO_SERVICE_MODE");
@@ -269,20 +485,29 @@ int main(void) {
 	BOARD_H2GO_Init_CTM_Peripherals();
     CTIMER_StartTimer(CTIMER0_PERIPHERAL);
 
+    //-------------- WAIT FOREVER FOR EVENTS TO PROCESS --------------
+    // does not return until shut-off is desired
+    h2go_mainloop();
 
-    /* SOFTWARE-BLINK THE RED LED*/
-    /* Force the counter to be placed into memory. */
-    volatile static int i = 0 ;
-    /* Enter an infinite loop, just incrementing a counter. */
-    while(1) {
-        i++ ;
 
-        // wait
-        SysTick_Delay_Milliseconds(SYSTICK_1SEC);
+    //-------------- SHUT DOWN SYSTEM/ GO TO SLEEP -------------------
+    /* TODO: gracefully shut down */
 
-//        // toggle red led
-//        GPIO_PortToggle(GPIO, BOARD_LED_CHG1_PORT, 1u << BOARD_LED_CHG1_PIN);
+	/* For Advanced HW, the unit is completely shut off. */
+	h2go_unit_mode = H2GO_OFF_MODE;
+	GPIO_PortClear(BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_GPIO,
+				   BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_PORT,
+				   1 << BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_PIN);
 
-    }
+	/* For MVP HW, the unit will be put to deep power down*/
+	disp_screen_string("TURN OFF 1SEC...");
+	SysTick_Delay_Milliseconds(SYSTICK_1SEC);
+
+	// disable screen
+	disp_sleep();
+
+	//place MCU into low power mode
+	h2go_enter_lpw();
+
     return 0 ;
 }
