@@ -57,12 +57,12 @@ static int32_t SOC_value = 0;
 static STC3115_ConfigData_TypeDef STC3115_ConfigData;
 static STC3115_BatteryData_TypeDef STC3115_BatteryData;
 
-static uint8_t ctimer_service_counter = 0;
 static uint8_t ctimer_count = 0;
 static uint8_t ctimer_idle_count = 0;
 static h2go_rpm_pulse_info_t h2go_rpm_data;
 static uint8_t vbus_status = 0;
 
+static uint32_t ctimer_service_counter = 0;
 static uint32_t rpm = 0;
 static bool H2GO_MVP_HW = false;
 static H2GO_Events_Triggered h2go_events;
