@@ -84,7 +84,7 @@ void ctimer_match0_callback(uint32_t flags){
 	h2go_events.bits.periodic_ctimer0 = true;
 }
 
-//#ifndef H2GO_RUN_UNIT_TESTS   // guarding the same function when doing a unit test.
+#ifndef H2GO_RUN_UNIT_TESTS   // guarding the same function defined in test_stc3115.c
 /*
  * Callback function when vbus pin is detected.
  */
@@ -92,8 +92,11 @@ void PINT_CALLBACK3_VBUSDET(pint_pin_int_t pint_int, uint32_t pin_num)
 {
 	h2go_events.bits.vbus_detect_chg = true;
 }
-//#endif
+#endif
 
+/* This h2go_periodic_processor() gets call every other ctimer_match0_callback
+ *
+ */
 void h2go_periodic_processor()	{
 
 	/* Update The Display */
@@ -114,8 +117,9 @@ void h2go_periodic_processor()	{
 		ctimer_idle_count=0;  // Reset idle timer
 	}
 
-    /* Every 1 Minute do the following*/
-	// divide interval by 2 because this is now being called every OTHER ctimer
+    /* Every H2GO_BATTERY_STATUS_INTERVAL*0.5 Second do the following
+     *  divide interval by 2 because this is now being called every OTHER ctimer
+     * */
     if (ctimer_count >= H2GO_BATTERY_STATUS_INTERVAL) {
 
     	/* Read status of battery */
@@ -151,8 +155,6 @@ void h2go_periodic_processor()	{
 		}
 
 	}
-
-	//ctimer_count++;
 }
 
 void h2go_rpm_processor()	{
@@ -187,6 +189,9 @@ void h2go_rpm_processor()	{
 	}
 }
 
+/* This h2go_mainloop() gets call every ctimer_match0_callback
+ *
+ */
 
 void h2go_mainloop()	{
 	//-------------- WAIT FOREVER FOR EVENTS TO PROCESS --------------
@@ -212,7 +217,7 @@ void h2go_mainloop()	{
 			// ---------------
 			//process periodic timer
 			// ---------------
-			if(h2go_events.bits.periodic_ctimer0)	{
+			if (h2go_events.bits.periodic_ctimer0) {
 				//reset the event flag
 				h2go_events.bits.periodic_ctimer0 = false;
 
@@ -228,11 +233,12 @@ void h2go_mainloop()	{
 				// everything interesting happens in this one function!
 				//h2go_periodic_processor();
 				// every 2nd ctimer0 run the periodic_processor, which will update the screen, etc (1/second?)
-				if( (ctimer_count % 2) == 0 )	{
+				if ( (ctimer_count % 2) == 0 ) {
 
 					// increment service time counter if we are running
-					if(service_mode == H2GO_SERVICE_MODE_RUNNING)
+					if (service_mode == H2GO_SERVICE_MODE_RUNNING) {
 						ctimer_service_counter++;
+					}
 
 					h2go_periodic_processor();
 				}
@@ -276,7 +282,7 @@ void h2go_mainloop()	{
 			// ---------------
 			/*
 			 * check if there is a shut down request with SW1
-			 * (would only happen in Advanced Veresion)
+			 * (would only happen in Advanced Version)
 			 *
 			 * */
 			if ( h2go_events.bits.button_long_sw1 ) {
@@ -292,7 +298,7 @@ void h2go_mainloop()	{
 			// ---------------
 			/*
 			 * check if we need to cycle screens with ADV
-			 * (would only happen in Advanced Veresion)
+			 * (would only happen in Advanced Version)
 			 *
 			 * */
 			if ( h2go_events.bits.button_short_sw2 ) {
@@ -408,8 +414,8 @@ int main(void) {
     /* MVP Hardware configuration:
      *   (1) Short SW1 --> H2GO_NORMAL_MODE
      *   (2) Short SW1 & Short pass transistor  --> H2GO_NORMAL_MODE
-     *   (3) Short pass transistor --> H2GO_OFF_MODE
-     * Configuration (1) and (2) should only be used.
+     *   (3) Short pass transistor --> H2GO_NORMAL_MODE
+     * Configuration (3) is used in this case.
      */
     SysTick_Delay_Milliseconds(H2GO_MCU_HOLD_PWR_TICK_COUNTS);
 	if (button_is_SW1_held_now() == true) {
@@ -422,13 +428,6 @@ int main(void) {
 			h2go_unit_mode = H2GO_NORMAL_MODE;
 		}
 	} else {
-		/*
-		GPIO_PortClear(BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_GPIO,
-				       BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_PORT,
-					   1 << BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_PIN);
-		h2go_unit_mode = H2GO_OFF_MODE;
-		*/
-
 		// ----- MVP DETECTION -----
 		// SG:
 		// Landing here means that somehow the power is on, yet the user is not holding down the SW1 button.
@@ -441,8 +440,7 @@ int main(void) {
 					 1 << BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_PIN);
 		h2go_unit_mode = H2GO_NORMAL_MODE;
 		H2GO_MVP_HW = true;
-		// ----- /MVP DETECTION -----
-
+		// ----- MVP DETECTION -----
 	}
 
 	if (h2go_unit_mode == H2GO_OFF_MODE) {
@@ -503,7 +501,7 @@ int main(void) {
 
 	/* For MVP HW, the unit will be put to deep power down*/
 	disp_screen_string("TURN OFF 1SEC...");
-	SysTick_Delay_Milliseconds(1000);
+	SysTick_Delay_Milliseconds(SYSTICK_1SEC);
 
 	// disable screen
 	disp_sleep();

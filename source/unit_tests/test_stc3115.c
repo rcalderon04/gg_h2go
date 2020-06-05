@@ -31,6 +31,7 @@ int test_case = 1;
 STC3115_ConfigData_TypeDef STC3115_ConfigData;
 STC3115_BatteryData_TypeDef STC3115_BatteryData;
 
+// guarding the same function defined in H2GO_LPC845_Project.c
 #ifdef H2GO_RUN_UNIT_TESTS
 /*
  * Callback function when vbus pin is detected.

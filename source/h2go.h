@@ -9,6 +9,7 @@
 #define H2GO_H_
 
 #include <pin_mux.h>
+#include <peripherals.h>
 #include "systick_delay.h"
 #include "fsl_gpio.h"
 //#include "display.h" //<-- circular includes
@@ -42,12 +43,19 @@
 #define H2GO_RPM_MAXIMUM   (3200U)
 
 /*! @brief battery checking interval */
-//#define H2GO_BATTERY_STATUS_INTERVAL   (60U)    // unit in 0.25second
-#define H2GO_BATTERY_STATUS_INTERVAL   4*(10U)    // unit in 0.25second
+/**************************************************************************/
+
+/* If CTIMER0_Match is 0.5 S, the following definitions have unit in 0.5 S.
+ *
+ */
+//#define H2GO_BATTERY_STATUS_INTERVAL   (120U)
+#define H2GO_BATTERY_STATUS_INTERVAL     (10U)
 
 /*! @brief idle time before putting unit to sleep */
-//#define H2GO_IDLE_TIME   (1800U)    // unit in 0.25second
-#define H2GO_IDLE_TIME   1*(60U)    // unit in 0.25second
+//#define H2GO_IDLE_TIME   (3600U)
+#define H2GO_IDLE_TIME     (16U)
+/**************************************************************************/
+
 
 /*! @brief Low battery threshold is set to be equal for STC3115 INT */
 #define ALARM_SOC_TEST_THRESHOLD  99U
@@ -73,13 +81,13 @@ typedef enum {
 	H2GO_LED_CHARGE_GREEN     =  4,    /*!< near usb port location */
 } h2go_led_t;
 
-/*! @brief LED colors */
+/*! @brief Display Screen in Advanced HW */
 typedef enum {
 	H2GO_SCREEN_0_TIME,
 	H2GO_SCREEN_1_RPM,
 } h2go_display_mode;
 
-/*! @brief LED colors */
+/*! @brief Service Mode in Advanced HW */
 typedef enum {
 	H2GO_SERVICE_MODE_PAUSED,
 	H2GO_SERVICE_MODE_RUNNING,
