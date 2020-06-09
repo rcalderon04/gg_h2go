@@ -453,6 +453,23 @@ int main(void) {
 		}
 	}
 
+	/*
+	 *
+	 * MVP-WAKEUP DETECTION
+	 *
+	 * Only in MVP mode will the program reset from deep power-off mode
+	 *
+	 * Just before we go into deep power-off, we will set the GPDATA[0] register to a known flag,
+	 * to signal that we went into sleep mode.
+	 *
+	 */
+	if(PMU->GPREG[0] == 0xDEADBEEF)	{
+		H2GO_MVP_HW = true;
+		disp_screen_string("MVP woke from sleep");
+		SysTick_Delay_Milliseconds(2000);
+	}
+	PMU->GPREG[0] = 0;		//<-- reset the flag
+
 	switch (h2go_unit_mode) {
 		case H2GO_NORMAL_MODE:
 			if(H2GO_MVP_HW)
@@ -507,6 +524,7 @@ int main(void) {
 	disp_sleep();
 
 	//place MCU into low power mode
+    PMU->GPREG[0] = 0xDEADBEEF;	// <-- a flag, which is maintained through deep power-down
 	h2go_enter_lpw();
 
     return 0 ;
