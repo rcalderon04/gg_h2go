@@ -64,7 +64,7 @@ static uint8_t vbus_status = 0;
 
 static uint32_t ctimer_service_counter = 0;
 static uint32_t rpm = 0;
-static bool H2GO_MVP_HW = false;
+//static bool H2GO_MVP_HW = false;		//<-- this is not uesed anymore
 static H2GO_Events_Triggered h2go_events;
 static h2go_display_mode display_mode = H2GO_SCREEN_0_TIME;
 static h2go_service_mode service_mode = H2GO_SERVICE_MODE_READY;
@@ -428,19 +428,15 @@ int main(void) {
 			h2go_unit_mode = H2GO_NORMAL_MODE;
 		}
 	} else {
-		// ----- MVP DETECTION -----
-		// SG:
-		// Landing here means that somehow the power is on, yet the user is not holding down the SW1 button.
-		// The only way this is possible is that actually our R11 (pass-transistor) is shorted.
-		// So we know here that we are running in MVP-mode.
-		//
-		// keep the power on
-		GPIO_PortSet(BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_GPIO,
-				     BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_PORT,
-					 1 << BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_PIN);
-		h2go_unit_mode = H2GO_NORMAL_MODE;
-		H2GO_MVP_HW = true;
-		// ----- MVP DETECTION -----
+		// because R11 cannot be shorted, we cannot tell in the program anymore if we are MVP or NOT
+
+//		// keep the power on
+//		GPIO_PortSet(BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_GPIO,
+//				     BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_PORT,
+//					 1 << BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_PIN);
+//		h2go_unit_mode = H2GO_NORMAL_MODE;
+//		H2GO_MVP_HW = true;
+//		// ----- MVP DETECTION -----
 	}
 
 	if (h2go_unit_mode == H2GO_OFF_MODE) {
@@ -457,10 +453,7 @@ int main(void) {
 
 	switch (h2go_unit_mode) {
 		case H2GO_NORMAL_MODE:
-			if(H2GO_MVP_HW)
-				disp_screen_string("H2GO_NORMAL -MVP-");
-			else
-				disp_screen_string("H2GO_NORMAL");
+			disp_screen_string("H2GO_NORMAL_MODE");
 			break;
 		case H2GO_SERVICE_MODE:
 			disp_screen_string("H2GO_SERVICE_MODE");
