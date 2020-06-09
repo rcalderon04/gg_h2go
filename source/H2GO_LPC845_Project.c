@@ -69,6 +69,8 @@ static H2GO_Events_Triggered h2go_events;
 static h2go_display_mode display_mode = H2GO_SCREEN_0_TIME;
 static h2go_service_mode service_mode = H2GO_SERVICE_MODE_READY;
 
+static char h2go_serial_number[32];
+static char * p_memoryAddress;
 
 
 /*
@@ -278,7 +280,7 @@ void h2go_mainloop()	{
 
 
 			// ---------------
-			// process long-press-SW1 turnoff
+			// process long-press-SW1 turn off
 			// ---------------
 			/*
 			 * check if there is a shut down request with SW1
@@ -391,6 +393,10 @@ int main(void) {
     GPIO_PortToggle(GPIO, BOARD_LED_CHG1_PORT, 1u << BOARD_LED_CHG1_PIN);
     h2go_leds_firework();
     h2go_events.vector = 0b00000000;
+    // Copy serial number in flash to ram
+	p_memoryAddress = (char*) H2GO_SERIAL_NUMBER_MEM_LOC;	//memory address
+    memcpy(h2go_serial_number , p_memoryAddress, 32);
+	disp_screen_string(h2go_serial_number);
 
 
     /* H2GO UNIT-TESTS? */
@@ -427,18 +433,10 @@ int main(void) {
 		} else {
 			h2go_unit_mode = H2GO_NORMAL_MODE;
 		}
-	} else {
+	}
 		// ----- MVP DETECTION -----
-		// SG:
-		// Landing here means that somehow the power is on, yet the user is not holding down the SW1 button.
-		// The only way this is possible is that actually our R11 (pass-transistor) is shorted.
-		// So we know here that we are running in MVP-mode.
-		//
-		// keep the power on
-		GPIO_PortSet(BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_GPIO,
-				     BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_PORT,
-					 1 << BOARD_H2GO_INITPWR_MGN_MCU_HOLD_PWR_PIN);
-		h2go_unit_mode = H2GO_NORMAL_MODE;
+    if ((h2go_serial_number[0]=='M')&&(h2go_serial_number[1]=='V')
+    		                        &&(h2go_serial_number[2]=='P')) {
 		H2GO_MVP_HW = true;
 		// ----- MVP DETECTION -----
 	}
@@ -479,7 +477,9 @@ int main(void) {
 	h2go_pwr_init(&STC3115_ConfigData, &STC3115_BatteryData);
 
 	/* Initialize LIS2DE for motion wakeup */
-    h2go_motion_wakeup_init();
+    h2go_motion_wakeup_init(true);  //activate motion wakeup
+//    h2go_motion_wakeup_init(false); //deactivate motion wakeup
+
 
 	/* Initialize CTIMER0 */
 	BOARD_H2GO_Init_CTM_Peripherals();
