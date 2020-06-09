@@ -15,7 +15,7 @@
 const char H2GO_GIT_TAG[16] __attribute__((section(".H2GO_ID_SECTION"))) = GIT_TAG;
 const char H2GO_GIT_COMMIT[16] __attribute__((section(".H2GO_ID_SECTION"))) = GIT_COMMIT;
 // H2GO_SERIAL_NUMBER to be written at mass-production by JLINK scripts tool or .hex file modification
-const char H2GO_SERIAL_NUMBER[32] __attribute__((section(".H2GO_ID_SECTION"))) = {0};
+const char H2GO_SERIAL_NUMBER[32] __attribute__((section(".H2GO_ID_SECTION"))) = H2GO_SN;
 
 void h2go_leds_blink(h2go_led_t h2go_led, uint32_t on_time, uint8_t number_of_blink) {
 
@@ -174,7 +174,7 @@ void h2go_enter_lpw(void) {
 }
 
 
-void h2go_motion_wakeup_init(void) {
+void h2go_motion_wakeup_init(bool motion_wakeup) {
 
     /* Wake up from deep power down by LIS12DE */
 	disp_screen_string("UTest: Motion WakeUp");
@@ -201,7 +201,7 @@ void h2go_motion_wakeup_init(void) {
 
 	/* CTRL_REG3 (22h): IA1 interrupt on INT1 pin */
 	reg_val.ctrl_reg3.i1_click   = false;
-	reg_val.ctrl_reg3.i1_ia1     = true;
+	reg_val.ctrl_reg3.i1_ia1     = motion_wakeup;
 	reg_val.ctrl_reg3.i1_ia2     = false;
 	reg_val.ctrl_reg3.i1_zyxda   = false;
 	reg_val.ctrl_reg3.not_used_02= false;

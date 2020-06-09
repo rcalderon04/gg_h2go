@@ -30,7 +30,7 @@ void H2GO_Unit_Tests_Run_All()	{
 	//unit_test_rpm_counter_system();
 
 	// stc3115
-	//unit_test_stc3115();
+	unit_test_stc3115();
 
 	// non-volatile storage, write information to flash of lpc845
 	// unit_test_nonvolatile_mcu_flash_readwrite();

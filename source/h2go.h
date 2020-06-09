@@ -21,6 +21,10 @@
 
 //#define H2GO_RUN_UNIT_TESTS   // for unit test
 
+#define H2GO_DEFAULT_MODE         H2GO_OFF_MODE
+#define H2GO_SERIAL_NUMBER_MEM_LOC 0x0000FBE0
+#define H2GO_SN                   "MVP1234567890"
+
 // 1 second timeout at 100 kHz for flagging invalid / missing RPM input to SCTIMER
 #define H2GO_RPM_TIMEOUT_100KHZ_COUNTS	(100000U)
 
@@ -112,9 +116,6 @@ typedef union
 }	H2GO_Events_Triggered;
 
 
-#define H2GO_DEFAULT_MODE         H2GO_OFF_MODE
-
-
 /*! @brief function specific to H2GO */
 void h2go_leds_blink(h2go_led_t, uint32_t, uint8_t);
 void h2go_leds_firework(void);
@@ -125,6 +126,6 @@ int32_t h2go_pwr_read(STC3115_ConfigData_TypeDef*, STC3115_BatteryData_TypeDef*)
 
 
 void h2go_enter_lpw(void);
-void h2go_motion_wakeup_init(void);
+void h2go_motion_wakeup_init(bool);
 
 #endif /* H2GO_H_ */
