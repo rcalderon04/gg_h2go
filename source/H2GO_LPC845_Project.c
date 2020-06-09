@@ -64,7 +64,7 @@ static uint8_t vbus_status = 0;
 
 static uint32_t ctimer_service_counter = 0;
 static uint32_t rpm = 0;
-//static bool H2GO_MVP_HW = false;		//<-- this is not uesed anymore
+static bool H2GO_MVP_HW = false;
 static H2GO_Events_Triggered h2go_events;
 static h2go_display_mode display_mode = H2GO_SCREEN_0_TIME;
 static h2go_service_mode service_mode = H2GO_SERVICE_MODE_READY;
@@ -392,7 +392,6 @@ int main(void) {
     h2go_leds_firework();
     h2go_events.vector = 0b00000000;
 
-
     /* H2GO UNIT-TESTS? */
     PRINTF("Hello H2GOv3 World!\r\n");
 #ifdef H2GO_RUN_UNIT_TESTS
@@ -451,6 +450,23 @@ int main(void) {
 		}
 	}
 
+	/*
+	 *
+	 * MVP-WAKEUP DETECTION
+	 *
+	 * Only in MVP mode will the program reset from deep power-off mode
+	 *
+	 * Just before we go into deep power-off, we will set the GPDATA[0] register to a known flag,
+	 * to signal that we went into sleep mode.
+	 *
+	 */
+	if(PMU->GPREG[0] == 0xDEADBEEF)	{
+		H2GO_MVP_HW = true;
+		disp_screen_string("MVP woke from sleep");
+		SysTick_Delay_Milliseconds(2000);
+	}
+	PMU->GPREG[0] = 0;		//<-- reset the flag
+
 	switch (h2go_unit_mode) {
 		case H2GO_NORMAL_MODE:
 			disp_screen_string("H2GO_NORMAL_MODE");
@@ -500,6 +516,7 @@ int main(void) {
 	disp_sleep();
 
 	//place MCU into low power mode
+    PMU->GPREG[0] = 0xDEADBEEF;	// <-- a flag, which is maintained through deep power-down
 	h2go_enter_lpw();
 
     return 0 ;
