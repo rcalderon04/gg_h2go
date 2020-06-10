@@ -504,8 +504,8 @@ int main(void) {
 	h2go_pwr_init(&STC3115_ConfigData, &STC3115_BatteryData);
 
 	/* Initialize LIS2DE for motion wakeup */
-    h2go_motion_wakeup_init(true);  //activate motion wakeup
-//    h2go_motion_wakeup_init(false); //deactivate motion wakeup
+//    h2go_motion_wakeup_init(true);  //activate motion wakeup
+    h2go_motion_wakeup_init(false); //deactivate motion wakeup
 
 
 	/* Initialize CTIMER0 */

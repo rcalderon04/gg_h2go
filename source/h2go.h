@@ -56,9 +56,9 @@
 //#define H2GO_BATTERY_STATUS_INTERVAL   (120U)
 #define H2GO_BATTERY_STATUS_INTERVAL     (10U)
 
-/*! @brief idle time before putting unit to sleep */
+/*! @brief idle time before putting unit to sleep unit in 1.5 S.*/
 //#define H2GO_IDLE_TIME   (3600U)
-#define H2GO_IDLE_TIME     (16U)
+#define H2GO_IDLE_TIME     (40U)
 /**************************************************************************/
 
 
