@@ -108,7 +108,8 @@ void h2go_periodic_processor()	{
 			(STC3115_BatteryData.HRSOC >> 9U), /* battery SOC */
 			vbus_status, /* usb connected or not */
 			rpm,
-			ctimer_service_counter /* seconds of service running */
+			ctimer_service_counter, /* seconds of service running */
+			(STC3115_BatteryData.Voltage)
 	);
 
 	/* This is not redundant. It is to prevent unit waking up while USB charging
@@ -332,7 +333,8 @@ void h2go_mainloop()	{
 						(STC3115_BatteryData.HRSOC >> 9U), /* battery SOC */
 						vbus_status, /* usb connected or not */
 						rpm,
-						ctimer_service_counter /* seconds of service running */
+						ctimer_service_counter, /* seconds of service running */
+						(STC3115_BatteryData.Voltage)
 				);
 			}
 

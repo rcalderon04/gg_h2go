@@ -62,7 +62,7 @@ void timestr_leading_zero(char* string)	{
 	}
 }
 
-void drawelement_battery(uint8_t percentage, bool charging)	{
+void drawelement_battery_with_stats(uint8_t percentage, bool charging, uint16_t millivolts)	{
 	const uint16_t batt_glyph_width = 20;
 	const uint16_t batt_glyph_height = 9;
 
@@ -146,6 +146,24 @@ void drawelement_battery(uint8_t percentage, bool charging)	{
 				/*x*/batt_glyph_xtop + fill_level_gap+1, /*y*/batt_glyph_ytop+batt_glyph_height-fill_level_gap,
 				"USB"
 		);
+
+	}
+
+	// show stats, if voltage>0
+	char strout[16];
+	if(millivolts>0){
+		u8g2_SetFont(&u8g2, u8g2_font_5x8_tr);	// a tiny font
+
+		itoa(percentage, strout, 10);
+		u8g2_DrawStr(&u8g2,
+				/*x*/batt_glyph_xtop, /*y*/batt_glyph_ytop+batt_glyph_height+10,
+				strout
+		);
+		itoa(millivolts, strout, 10);
+		u8g2_DrawStr(&u8g2,
+				/*x*/batt_glyph_xtop, /*y*/batt_glyph_ytop+batt_glyph_height+20,
+				strout
+		);
 	}
 
 //	  // battery fill level
@@ -183,6 +201,9 @@ void drawelement_battery(uint8_t percentage, bool charging)	{
 //	}
 }
 
+void drawelement_battery(uint8_t percentage, bool charging)	{
+	drawelement_battery_with_stats(percentage,charging,0);
+}
 
 void disp_screen_blank()	{
 	u8g2_ClearBuffer(&u8g2);
@@ -255,7 +276,8 @@ void disp_screen_main(
 		uint8_t battery_soc,
 		bool vbus_state,
 		uint32_t rpm,
-		uint32_t service_time_seconds
+		uint32_t service_time_seconds,
+		uint16_t battery_millivolts
 )	{
 	char strout[32];
 	uint8_t x;	//<-- helpers for drawing
@@ -284,7 +306,8 @@ void disp_screen_main(
 
 
 		// DRAW BATTERY
-		drawelement_battery(battery_soc /* percentage 0-100 */ , vbus_state /* charging == TRUE */);
+		//drawelement_battery(battery_soc /* percentage 0-100 */ , vbus_state /* charging == TRUE */);
+		drawelement_battery_with_stats(battery_soc /* percentage 0-100 */ , vbus_state /* charging == TRUE */, battery_millivolts);
 
 		// DRAW SMALL-TEXT STATUS
 		u8g2_SetFont(&u8g2, u8g2_font_7x14_mr);

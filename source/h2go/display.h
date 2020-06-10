@@ -28,7 +28,8 @@ void disp_screen_main(
 		uint8_t battery_soc,
 		bool vbus_state,
 		uint32_t rpm,
-		uint32_t service_time_seconds
+		uint32_t service_time_seconds,
+		uint16_t battery_millivolts
 );
 void disp_screen_battery(uint8_t);
 
