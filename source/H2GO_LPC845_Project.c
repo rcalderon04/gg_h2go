@@ -60,7 +60,7 @@ static STC3115_BatteryData_TypeDef STC3115_BatteryData;
 static uint8_t ctimer_count = 0;
 static uint8_t ctimer_idle_count = 0;
 static h2go_rpm_pulse_info_t h2go_rpm_data;
-static uint8_t vbus_status = 0;
+static bool vbus_status = false;
 
 static uint32_t ctimer_service_counter = 0;
 static uint32_t rpm = 0;
@@ -110,6 +110,15 @@ void h2go_periodic_processor()	{
 			rpm,
 			ctimer_service_counter /* seconds of service running */
 	);
+
+	/* This is not redundant. It is to prevent unit waking up while USB charging
+     * is on. Since the USB is on, there is no interrupt to update vbus_status.
+     * Therefore, vbus_status = false, which will put unit back to sleep.
+     * */
+    // Read VBUS state and update our internal flag
+	vbus_status =	GPIO_PinRead(BOARD_H2GO_INITPWR_MGN_VBUS_DET_GPIO,
+								 BOARD_H2GO_INITPWR_MGN_VBUS_DET_PORT,
+								 BOARD_H2GO_INITPWR_MGN_VBUS_DET_PIN);
 
 	/* Check if the unit is idle?
 	 * If the hall-effect is running or charger plugged-in, it will never go to sleep*/
@@ -163,7 +172,8 @@ void h2go_rpm_processor()	{
 	/* Process RPM Inputs, Read RPM and decode to LED */
     SCT_readRPM(&h2go_rpm_data);
 	//disp_screen_rpmUTest(h2go_rpm_data.counts_repetitionRate, h2go_rpm_data.counts_pulseWidth);
-	rpm = (60.0 * (H2GO_RPM_TIMEOUT_100KHZ_COUNTS/h2go_rpm_data.counts_repetitionRate));
+//	rpm = (60.0 * (H2GO_RPM_TIMEOUT_100KHZ_COUNTS/h2go_rpm_data.counts_repetitionRate));
+	rpm = (60.0 * (H2GO_RPM_TIMEOUT_4MHZ_COUNTS/h2go_rpm_data.counts_repetitionRate));
 	h2go_leds_rpm(&rpm);	//<-- RPM LED control
 
 	// transitions between H2GO service-modes
@@ -494,8 +504,8 @@ int main(void) {
 	h2go_pwr_init(&STC3115_ConfigData, &STC3115_BatteryData);
 
 	/* Initialize LIS2DE for motion wakeup */
-    h2go_motion_wakeup_init(true);  //activate motion wakeup
-//    h2go_motion_wakeup_init(false); //deactivate motion wakeup
+//    h2go_motion_wakeup_init(true);  //activate motion wakeup
+    h2go_motion_wakeup_init(false); //deactivate motion wakeup
 
 
 	/* Initialize CTIMER0 */

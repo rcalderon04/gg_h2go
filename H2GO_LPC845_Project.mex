@@ -1101,7 +1101,7 @@
                            <setting name="enableCounterUnify" value="true"/>
                            <setting name="enableBidirection_l" value="false"/>
                            <setting name="enableBidirection_h" value="false"/>
-                           <setting name="prescale_l" value="41"/>
+                           <setting name="prescale_l" value="1"/>
                            <setting name="prescale_h" value="1"/>
                            <set name="outInitState">
                               <selected/>
@@ -1280,7 +1280,7 @@
             <component name="system" uuid="468b7664-08bd-41da-80b9-665ee44e0095" type_id="system_54b53072540eeeb8f8e9343e71f28176">
                <config_set_global name="global_system_definitions"/>
             </component>
-            <component name="msg" uuid="fe9e69ed-ca71-41ff-bdb3-c51b6a9260da" type_id="msg_6e2baaf3b97dbeef01c0043275f9a0e7">
+            <component name="msg" uuid="df6ab7de-d2d4-436c-8397-069300f442ea" type_id="msg_6e2baaf3b97dbeef01c0043275f9a0e7">
                <config_set_global name="global_messages"/>
             </component>
          </components>

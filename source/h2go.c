@@ -177,7 +177,7 @@ void h2go_enter_lpw(void) {
 void h2go_motion_wakeup_init(bool motion_wakeup) {
 
     /* Wake up from deep power down by LIS12DE */
-	disp_screen_string("UTest: Motion WakeUp");
+//	disp_screen_string("UTest: Motion WakeUp");
 
 	stmdev_ctx_t dev_ctx;
 	lis2de12_reg_t reg_val;

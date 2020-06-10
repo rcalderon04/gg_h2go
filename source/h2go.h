@@ -27,6 +27,7 @@
 
 // 1 second timeout at 100 kHz for flagging invalid / missing RPM input to SCTIMER
 #define H2GO_RPM_TIMEOUT_100KHZ_COUNTS	(100000U)
+#define H2GO_RPM_TIMEOUT_4MHZ_COUNTS	(4000000U)
 
 /* TODO: insert other definitions and declarations here. */
 #define BOARD_LED_CHG1_PORT           BOARD_INITLEDSPINS_LED_CHG1_PORT
@@ -55,9 +56,9 @@
 //#define H2GO_BATTERY_STATUS_INTERVAL   (120U)
 #define H2GO_BATTERY_STATUS_INTERVAL     (10U)
 
-/*! @brief idle time before putting unit to sleep */
+/*! @brief idle time before putting unit to sleep unit in 1.5 S.*/
 //#define H2GO_IDLE_TIME   (3600U)
-#define H2GO_IDLE_TIME     (16U)
+#define H2GO_IDLE_TIME     (40U)
 /**************************************************************************/
 
 
