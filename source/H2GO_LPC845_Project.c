@@ -111,6 +111,15 @@ void h2go_periodic_processor()	{
 			ctimer_service_counter /* seconds of service running */
 	);
 
+	/* This is not redundant. It is to prevent unit waking up while USB charging
+     * is on. Since the USB is on, there is no interrupt to update vbus_status.
+     * Therefore, vbus_status = false, which will put unit back to sleep.
+     * */
+    // Read VBUS state and update our internal flag
+	vbus_status =	GPIO_PinRead(BOARD_H2GO_INITPWR_MGN_VBUS_DET_GPIO,
+								 BOARD_H2GO_INITPWR_MGN_VBUS_DET_PORT,
+								 BOARD_H2GO_INITPWR_MGN_VBUS_DET_PIN);
+
 	/* Check if the unit is idle?
 	 * If the hall-effect is running or charger plugged-in, it will never go to sleep*/
 	if ((rpm == 0) && (vbus_status == false)) {
