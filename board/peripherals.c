@@ -237,7 +237,7 @@ instance:
       - enableCounterUnify: 'true'
       - enableBidirection_l: 'false'
       - enableBidirection_h: 'false'
-      - prescale_l: '41'
+      - prescale_l: '1'
       - prescale_h: '1'
       - outInitState: ''
       - inputsync: 'SCTIMER_INPUTSYNC_0_MASK SCTIMER_INPUTSYNC_1_MASK SCTIMER_INPUTSYNC_2_MASK SCTIMER_INPUTSYNC_3_MASK'
@@ -261,7 +261,7 @@ const sctimer_config_t SCT0_RPM_initConfig = {
   .clockSelect = kSCTIMER_Clock_On_Rise_Input_0,
   .enableBidirection_l = false,
   .enableBidirection_h = false,
-  .prescale_l = 40U,
+  .prescale_l = 0U,
   .prescale_h = 0U,
   .outInitState = 0U,
   .inputsync = (uint8_t)(SCT0_RPM_INPUTSYNC_0 | SCT0_RPM_INPUTSYNC_1 | SCT0_RPM_INPUTSYNC_2 | SCT0_RPM_INPUTSYNC_3)

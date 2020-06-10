@@ -60,7 +60,7 @@ static STC3115_BatteryData_TypeDef STC3115_BatteryData;
 static uint8_t ctimer_count = 0;
 static uint8_t ctimer_idle_count = 0;
 static h2go_rpm_pulse_info_t h2go_rpm_data;
-static uint8_t vbus_status = 0;
+static bool vbus_status = false;
 
 static uint32_t ctimer_service_counter = 0;
 static uint32_t rpm = 0;
@@ -163,7 +163,8 @@ void h2go_rpm_processor()	{
 	/* Process RPM Inputs, Read RPM and decode to LED */
     SCT_readRPM(&h2go_rpm_data);
 	//disp_screen_rpmUTest(h2go_rpm_data.counts_repetitionRate, h2go_rpm_data.counts_pulseWidth);
-	rpm = (60.0 * (H2GO_RPM_TIMEOUT_100KHZ_COUNTS/h2go_rpm_data.counts_repetitionRate));
+//	rpm = (60.0 * (H2GO_RPM_TIMEOUT_100KHZ_COUNTS/h2go_rpm_data.counts_repetitionRate));
+	rpm = (60.0 * (H2GO_RPM_TIMEOUT_4MHZ_COUNTS/h2go_rpm_data.counts_repetitionRate));
 	h2go_leds_rpm(&rpm);	//<-- RPM LED control
 
 	// transitions between H2GO service-modes
