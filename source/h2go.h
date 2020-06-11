@@ -23,7 +23,7 @@
 
 #define H2GO_DEFAULT_MODE         H2GO_OFF_MODE
 #define H2GO_SERIAL_NUMBER_MEM_LOC 0x0000FBE0
-#define H2GO_SN                   "MVP1234567890"
+#define H2GO_SN                   "MVP1234567000"
 
 // 1 second timeout at 100 kHz for flagging invalid / missing RPM input to SCTIMER
 #define H2GO_RPM_TIMEOUT_100KHZ_COUNTS	(100000U)
